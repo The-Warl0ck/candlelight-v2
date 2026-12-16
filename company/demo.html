@@ -66,7 +66,7 @@
           <button type="button" id="demo-mic" class="mic-btn" title="Talk instead of typing">Mic</button>
           <button type="submit" disabled>Send</button>
         </form>
-        <p style="color:var(--txt3);font-size:.85em;margin-top:10px">Chats here aren't kept by the site. Ask it to build something — an HTML rose, a tiny game — and it renders right in the conversation.</p>
+        <p style="color:var(--txt3);font-size:.85em;margin-top:10px">Chats here are kept only in your own browser, so a refresh doesn't lose the thread — the site itself stores nothing. Ask it to build something — an HTML rose, a tiny game — and it renders right in the conversation.</p>
       </section>
 
       <section class="section">
@@ -110,6 +110,13 @@
   let session = null, live = false, occupants = [], selected = null;
 
   function current() { return occupants.find((o) => o.id === selected) || null; }
+  const TKEY = "demo-thread-v1";
+  let saved = { session: null, lines: [] };
+  try { const raw = localStorage.getItem(TKEY); if (raw) saved = JSON.parse(raw) || saved; } catch (e) {}
+  if (saved.session) session = saved.session;
+  function persist() { try { localStorage.setItem(TKEY, JSON.stringify(saved)); } catch (e) {} }
+  function record(who, text) { saved.lines.push({ who, text }); if (saved.lines.length > 60) saved.lines = saved.lines.slice(-60); persist(); }
+
   function present(o) { return PRESENT[o.id] || { name: o.name, blurb: o.note || "" }; }
   function setDark(msg) {
     live = false; occupants = []; selected = null;
@@ -131,6 +138,7 @@
         if (selected === o.id) return;
         selected = o.id; renderToggle(); showDetail();
         addLine("sys", "— You're now talking to " + present(o).name + " —");
+        record("note", "— You're now talking to " + present(o).name + " —");
       });
       toggleBox.appendChild(b);
     }
@@ -217,6 +225,7 @@
     const text = input.value.trim();
     if (!text || !live || !selected) return;
     addLine("you", text);
+    record("you", text);
     input.value = "";
     const pending = addLine("sys", "…");
     try {
@@ -228,8 +237,9 @@
       });
       if (!r.ok) throw new Error("bad chat");
       const data = await r.json();
-      if (data.session) session = data.session;
+      if (data.session) { session = data.session; saved.session = session; persist(); }
       renderReply(pending, data.reply || "(no reply)");
+      record("reply", data.reply || "(no reply)");
     } catch (e) {
       pending.textContent = "It stopped answering — the system may have been taken offline.";
       poll();
@@ -257,6 +267,11 @@
       rec.onerror = () => { listening = false; micBtn.textContent = "Mic"; micBtn.classList.remove("listening"); };
       try { rec.start(); listening = true; micBtn.textContent = "Listening…"; micBtn.classList.add("listening"); } catch (e) {}
     });
+  }
+  for (const line of saved.lines) {
+    if (line.who === "you") addLine("you", line.text);
+    else if (line.who === "reply") { const b = addLine("sys", ""); renderReply(b, line.text); }
+    else addLine("sys", line.text);
   }
   poll();
   setInterval(poll, 30000);
