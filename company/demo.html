@@ -28,6 +28,8 @@
   .demo-form input{flex:1;padding:.7rem .9rem;border-radius:10px;border:1px solid var(--border);background:var(--bg1);color:var(--txt);font-family:var(--body)}
   .demo-form button{padding:.7rem 1.3rem;border-radius:10px;border:none;background:linear-gradient(135deg,var(--violet),var(--cyan));color:#0a0e18;font-weight:700;cursor:pointer}
   .demo-form button:disabled{opacity:.45;cursor:not-allowed}
+  .demo-form .mic-btn{background:var(--bg2);border:1px solid var(--border);color:var(--txt)}
+  .demo-form .mic-btn.listening{border-color:#ef4444;background:rgba(239,68,68,.18)}
   .demo-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:.45rem 0;background:var(--bg0)}
   .demo-card-head{display:flex;gap:.55rem;align-items:center;padding:.42rem .65rem;border-bottom:1px solid var(--border)}
   .demo-chip{font-size:.7rem;font-weight:700;letter-spacing:.07em;padding:.16rem .55rem;border-radius:999px;background:var(--green-dim);color:var(--txt);border:1px solid var(--green)}
@@ -61,6 +63,7 @@
         <div id="demo-log" class="demo-log" aria-live="polite"></div>
         <form id="demo-form" class="demo-form">
           <input id="demo-input" type="text" autocomplete="off" placeholder="The demo isn't live right now." disabled>
+          <button type="button" id="demo-mic" class="mic-btn" title="Talk instead of typing">Mic</button>
           <button type="submit" disabled>Send</button>
         </form>
         <p style="color:var(--txt3);font-size:.85em;margin-top:10px">Chats here aren't kept by the site. Ask it to build something — an HTML rose, a tiny game — and it renders right in the conversation.</p>
@@ -232,6 +235,29 @@
       poll();
     }
   });
+
+  const micBtn = document.getElementById("demo-mic");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (micBtn && !SR) { micBtn.style.display = "none"; }
+  if (micBtn && SR) {
+    let rec = null, listening = false;
+    micBtn.addEventListener("click", () => {
+      if (listening && rec) { rec.stop(); return; }
+      rec = new SR();
+      rec.lang = "en-US";
+      rec.interimResults = true;
+      rec.continuous = false;
+      let base = input.value ? input.value.replace(/\s+$/, "") + " " : "";
+      rec.onresult = (ev) => {
+        let txt = "";
+        for (const res of ev.results) txt += res[0].transcript;
+        input.value = base + txt;
+      };
+      rec.onend = () => { listening = false; micBtn.textContent = "Mic"; micBtn.classList.remove("listening"); };
+      rec.onerror = () => { listening = false; micBtn.textContent = "Mic"; micBtn.classList.remove("listening"); };
+      try { rec.start(); listening = true; micBtn.textContent = "Listening…"; micBtn.classList.add("listening"); } catch (e) {}
+    });
+  }
   poll();
   setInterval(poll, 30000);
 })();
