@@ -57,7 +57,7 @@
       <nav class="hub-nav" id="hub-nav">
         <div class="inner">
           <a class="hub-brand" href="${p}index.html">
-            <span class="mark" aria-hidden="true"></span>
+            <img class="mark" src="${p}assets/logo-shield.jpg" alt="" aria-hidden="true">
             <span>Candlelight</span>
           </a>
           <button type="button" class="nav-burger" id="nav-burger" aria-label="Menu">☰</button>
