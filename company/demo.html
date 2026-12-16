@@ -4,10 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live Demo — Candlelight AI</title>
-<meta name="description" content="The Flare Llama live demo is in setup: a real Flare model running on home hardware, routed to this site through a Cloudflare Tunnel.">
+<meta name="description" content="Talk to Flare Llama live: a real Flare model running on Candlelight's own hardware, routed to this page through a Cloudflare Tunnel. Plus Lucid Dream, the node brain, as a second seat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/hub.css">
+<style>
+  .demo-pill{display:inline-block;padding:.32rem .8rem;border-radius:999px;font-size:.82rem;font-weight:600;border:1px solid var(--border)}
+  .demo-pill.live{color:#0a0e18;background:linear-gradient(135deg,var(--green),var(--cyan));border:none}
+  .demo-pill.dark{color:var(--txt3)}
+  .demo-toggle{display:flex;gap:.5rem;flex-wrap:wrap;margin:14px 0 10px}
+  .demo-toggle-btn{padding:.55rem 1.1rem;border-radius:999px;border:1px solid var(--border);background:var(--bg2);color:var(--txt);font-weight:600;cursor:pointer;font-family:var(--body)}
+  .demo-toggle-btn.on{border-color:var(--green);background:var(--green-dim);color:var(--txt)}
+  .demo-toggle-btn:disabled{opacity:.45;cursor:not-allowed}
+  .demo-detail{color:var(--txt2);font-size:.95em;margin-bottom:12px}
+  .demo-log{border:1px solid var(--border);border-radius:12px;background:var(--bg1);padding:14px;height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+  .demo-msg{line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  .demo-msg .who{font-family:var(--mono);font-size:.72em;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+  .demo-msg.you{align-self:flex-end;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:8px 12px;max-width:85%}
+  .demo-msg.you .who{color:var(--cyan)}
+  .demo-msg.sys{align-self:flex-start;max-width:92%}
+  .demo-msg.sys .who{color:var(--violet)}
+  .demo-form{display:flex;gap:.6rem;margin-top:12px}
+  .demo-form input{flex:1;padding:.7rem .9rem;border-radius:10px;border:1px solid var(--border);background:var(--bg1);color:var(--txt);font-family:var(--body)}
+  .demo-form button{padding:.7rem 1.3rem;border-radius:10px;border:none;background:linear-gradient(135deg,var(--violet),var(--cyan));color:#0a0e18;font-weight:700;cursor:pointer}
+  .demo-form button:disabled{opacity:.45;cursor:not-allowed}
+  .demo-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:.45rem 0;background:var(--bg0)}
+  .demo-card-head{display:flex;gap:.55rem;align-items:center;padding:.42rem .65rem;border-bottom:1px solid var(--border)}
+  .demo-chip{font-size:.7rem;font-weight:700;letter-spacing:.07em;padding:.16rem .55rem;border-radius:999px;background:var(--green-dim);color:var(--txt);border:1px solid var(--green)}
+  .demo-card-label{font-size:.8rem;color:var(--txt2)}
+  .demo-code-btn{margin-left:auto;padding:.3rem .7rem;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--txt);font-weight:600;cursor:pointer;font-size:.8rem}
+  .demo-frame{width:100%;height:360px;border:0;background:#111;display:block}
+  .demo-code{max-height:280px;overflow:auto;font-size:.74rem;line-height:1.45;padding:.65rem;white-space:pre-wrap;margin:0;border-top:1px solid var(--border);font-family:var(--mono)}
+</style>
 </head>
 <body>
 <div id="hub-nav-mount"></div>
@@ -15,8 +43,9 @@
 <header class="page-hero">
   <div class="wrap">
     <div class="eyebrow">Live Demo</div>
-    <h1>Drive it yourself — <span class="accent-v">the demo is in setup.</span></h1>
-    <p class="lede">No canned video, no cloud stand-in. When this page goes live, you will be talking to a real Flare model running on our own hardware, in our own home, routed to this site.</p>
+    <h1>Drive it yourself — <span class="accent-v">it's live.</span></h1>
+    <p class="lede">No canned video, no cloud stand-in. You are talking to our systems running on our own hardware, in our own home, routed to this page. When the machines are off, this page says so — it never pretends.</p>
+    <p style="margin-top:16px"><span id="demo-pill" class="demo-pill dark">Checking…</span></p>
   </div>
 </header>
 
@@ -26,23 +55,30 @@
     <main class="stack-md">
 
       <section class="section">
-        <div class="section-label">Status</div>
-        <p><span class="tag amber">Status</span>&nbsp; Live demo in setup. The tunnel, the public-traffic model, and the concurrency limits are being finalized — this page becomes the real thing when they are set, and not a day of fake demo before that.</p>
+        <div class="section-label">Talk to it</div>
+        <div id="demo-toggle" class="demo-toggle" role="group" aria-label="Choose who to talk to"></div>
+        <p id="demo-detail" class="demo-detail">Checking what's on right now…</p>
+        <div id="demo-log" class="demo-log" aria-live="polite"></div>
+        <form id="demo-form" class="demo-form">
+          <input id="demo-input" type="text" autocomplete="off" placeholder="The demo isn't live right now." disabled>
+          <button type="submit" disabled>Send</button>
+        </form>
+        <p style="color:var(--txt3);font-size:.85em;margin-top:10px">Chats here aren't kept by the site. Ask it to build something — an HTML rose, a tiny game — and it renders right in the conversation.</p>
       </section>
 
       <section class="section">
-        <div class="section-label">What it will be</div>
-        <h2>Flare Llama, at home, on this page</h2>
+        <div class="section-label">What you're talking to</div>
+        <h2>Two seats, both ours</h2>
         <ul class="list-check">
-          <li><strong>The real host</strong> — Flare Llama, the same chat surface our customers run, with the Flare options in it: Learn modes, Reaper Shadow, Catch up, Note.</li>
-          <li><strong>Home hardware</strong> — the model runs on our machine at home and reaches this page through a Cloudflare Tunnel. The site itself holds no AI backend; the demo is the product, running where the product runs.</li>
-          <li><strong>Assigned public traffic</strong> — one model is assigned to public visitors, so what you test is a working Flare model under real conditions, not a recording.</li>
+          <li><strong>Flare Llama</strong> — our own chat surface running one of our own Flare models, on home hardware, reached through a Cloudflare Tunnel. The site itself holds no AI backend; the demo is the product, running where the product runs.</li>
+          <li><strong>Lucid Dream</strong> — not a raw model. A node brain with a resident mind inside it: it answers from what it holds, in first person, and tells you plainly when it hasn't formed an answer yet.</li>
+          <li><strong>Real conditions</strong> — the same systems under the same limits our customers run. If a reply takes a while, it's thinking, on a machine in a house in Kansas.</li>
         </ul>
       </section>
 
       <div class="cta-band">
-        <h2>Want demo access in the meantime?</h2>
-        <p>Email us and ask. We would rather show you the real thing directly than put up a pretend one here.</p>
+        <h2>Want the guided tour?</h2>
+        <p>Email us and ask. The demo above is the real thing, running live — and we're happy to walk you through what it's doing under the hood.</p>
         <div class="row">
           <a class="btn btn-primary" href="mailto:candlelightai1@gmail.com?subject=Demo%20access">candlelightai1@gmail.com</a>
           <a class="btn btn-ghost" href="models.html">Flare Models</a>
@@ -55,5 +91,150 @@
 <div id="hub-footer-mount"></div>
 <script src="../shared/hub-shell.js"></script>
 <script>HubShell.mount({ section: 'company', page: 'demo' });</script>
+<script>
+(function () {
+  const ENDPOINT = "https://bench.candlelightai.com";
+  const PRESENT = {
+    flare27: { name: "Flare Llama", blurb: "Our own model, running on our hardware at home, served by Flare Llama." },
+    lucid: { name: "Lucid Dream", blurb: "A node brain with a resident mind — it answers as itself, from what it holds." }
+  };
+  const pill = document.getElementById("demo-pill");
+  const detail = document.getElementById("demo-detail");
+  const log = document.getElementById("demo-log");
+  const form = document.getElementById("demo-form");
+  const input = document.getElementById("demo-input");
+  const toggleBox = document.getElementById("demo-toggle");
+  let session = null, live = false, occupants = [], selected = null;
+
+  function current() { return occupants.find((o) => o.id === selected) || null; }
+  function present(o) { return PRESENT[o.id] || { name: o.name, blurb: o.note || "" }; }
+  function setDark(msg) {
+    live = false; occupants = []; selected = null;
+    pill.textContent = "Not live right now"; pill.className = "demo-pill dark";
+    detail.textContent = msg || "Nothing is switched on at the house right now. The demo lights up when we put a system on — check back soon.";
+    toggleBox.innerHTML = "";
+    input.disabled = true; input.placeholder = "The demo isn't live right now.";
+    form.querySelector("button").disabled = true;
+  }
+  function renderToggle() {
+    toggleBox.innerHTML = "";
+    for (const o of occupants) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "demo-toggle-btn" + (o.id === selected ? " on" : "");
+      b.textContent = present(o).name + (o.awake ? "" : " (asleep)");
+      b.disabled = !o.awake;
+      b.addEventListener("click", () => {
+        if (selected === o.id) return;
+        selected = o.id; renderToggle(); showDetail();
+        addLine("sys", "— You're now talking to " + present(o).name + " —");
+      });
+      toggleBox.appendChild(b);
+    }
+  }
+  function showDetail() {
+    const o = current(); if (!o) return;
+    detail.textContent = present(o).blurb;
+  }
+  function setLive(status) {
+    live = true;
+    occupants = status.occupants || [];
+    pill.textContent = "Live now"; pill.className = "demo-pill live";
+    if (!current() || !current().awake) {
+      const first = occupants.find((o) => o.awake) || occupants[0];
+      selected = first ? first.id : null;
+    }
+    renderToggle(); showDetail();
+    const anyAwake = occupants.some((o) => o.awake);
+    input.disabled = !anyAwake;
+    input.placeholder = anyAwake ? "Talk to it…" : "Everything is asleep right now.";
+    form.querySelector("button").disabled = !anyAwake;
+  }
+  async function poll() {
+    try {
+      const r = await fetch(ENDPOINT + "/status", { signal: AbortSignal.timeout(8000), cache: "no-store" });
+      if (!r.ok) throw new Error("bad status");
+      const s = await r.json();
+      if (s && s.online) setLive(s); else setDark();
+    } catch (e) { setDark(); }
+  }
+  function renderReply(bodyEl, text) {
+    const fence = text.match(/```(?:html|xml|svg)?\s*\n([\s\S]*?)```/i);
+    let html = null, before = text, after = "";
+    if (fence && /<(html|svg|div|canvas|style|body|head)[\s>]/i.test(fence[1])) {
+      html = fence[1].trim();
+      const idx = text.indexOf(fence[0]);
+      before = text.slice(0, idx).trim();
+      after = text.slice(idx + fence[0].length).trim();
+    } else {
+      const raw = text.match(/<!DOCTYPE html[\s\S]*?<\/html>/i) || text.match(/<html[\s\S]*?<\/html>/i);
+      if (raw) {
+        html = raw[0];
+        const idx = text.indexOf(raw[0]);
+        before = text.slice(0, idx).trim();
+        after = text.slice(idx + raw[0].length).trim();
+      }
+    }
+    bodyEl.textContent = "";
+    if (before) bodyEl.appendChild(document.createTextNode(before));
+    if (html) {
+      const card = document.createElement("div"); card.className = "demo-card";
+      const head = document.createElement("div"); head.className = "demo-card-head";
+      const chip = document.createElement("span"); chip.className = "demo-chip"; chip.textContent = "HTML";
+      const label = document.createElement("span"); label.className = "demo-card-label";
+      label.textContent = "Live preview — built by the system, rendered in your browser";
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "demo-code-btn"; btn.textContent = "View code";
+      head.append(chip, label, btn);
+      const frame = document.createElement("iframe"); frame.className = "demo-frame";
+      frame.setAttribute("sandbox", "allow-scripts"); frame.setAttribute("title", "Built HTML preview");
+      frame.srcdoc = html;
+      const pre = document.createElement("pre"); pre.className = "demo-code"; pre.hidden = true; pre.textContent = html;
+      btn.addEventListener("click", () => { pre.hidden = !pre.hidden; btn.textContent = pre.hidden ? "View code" : "Hide code"; });
+      card.append(head, frame, pre);
+      bodyEl.appendChild(card);
+    }
+    if (after) bodyEl.appendChild(document.createTextNode(after));
+    if (!html && !before && !after) bodyEl.textContent = text;
+  }
+  function addLine(who, text) {
+    const div = document.createElement("div");
+    div.className = "demo-msg " + who;
+    const tag = document.createElement("span"); tag.className = "who";
+    const o = current();
+    tag.textContent = who === "you" ? "You" : (o ? present(o).name : "System");
+    const body = document.createElement("span"); body.textContent = text;
+    div.append(tag, body);
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    return body;
+  }
+  setDark("Checking what's on right now…");
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const text = input.value.trim();
+    if (!text || !live || !selected) return;
+    addLine("you", text);
+    input.value = "";
+    const pending = addLine("sys", "…");
+    try {
+      const r = await fetch(ENDPOINT + "/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, session, occupant: selected }),
+        signal: AbortSignal.timeout(620000)
+      });
+      if (!r.ok) throw new Error("bad chat");
+      const data = await r.json();
+      if (data.session) session = data.session;
+      renderReply(pending, data.reply || "(no reply)");
+    } catch (e) {
+      pending.textContent = "It stopped answering — the system may have been taken offline.";
+      poll();
+    }
+  });
+  poll();
+  setInterval(poll, 30000);
+})();
+</script>
 </body>
 </html>
