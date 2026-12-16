@@ -31,8 +31,8 @@ button,input,textarea,select{font:inherit}
   border-bottom:1px solid var(--border)}
 .hub-nav .inner{max-width:var(--wide);margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:18px;justify-content:space-between}
 .hub-brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.05em}
-.hub-brand .mark{width:28px;height:28px;border-radius:8px;background:radial-gradient(circle at 35% 30%,var(--amber),var(--violet) 55%,var(--bg2));
-  box-shadow:0 0 18px rgba(184,157,255,.25)}
+.hub-brand .mark{height:32px;width:auto;display:block;border-radius:7px;
+  box-shadow:0 0 14px rgba(232,165,75,.22)}
 .hub-links{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
 .hub-links a{font-size:.9em;color:var(--txt2);padding:4px 0;border-bottom:1px solid transparent}
 .hub-links a:hover,.hub-links a.active{color:var(--txt);border-color:var(--violet)}
