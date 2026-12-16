@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Demo — Candlelight AI</title>
+<meta name="description" content="The Flare Llama live demo is in setup: a real Flare model running on home hardware, routed to this site through a Cloudflare Tunnel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/hub.css">
+</head>
+<body>
+<div id="hub-nav-mount"></div>
+
+<header class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">Live Demo</div>
+    <h1>Drive it yourself — <span class="accent-v">the demo is in setup.</span></h1>
+    <p class="lede">No canned video, no cloud stand-in. When this page goes live, you will be talking to a real Flare model running on our own hardware, in our own home, routed to this site.</p>
+  </div>
+</header>
+
+<div class="wrap page">
+  <div class="with-side">
+    <div id="hub-side-mount"></div>
+    <main class="stack-md">
+
+      <section class="section">
+        <div class="section-label">Status</div>
+        <p><span class="tag amber">Status</span>&nbsp; Live demo in setup. The tunnel, the public-traffic model, and the concurrency limits are being finalized — this page becomes the real thing when they are set, and not a day of fake demo before that.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-label">What it will be</div>
+        <h2>Flare Llama, at home, on this page</h2>
+        <ul class="list-check">
+          <li><strong>The real host</strong> — Flare Llama, the same chat surface our customers run, with the Flare options in it: Learn modes, Reaper Shadow, Catch up, Note.</li>
+          <li><strong>Home hardware</strong> — the model runs on our machine at home and reaches this page through a Cloudflare Tunnel. The site itself holds no AI backend; the demo is the product, running where the product runs.</li>
+          <li><strong>Assigned public traffic</strong> — one model is assigned to public visitors, so what you test is a working Flare model under real conditions, not a recording.</li>
+        </ul>
+      </section>
+
+      <div class="cta-band">
+        <h2>Want demo access in the meantime?</h2>
+        <p>Email us and ask. We would rather show you the real thing directly than put up a pretend one here.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="mailto:candlelightai1@gmail.com?subject=Demo%20access">candlelightai1@gmail.com</a>
+          <a class="btn btn-ghost" href="models.html">Flare Models</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="hub-footer-mount"></div>
+<script src="../shared/hub-shell.js"></script>
+<script>HubShell.mount({ section: 'company', page: 'demo' });</script>
+</body>
+</html>

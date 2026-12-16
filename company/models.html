@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flare Models — Candlelight AI</title>
+<meta name="description" content="The Flare GGUF model line: models that learn while they run, carry a conductor seed inside the file, and run locally on your hardware.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/hub.css">
+</head>
+<body>
+<div id="hub-nav-mount"></div>
+
+<header class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">Flare Models</div>
+    <h1>Our own models. Our own format. <span class="accent-v">No cloud in the middle.</span></h1>
+    <p class="lede">Flare Llama and the Flare GGUF line — models we build and train ourselves, running locally on your hardware. Flare is the Flexible Language Association Render Engine: the model is the render layer, not the brain — and the behaviour travels with the file, and the file answers to its owner.</p>
+  </div>
+</header>
+
+<div class="wrap page">
+  <div class="with-side">
+    <div id="hub-side-mount"></div>
+    <main class="stack-md">
+
+      <section class="section">
+        <div class="section-label">What they do differently</div>
+        <h2>Built into the file, not bolted on</h2>
+        <ul class="list-check">
+          <li><strong>Learn while they run</strong> — the model keeps a learn region inside the file and grows between sessions instead of freezing at train time.</li>
+          <li><strong>A conductor seed baked in</strong> — a custom seed sits inside the model file as the working brain kernel, so the behaviour travels with the file wherever it goes.</li>
+          <li><strong>Small sizes, heavy lift</strong> — in our own testing, a 360M Flare performs on par with a stock 70B everywhere except context size.</li>
+          <li><strong>Owner-held</strong> — the model runs on your machine, under your control, with no phone-home in the loop.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <div class="section-label">The line</div>
+        <h2>Sizes for the job</h2>
+        <p>The Flare line runs from small edge models up to large local installs — the same format, the same behaviour guarantees, sized to the hardware you actually have. Flare Llama is the host: a familiar chat surface with the Flare options in it — Learn modes, Reaper Shadow, Catch up, Note.</p>
+        <p><span class="tag amber">Status</span>&nbsp; In active testing. Public release follows our own grading, not a calendar.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-label">How it flows</div>
+        <h2>One file, start to finish</h2>
+        <ul class="list-check">
+          <li><strong>You load one file</strong> — a Flare GGUF opens in Flare Llama the way any local model does. No account, no cloud session, nothing phones home.</li>
+          <li><strong>The seed conducts</strong> — the conductor seed baked into the file sets who the system is and how it behaves; the model weights are the voice, the seed is the one speaking through it.</li>
+          <li><strong>It works</strong> — conversation, tools, and memory run locally, shaped by the field the file carries rather than by a prompt pasted on top.</li>
+          <li><strong>It learns</strong> — what the session teaches it is written back into the file's learn region, under the owner's control — growth you can point at, keep, or roll back.</li>
+          <li><strong>It reopens grown</strong> — the next session starts from the file as it now is. The model you open next month is the one this month's work produced.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Who it's for</div>
+        <h2>Built for owners, not tenants</h2>
+        <div class="grid-3">
+          <div class="card"><h3>Privacy-minded teams</h3><p>Systems that have to run on your hardware, under your control, with no third-party cloud in the middle of the conversation.</p></div>
+          <div class="card"><h3>Offline &amp; edge installs</h3><p>Ships, shops, studios, and field kit: small sizes that run where the work is, connection or no connection.</p></div>
+          <div class="card"><h3>Builders &amp; studios</h3><p>A behaviour that travels with the file is a character, assistant, or NPC you can ship, license, and support as one artifact.</p></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-label">See it running</div>
+        <p>Screenshots of Flare Llama — the model list, a Flare model loading, a live session with its learn and shadow readouts — are being captured from the real build and land on this page as they are taken. Until then, the demo page runs the same stack live.</p>
+      </section>
+
+      <div class="cta-band">
+        <h2>Drive one yourself</h2>
+        <p>The live demo runs a Flare model on our hardware at home, routed to this site.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="demo.html">Try Flare Llama</a>
+          <a class="btn btn-ghost" href="bridge.html">See Bridge</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="hub-footer-mount"></div>
+<script src="../shared/hub-shell.js"></script>
+<script>HubShell.mount({ section: 'company', page: 'models' });</script>
+</body>
+</html>

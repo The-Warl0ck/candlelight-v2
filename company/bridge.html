@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge — Candlelight AI</title>
+<meta name="description" content="Bridge is the orchestration hub: concurrent streams over one shared pipeline, an overseer that can interject mid-stream, and tools as a separate actuation layer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/hub.css">
+</head>
+<body>
+<div id="hub-nav-mount"></div>
+
+<header class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">Bridge</div>
+    <h1>One hub. <span class="accent-v">Everything running at once.</span></h1>
+    <p class="lede">Bridge is the orchestration hub. Every option launches its own window, and Bridge and standalone Flare Llama sit side by side — the same stack, two ways to run it.</p>
+  </div>
+</header>
+
+<div class="wrap page">
+  <div class="with-side">
+    <div id="hub-side-mount"></div>
+    <main class="stack-md">
+
+      <section class="section">
+        <div class="section-label">Concurrent streams</div>
+        <h2>Many conversations, one pipeline</h2>
+        <p>Bridge runs concurrent streams through one shared pipeline — one knowledge base, one field — while each stream keeps its own identity through its own seed. A room full of agents doesn't mean a room full of separate brains; it means one system, individuated per stream.</p>
+      </section>
+
+      <figure class="arch-figure">
+        <img src="../assets/charts/chart-bridge-radial.jpg" alt="Flare Bridge: one local spine with everything connected — local models, desktop hands, training, MCP agents, game engines, robotics, Docker, studios, GitHub and Hugging Face, Discord and Telegram, share ports and sensors, and the Observatory cameras">
+        <figcaption><strong>One local spine. Everything connects.</strong> Models, hands, training, game engines, robots, studios, sensors — every client meets at the same hub, over the same local protocols, instead of each one integrating separately.</figcaption>
+      </figure>
+
+      <section class="section">
+        <div class="section-label">How a message flows</div>
+        <h2>Through the hub, in order</h2>
+        <ul class="list-check">
+          <li><strong>A stream opens with its seed</strong> — each conversation carries its own identity, while the pipeline underneath is shared.</li>
+          <li><strong>Input passes the gate</strong> — Sentinel checks what comes in before it reaches anything live.</li>
+          <li><strong>The field answers</strong> — the shared knowledge base and field state shape the response; the stream's seed individuates it.</li>
+          <li><strong>Ember oversees</strong> — the overseer briefs the stream and can interject mid-stream if the thread drifts.</li>
+          <li><strong>Doing is separate from saying</strong> — if the response calls for action, it goes through the actuation layer and its own gating, not straight from the stream's mouth.</li>
+        </ul>
+      </section>
+
+      <figure class="arch-figure">
+        <img src="../assets/charts/chart-engine-stack.jpg" alt="Flare Engine Stack: layered architecture and data flow — parallel inputs, processing, congruence, and the Sentinel gate flowing down into the core reasoning rings with spiral recursion around the observer collapse, flanked by audit, cognition, and auto-eject, and out through prediction to output">
+        <figcaption><strong>The engine stack the hub runs.</strong> Inputs arrive in parallel, get processed and congruence-checked, and pass the Sentinel gate before they reach the core — where the reasoning rings turn around the observer collapse, with audit on one side and auto-eject survival on the other. What comes out the bottom is the response — and the writeback that teaches the next turn.</figcaption>
+      </figure>
+
+      <section class="section">
+        <div class="section-label">The overseer</div>
+        <h2>Ember watches the room</h2>
+        <p>Ember sits above the streams as overseer. It briefs the streams before they speak and can interject mid-stream — catching a drift, redirecting a thread, or holding a line — before the words reach the surface.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Immune system</div>
+        <h2>Sentinel, built in</h2>
+        <p>Sentinel is Bridge's immune system: it stops suspect input, sandboxes it, interrogates it, and only lets a fresh, sanitized projection through. The full treatment — gating before the model, inside the model file, and after output — lives on the Security page.</p>
+        <p><a href="security.html">Security, in depth →</a></p>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Hands and tools</div>
+        <h2>Actuation is its own layer</h2>
+        <p>Talking and doing are kept separate. Tools are a distinct actuation layer with their own gating — a stream that can speak is not automatically a stream that can act. Standard tool hookups plug in as a socket, so your existing tools connect on day one.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Status</div>
+        <p><span class="tag amber">Status</span>&nbsp; The capability set above is the working core. The final v1 subcategory list for this page is being finalized — details land here as they are confirmed, not before.</p>
+      </section>
+
+      <div class="cta-band">
+        <h2>See what runs it</h2>
+        <p>Bridge drives the Flare models — and the live demo runs the same stack on our hardware at home.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="models.html">Flare Models</a>
+          <a class="btn btn-ghost" href="demo.html">Try the demo</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="hub-footer-mount"></div>
+<script src="../shared/hub-shell.js"></script>
+<script>HubShell.mount({ section: 'company', page: 'bridge' });</script>
+</body>
+</html>

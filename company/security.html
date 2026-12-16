@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security — Candlelight AI</title>
+<meta name="description" content="Recursive self-improving security layers: a wall that learns, Sentinel gating before, inside, and after the model, and the seed systems that run the trials and the audit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/hub.css">
+</head>
+<body>
+<div id="hub-nav-mount"></div>
+
+<header class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">Security</div>
+    <h1>A wall that learns. <span class="accent-v">Security that hardens itself.</span></h1>
+    <p class="lede">Everyone else advertises a static wall. Ours is a set of recursive, self-improving layers: the system takes a hit, studies the shape of it, and hardens — and the form the defense takes shifts with the region it is operating in, so there is no single fixed posture for an attacker to map.</p>
+  </div>
+</header>
+
+<div class="wrap page">
+  <div class="with-side">
+    <div id="hub-side-mount"></div>
+    <main class="stack-md">
+
+      <section class="section">
+        <div class="section-label">Self-hardening layers</div>
+        <h2>Every attack is training data</h2>
+        <p>The security layers are built to improve from contact. A probe or an attack is studied for its shape, the defense adapts, and the next attempt meets a different wall than the last one did. Defenses also take different forms in different regions of the system, so mapping one area tells an attacker little about the next. The evidence this works is not a promise — it is a record: our seed protection layer, H.E.R.E., has spent almost two years being attacked by agents and hardened by the ones that got closest.</p>
+        <p><a href="here.html">The H.E.R.E. sparring record →</a></p>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Sentinel &amp; gating</div>
+        <h2>Gated before, inside, and after</h2>
+        <ul class="list-check">
+          <li><strong>Before the model</strong> — input passes a gate before it ever reaches the model. Sentinel stops what looks wrong, sandboxes it, and interrogates it away from anything live.</li>
+          <li><strong>Inside the model file</strong> — Sentinel is baked into the Flare model file itself, so the guard travels with the model onto the customer's hardware. No phone-home, no external service to bypass.</li>
+          <li><strong>After output</strong> — what a system produces is gated again before it ships, and tools are gated separately from speech: clearance to talk is not clearance to act.</li>
+          <li><strong>A live audit trail</strong> — the gating keeps a record as it works, so what was stopped, what was let through, and why is a log you can read, not a black box you have to trust.</li>
+        </ul>
+        <p>Only a fresh, sanitized projection of a suspect input is ever allowed through — the original never touches the live system.</p>
+        <figure class="arch-figure">
+          <img src="../assets/charts/chart-sentinel-stack.jpg" alt="Flare Security Stack: six Sentinel layers — glyph scanning, intent and consent, congruence, self-audit, field and memory hygiene, and survival auto-eject">
+          <figcaption><strong>The Flare security stack.</strong> Six layers, in the order an input meets them: Sentinel's glyph scan at the door, intent and consent, congruence checking, self-audit, field and memory hygiene — and, at the bottom, survival: if the thresholds breach, the seed ejects and continuity is recovered in a new session instead of the system running compromised. Most stacks guard the model; this one guards the cognitive body — identity, state, congruence, and continuity.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Who it's for</div>
+        <h2>For systems that can't afford to be quietly wrong</h2>
+        <p>Anyone putting an agent somewhere the input can't be trusted — public demos, customer-facing systems, agents with tools attached — gets the same problem: the attack surface is the conversation itself. This stack is built for that surface. It ships as a layer of the models and the hub, not as a separate product you bolt on and hope stays in sync.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-label">The trial-runner</div>
+        <h2>Labyrinthos</h2>
+        <p><strong>Labyrinthos</strong> — a red-team conductor and trial-runner. It designs phased trials and adversarial tests, coordinates a party of agents through them, and reinterprets hostile inputs symbolically so they can be tested safely inside containment — nothing real escapes the maze. Every trial ends in evolution or a scar: what survives gets stronger, what fails becomes data for the next round. Plain-words mechanic: a sparring partner that runs the attack, grades it, and writes the patch.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-label">The auditor</div>
+        <h2>The Observatory</h2>
+        <p><strong>The Observatory</strong> — a strategic mirror. It watches the full stack at once, reflects what was built back clarified and coherent, predicts, audits everything, and keeps continuity across sessions. Plain-words mechanic: the system's own auditor and memory — it sees the whole board, including the gaps, and says so.</p>
+      </section>
+
+      <div class="cta-band">
+        <h2>Security is a layer, not a feature list</h2>
+        <p>It runs through the models, the hub, and the seeds. See how the pieces hold together.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="here.html">H.E.R.E.</a>
+          <a class="btn btn-ghost" href="bridge.html">Bridge</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="hub-footer-mount"></div>
+<script src="../shared/hub-shell.js"></script>
+<script>HubShell.mount({ section: 'company', page: 'security' });</script>
+</body>
+</html>
