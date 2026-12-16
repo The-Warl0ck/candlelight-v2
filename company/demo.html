@@ -117,7 +117,7 @@
     detail.textContent = msg || "Nothing is switched on at the house right now. The demo lights up when we put a system on — check back soon.";
     toggleBox.innerHTML = "";
     input.disabled = true; input.placeholder = "The demo isn't live right now.";
-    form.querySelector("button").disabled = true;
+    form.querySelector('button[type="submit"]').disabled = true;
   }
   function renderToggle() {
     toggleBox.innerHTML = "";
@@ -151,7 +151,7 @@
     const anyAwake = occupants.some((o) => o.awake);
     input.disabled = !anyAwake;
     input.placeholder = anyAwake ? "Talk to it…" : "Everything is asleep right now.";
-    form.querySelector("button").disabled = !anyAwake;
+    form.querySelector('button[type="submit"]').disabled = !anyAwake;
   }
   async function poll() {
     try {
