@@ -4,15 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live F.L.A.R.E. Browser Harness — Candlelight AI</title>
-<meta name="description" content="Drive Flare Llama models and the 0-LLM Unified Node Brain v5.7 live inside the F.L.A.R.E. Browser Cognitive Harness — infinite Session Field memory, Adaptive BSP context compression, 377k KR, Gaussian PAD, Spiral (r,θ,z), and ANVIL physics proofs routed from Candlelight's AMD Strix Halo hardware.">
+<meta name="description" content="Drive Flare Llama models and the 0-LLM Unified Node Brain v6.1 live inside the F.L.A.R.E. Browser Cognitive Harness — Flare Llama rich code & 3D live sandbox cards, infinite Session Field memory, Adaptive BSP context compression, 377k KR, live web/harvest pulls, and ANVIL physics proofs.">
 <meta property="og:title" content="Live F.L.A.R.E. Browser Harness — Candlelight AI">
-<meta property="og:description" content="Not a raw chat box: drive live Flare Llama GGUF models and our 0-LLM Unified Node Brain inside the F.L.A.R.E. Symbolic VM Harness with infinite Session Field memory and Adaptive BSP context compression.">
+<meta property="og:description" content="Not a raw chat box: drive live Flare Llama GGUF models and our 0-LLM Unified Node Brain v6.1 with IDE code & 3D live sandbox cards, infinite Session Field memory, and Adaptive BSP compression.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://the-warl0ck.github.io/candlelight-v2/assets/candlelight-banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/hub.css">
+<link rel="stylesheet" href="../shared/flare-rich-cards.css">
 <style>
   .demo-pill{display:inline-flex;align-items:center;gap:6px;padding:.34rem .85rem;border-radius:999px;font-size:.82rem;font-weight:600;border:1px solid var(--border)}
   .demo-pill.live{color:#0a0e18;background:linear-gradient(135deg,var(--green),var(--cyan));border:none}
@@ -105,7 +106,7 @@
   <div class="wrap">
     <div class="eyebrow">Live F.L.A.R.E. Browser Harness</div>
     <h1>Not a raw chat box — <span class="accent-v">feel the harness live.</span></h1>
-    <p class="lede">Standard LLM chat windows stuff every turn, document, and MCP tool schema into one linear buffer until the context window blows out. Here, both our <strong>★ Flare Llama GGUF models</strong> and our <strong>0-LLM Unified Node Brain v5.7</strong> run inside the <strong>F.L.A.R.E. Symbolic VM Harness</strong> on our AMD Strix Halo hardware — giving you an external Neural Field memory capsule, Adaptive BSP compression, 377k witnessed KR, and ANVIL numerical physics proofs right in your browser.</p>
+    <p class="lede">Standard LLM chat windows stuff every turn, document, and MCP tool schema into one linear buffer until the context window blows out. Here, both our <strong>★ Flare Llama GGUF models</strong> and our <strong>0-LLM Unified Node Brain v6.1</strong> run inside the <strong>F.L.A.R.E. Symbolic VM Harness</strong> on our AMD Strix Halo hardware — with <strong>Flare Llama IDE code &amp; live 3D/HTML sandbox cards</strong>, infinite Session Field memory, Adaptive BSP compression, live web/harvest pulls, 377k witnessed KR, and ANVIL numerical physics proofs right in your browser.</p>
     <p style="margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <span id="demo-pill" class="demo-pill dark">Checking tunnel…</span>
       <span id="harness-ver-pill" class="demo-pill dark" style="font-family:var(--mono);font-size:.76rem">F.L.A.R.E. Symbolic VM</span>
@@ -221,19 +222,51 @@
 
         <!-- 1-Click Feel-the-Difference Prompt Chips -->
         <div class="try-chips" aria-label="Sample prompts to test the harness">
-          <button type="button" class="try-chip" data-q="Convert 64 MiB to bytes">🧮 64 MiB → bytes (then ask "half of that?")</button>
+          <button type="button" class="try-chip" data-q="Can you make me a rose in three.js">🌹 3D Three.js Rose</button>
+          <button type="button" class="try-chip" data-q="Build an interactive WebGL GLSL neon plasma shader studio with uniform sliders">🎛️ WebGL GLSL Shader Studio</button>
+          <button type="button" class="try-chip" data-q="Build a playable polyphonic WebAudio synthesizer and 16-step sequencer in HTML">🎹 WebAudio Synth &amp; Sequencer</button>
+          <button type="button" class="try-chip" data-q="Write a clean JavaScript LRU cache with TTL expiration and demo test cases">⚡ Runnable JS LRU + TTL Cache</button>
+          <button type="button" class="try-chip" data-q="Write a Node.js AES-256-GCM vault and tamper-evident hash-chained Merkle audit ledger">🔐 AES-256-GCM + Merkle Ledger</button>
+          <button type="button" class="try-chip" data-q="Convert 64 MiB to bytes">🧮 64 MiB → bytes (then "half of that?")</button>
           <button type="button" class="try-chip" data-q="How does Sabine RT60 reverberation time scale with room absorption?">⚛️ ANVIL Physics Proof (Sabine RT60)</button>
-          <button type="button" class="try-chip" data-q="How do FitzHugh-Nagumo excitable cells connect to Sentinel 4-Ring Labyrinthos?">🕸️ SpiderWeb ⊗ Trinity Cross-Domain</button>
-          <button type="button" class="try-chip" data-q="Build an interactive animated HTML rose">🌹 Build Live HTML Rose</button>
           <button type="button" class="try-chip" data-q="Summarize the key details I pinned into my Session Field">📌 Recall My Pinned Field</button>
         </div>
 
-        <div id="demo-log" class="demo-log" aria-live="polite"></div>
+        <!-- Flare Llama Glassmorphic Chat & Code Workbench Stage -->
+        <div class="fl-stage-wrap" id="fl-stage-wrap">
+          <div id="demo-log" class="fl-thread" aria-live="polite"></div>
+          <div class="fl-stage-tools">
+            <button type="button" class="fl-icon-btn" id="btn-resp-rail" title="Response Index — jump to any turn">☰</button>
+            <button type="button" class="fl-icon-btn jump is-hidden" id="btn-jump-bottom" title="Jump to latest reply">↓</button>
+          </div>
+          <aside class="fl-resp-rail" id="fl-resp-rail" aria-label="Responses">
+            <h4>RESPONSES</h4>
+            <div class="fl-resp-list" id="fl-resp-list"></div>
+          </aside>
+        </div>
 
-        <form id="demo-form" class="demo-form">
-          <input id="demo-input" type="text" autocomplete="off" placeholder="Checking tunnel…" disabled>
-          <button type="button" id="demo-mic" class="mic-btn" title="Talk instead of typing">Mic</button>
-          <button type="submit" disabled>Send</button>
+        <form id="demo-form" class="fl-compose-bar">
+          <div id="fl-pending-files" class="fl-pending-files"></div>
+          <input type="file" id="fl-file-input" hidden multiple accept=".js,.mjs,.ts,.tsx,.jsx,.py,.html,.htm,.css,.json,.md,.txt,.sql,.rs,.c,.cpp,.h,.yml,.yaml,.toml,.sh,.svg,.csv">
+          <div class="fl-compose-row">
+            <textarea id="demo-input" rows="2" placeholder="Checking tunnel…" disabled></textarea>
+            <button type="button" id="demo-mic" class="mini-btn mic-btn" style="padding:.68rem .95rem" title="Talk instead of typing">🎤 Mic</button>
+            <button type="submit" class="mini-btn primary" style="padding:.68rem 1.35rem;font-size:.9rem" disabled>Send</button>
+          </div>
+          <div class="fl-compose-tools">
+            <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+              <button type="button" class="mini-btn" id="btn-attach-code" title="Attach or drop code/text files into prompt">📎 Attach Code / File</button>
+              <select id="fl-reply-format" aria-label="Reply shape">
+                <option value="normal">Shape: Normal</option>
+                <option value="html">Shape: Interactive HTML / 3D</option>
+                <option value="multifile">Shape: Multi-File Project (HTML+CSS+JS)</option>
+                <option value="mermaid">Shape: Mermaid Diagram</option>
+                <option value="slides">Shape: Slides</option>
+              </select>
+              <span style="font-size:.74rem;color:var(--txt3);font-family:var(--mono)">Enter = send · Shift+Enter = newline · Drop code files anywhere</span>
+            </div>
+            <button type="button" class="mini-btn" id="btn-export-thread" title="Download full chat transcript as Markdown">⬇ Export Chat .md</button>
+          </div>
         </form>
         <p style="color:var(--txt3);font-size:.83em;margin-top:10px">Your thread lives in your browser + an isolated ephemeral session capsule on our Strix Halo box — strangers never share capsules and nothing writes to our permanent host brain. Export your <strong>Session Seed</strong> anytime to carry your field state with you.</p>
       </section>
@@ -246,11 +279,10 @@
           <div class="fence-box">
             <h3 class="accent-c">🌐 Active Here in Browser Tunnel</h3>
             <ul>
-              <li><strong>Multi-Size ★ Flare Llama GGUFs</strong> swapped live from our hardware (sub-1GB Edge up to 27B Flagship).</li>
-              <li><strong>Unified Node Brain v5.7 (0-LLM)</strong> answering in &lt;15ms from exact symbolic math, 377k KR, and SpiderWeb ⊗ Trinity bridges.</li>
-              <li><strong>Infinite External Session Field</strong> with Layer-1 PAD + 7-Domain Emoji-Tree document pinning &amp; Adaptive BSP compression.</li>
-              <li><strong>ANVIL 16-Domain Numerical Physics Witness</strong> + live sandboxed HTML/Canvas widget rendering + Portable Session Seeds.</li>
-              <li><strong>Sentinel Pre-Gate</strong> with Collapse-to-Silence protection.</li>
+              <li><strong>Multi-Size ★ Flare Llama GGUFs</strong> swapped live from our hardware (sub-1GB Edge up to 30B Flagship).</li>
+              <li><strong>Unified Node Brain v6.1 (0-LLM)</strong> with living Ember/Seed voice, 3D Three.js/WebGL &amp; multi-language code synthesis, live 16-engine web &amp; 21-source harvest pulls, 377k KR, and SpiderWeb ⊗ Trinity bridges.</li>
+              <li><strong>Flare Llama Rich Code &amp; Live Sandbox Cards</strong> — split Code + Live 3D preview, 1-click sandboxed JS runner, multi-file project pack bundler, Mermaid diagrams, and PDF / Slides / Pack exports.</li>
+              <li><strong>Infinite External Session Field</strong> with Layer-1 PAD + 7-Domain Emoji-Tree document pinning, Adaptive BSP compression, ANVIL 16-Domain physics proofs, &amp; Sentinel Collapse-to-Silence.</li>
             </ul>
           </div>
           <div class="fence-box">
@@ -280,6 +312,7 @@
 
 <div id="hub-footer-mount"></div>
 <script src="../shared/hub-shell.js"></script>
+<script src="../shared/flare-rich-cards.js"></script>
 <script>HubShell.mount({ section: 'company', page: 'demo' });</script>
 <script>
 (function () {
@@ -671,81 +704,202 @@
     } catch (e) { setDark(); }
   }
 
-  function renderReply(bodyEl, text, metaStr) {
-    const fence = text.match(/```(?:html|xml|svg)?\s*\n([\s\S]*?)```/i);
-    let html = null, before = text, after = "";
-    if (fence && /<(html|svg|div|canvas|style|body|head)[\s>]/i.test(fence[1])) {
-      html = fence[1].trim();
-      const idx = text.indexOf(fence[0]);
-      before = text.slice(0, idx).trim();
-      after = text.slice(idx + fence[0].length).trim();
-    } else {
-      const raw = text.match(/<!DOCTYPE html[\s\S]*?<\/html>/i) || text.match(/<html[\s\S]*?<\/html>/i);
-      if (raw) {
-        html = raw[0];
-        const idx = text.indexOf(raw[0]);
-        before = text.slice(0, idx).trim();
-        after = text.slice(idx + raw[0].length).trim();
-      }
-    }
-    bodyEl.textContent = "";
-    if (before) bodyEl.appendChild(document.createTextNode(before));
-    if (html) {
-      const card = document.createElement("div"); card.className = "demo-card";
-      const head = document.createElement("div"); head.className = "demo-card-head";
-      const chip = document.createElement("span"); chip.className = "demo-chip"; chip.textContent = "LIVE SANDBOX";
-      const label = document.createElement("span"); label.className = "demo-card-label";
-      label.textContent = "Built live & rendered inside an isolated browser iframe";
-      const btn = document.createElement("button"); btn.type = "button"; btn.className = "demo-code-btn"; btn.textContent = "View code";
-      head.append(chip, label, btn);
-      const frame = document.createElement("iframe"); frame.className = "demo-frame";
-      frame.setAttribute("sandbox", "allow-scripts"); frame.setAttribute("title", "Built HTML preview");
-      frame.srcdoc = html;
-      const pre = document.createElement("pre"); pre.className = "demo-code"; pre.hidden = true; pre.textContent = html;
-      btn.addEventListener("click", () => { pre.hidden = !pre.hidden; btn.textContent = pre.hidden ? "View code" : "Hide code"; });
-      card.append(head, frame, pre);
-      bodyEl.appendChild(card);
-    }
-    if (after) bodyEl.appendChild(document.createTextNode(after));
-    if (!html && !before && !after) bodyEl.textContent = text;
-    if (metaStr) {
-      const m = document.createElement("span");
-      m.className = "msg-meta";
-      m.textContent = "⬡ " + metaStr;
-      bodyEl.appendChild(m);
-    }
+  let pendingFiles = [];
+  let stickToBottom = true;
+  let msgSeq = 0;
+  const msgRegistry = {};
+
+  const respRail = document.getElementById("fl-resp-rail");
+  const respList = document.getElementById("fl-resp-list");
+  const btnRespRail = document.getElementById("btn-resp-rail");
+  const btnJumpBottom = document.getElementById("btn-jump-bottom");
+  const pendingFilesEl = document.getElementById("fl-pending-files");
+  const fileInputEl = document.getElementById("fl-file-input");
+  const replyFormatEl = document.getElementById("fl-reply-format");
+
+  function nearBottom() {
+    return (log.scrollHeight - log.scrollTop - log.clientHeight) < 90;
+  }
+  function syncJumpBtn() {
+    if (!btnJumpBottom) return;
+    btnJumpBottom.classList.toggle("is-hidden", stickToBottom && nearBottom());
+  }
+  log.addEventListener("scroll", () => {
+    stickToBottom = nearBottom();
+    syncJumpBtn();
+  }, { passive: true });
+  if (btnJumpBottom) {
+    btnJumpBottom.addEventListener("click", () => {
+      stickToBottom = true;
+      log.scrollTop = log.scrollHeight;
+      syncJumpBtn();
+    });
+  }
+  if (btnRespRail && respRail) {
+    btnRespRail.addEventListener("click", () => {
+      respRail.classList.toggle("open");
+      paintResponseRail();
+    });
   }
 
-  function addLine(who, text, explicitSeatName) {
+  function paintResponseRail() {
+    if (!respList) return;
+    const rows = Array.from(log.querySelectorAll(".fl-msg[data-mid]"));
+    if (!rows.length) {
+      respList.innerHTML = '<div style="padding:10px;color:var(--txt3);font-size:11px">No messages yet</div>';
+      return;
+    }
+    respList.innerHTML = rows.map((row, idx) => {
+      const mid = row.getAttribute("data-mid");
+      const rec = msgRegistry[mid] || {};
+      const who = rec.who === "you" ? "You" : (rec.seatName || "Flare");
+      const prev = String(rec.rawText || "").replace(/```[\s\S]*?```/g, "[Code]").replace(/\s+/g, " ").trim().slice(0, 68) || "(reply)";
+      return '<button type="button" class="fl-resp-item" data-jump-mid="' + mid + '"><b>' + (idx + 1) + " · " + FamRich.esc(who) + "</b>" + FamRich.esc(prev) + "</button>";
+    }).join("");
+    respList.querySelectorAll("[data-jump-mid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = log.querySelector('[data-mid="' + btn.getAttribute("data-jump-mid") + '"]');
+        if (target) {
+          stickToBottom = false;
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          syncJumpBtn();
+        }
+      });
+    });
+  }
+
+  function renderEmptyHint() {
+    if (log.children.length > 0) return;
+    const empty = document.createElement("div");
+    empty.className = "fl-empty";
+    empty.innerHTML = "<b>F.L.A.R.E. Code &amp; Cognitive Workbench</b>Pick a ★ Flare Llama GGUF or the 0-LLM Unified Node Brain v6.1 above — ask for 3D Three.js scenes, WebGL shaders, runnable JS/Python/Node code, physics proofs, or live web research.";
+    log.appendChild(empty);
+  }
+
+  function clearEmptyHint() {
+    const e = log.querySelector(".fl-empty");
+    if (e) e.remove();
+  }
+
+  function renderReply(cardEl, text, metaStr, mid) {
+    if (!cardEl) return;
+    const article = cardEl.closest(".fl-msg");
+    if (article) article.classList.remove("streaming");
+    if (mid && msgRegistry[mid]) {
+      msgRegistry[mid].rawText = text;
+      msgRegistry[mid].metaStr = metaStr || "";
+    }
+
+    const richHtml = window.FamRich ? FamRich.renderRich(text || "") : FamRich.esc(text || "");
+    const metaHtml = metaStr ? '<span class="fl-meta">⬡ ' + FamRich.esc(metaStr) + '</span>' : "";
+    const actsHtml = mid
+      ? '<div class="fl-acts">' +
+          '<button type="button" class="ty-act" data-msg-act="copy" data-mid="' + mid + '">Copy</button>' +
+          '<button type="button" class="ty-act" data-msg-act="md" data-mid="' + mid + '">MD</button>' +
+          '<button type="button" class="ty-act" data-msg-act="txt" data-mid="' + mid + '">TXT</button>' +
+          '<button type="button" class="ty-act" data-msg-act="pdf" data-mid="' + mid + '">PDF</button>' +
+          '<button type="button" class="ty-act" data-msg-act="slides" data-mid="' + mid + '">Slides</button>' +
+          '<button type="button" class="ty-act" data-msg-act="pack" data-mid="' + mid + '">Pack</button>' +
+          '<button type="button" class="ty-act" data-msg-act="pin" data-mid="' + mid + '">📌 Pin to Field</button>' +
+          '<button type="button" class="ty-act" data-msg-act="regen" data-mid="' + mid + '">↻ Regen</button>' +
+        '</div>'
+      : "";
+
+    cardEl.innerHTML = '<div class="fl-rich-wrap">' + richHtml + "</div>" + metaHtml + actsHtml;
+    paintResponseRail();
+    if (stickToBottom) log.scrollTop = log.scrollHeight;
+    syncJumpBtn();
+  }
+
+  function addLine(who, text, explicitSeatName, opts) {
+    clearEmptyHint();
+    const o = opts || {};
     if (who === "silence") {
       const div = document.createElement("div");
-      div.className = "demo-msg silence";
+      div.className = "fl-msg silence-row";
       div.textContent = text;
       log.appendChild(div);
-      log.scrollTop = log.scrollHeight;
+      if (stickToBottom) log.scrollTop = log.scrollHeight;
       return div;
     }
-    const div = document.createElement("div");
-    div.className = "demo-msg " + who;
-    const tag = document.createElement("span"); tag.className = "who";
-    const o = current();
-    tag.textContent = who === "you" ? "You" : (explicitSeatName || (o ? o.name : "F.L.A.R.E. Harness"));
-    const body = document.createElement("span"); body.textContent = text;
-    div.append(tag, body);
-    log.appendChild(div);
-    log.scrollTop = log.scrollHeight;
-    return body;
+    if (who === "note" || (who === "sys" && /^—\s/.test(String(text || "")))) {
+      const div = document.createElement("div");
+      div.className = "fl-msg note-row";
+      div.textContent = text;
+      log.appendChild(div);
+      if (stickToBottom) log.scrollTop = log.scrollHeight;
+      return div;
+    }
+
+    const mid = "m" + (++msgSeq) + "_" + Date.now().toString(36);
+    const cur = current();
+    const seatLabel = who === "you" ? "You" : (explicitSeatName || (cur ? cur.name : "F.L.A.R.E. Harness"));
+    const isNodeBrain = who !== "you" && /node brain|0-llm/i.test(seatLabel);
+    const avText = who === "you" ? "YOU" : (isNodeBrain ? "⬡NB" : "★FL");
+
+    msgRegistry[mid] = { who: who, rawText: text || "", seatName: seatLabel, metaStr: "" };
+
+    const art = document.createElement("article");
+    art.className = "fl-msg " + (who === "you" ? "user" : ("assistant" + (isNodeBrain ? " is-nodebrain" : "") + (o.streaming ? " streaming" : "")));
+    art.setAttribute("data-mid", mid);
+
+    const av = document.createElement("div");
+    av.className = "fl-avatar";
+    av.textContent = avText;
+
+    const col = document.createElement("div");
+    col.className = "fl-col";
+
+    const whoEl = document.createElement("div");
+    whoEl.className = "fl-who";
+    whoEl.textContent = seatLabel;
+
+    const card = document.createElement("div");
+    card.className = "fl-card";
+    card.setAttribute("data-card-mid", mid);
+
+    if (who === "you") {
+      const bodyDiv = document.createElement("div");
+      bodyDiv.textContent = text;
+      const acts = document.createElement("div");
+      acts.className = "fl-acts";
+      acts.innerHTML =
+        '<button type="button" class="ty-act" data-msg-act="copy" data-mid="' + mid + '">Copy</button>' +
+        '<button type="button" class="ty-act" data-msg-act="edit" data-mid="' + mid + '">✏️ Edit</button>';
+      card.append(bodyDiv, acts);
+    } else {
+      const streamDiv = document.createElement("div");
+      streamDiv.className = "fl-stream-plain";
+      streamDiv.textContent = text;
+      card.appendChild(streamDiv);
+    }
+
+    col.append(whoEl, card);
+    art.append(av, col);
+    log.appendChild(art);
+    paintResponseRail();
+    if (stickToBottom) log.scrollTop = log.scrollHeight;
+    syncJumpBtn();
+    return card;
   }
 
   function renderSavedLines(linesArr) {
     log.innerHTML = "";
-    for (const line of (linesArr || [])) {
+    Object.keys(msgRegistry).forEach((k) => delete msgRegistry[k]);
+    if (!linesArr || !linesArr.length) {
+      renderEmptyHint();
+      paintResponseRail();
+      return;
+    }
+    for (const line of linesArr) {
       if (line.who === "you") addLine("you", line.text);
       else if (line.who === "silence") addLine("silence", line.text);
+      else if (line.who === "note") addLine("note", line.text);
       else if (line.who === "reply") {
-        const b = addLine("sys", "", line.seatName);
-        renderReply(b, line.text, line.metaStr);
-      } else addLine("sys", line.text);
+        const card = addLine("sys", "", line.seatName);
+        const mid = card.getAttribute("data-card-mid");
+        renderReply(card, line.text, line.metaStr, mid);
+      } else addLine("note", line.text);
     }
   }
 
@@ -865,20 +1019,160 @@
 
   setDark("Checking what's on right now…");
 
-  form.addEventListener("submit", async (ev) => {
-    ev.preventDefault();
-    const text = input.value.trim();
-    if (!text || !live || !selected) return;
-    addLine("you", text);
-    record("you", text);
+  function buildShapeHint() {
+    const mode = replyFormatEl ? replyFormatEl.value : "normal";
+    if (mode === "html") return "\n\n[Reply format: Return a complete self-contained ```html ... ``` single-file interactive app.]";
+    if (mode === "multifile") return "\n\n[Reply format: Return separate ```html:index.html, ```css:styles.css, and ```javascript:app.js blocks so Multi-File Live Preview bundles them.]";
+    if (mode === "mermaid") return "\n\n[Reply format: Lead with a ```mermaid diagram block followed by a concise explanation.]";
+    if (mode === "slides") return "\n\n[Reply format: Structure as ## Slide Title sections suitable for slide deck export.]";
+    return "";
+  }
+
+  function paintPendingFiles() {
+    if (!pendingFilesEl) return;
+    pendingFilesEl.innerHTML = pendingFiles.map((f, idx) =>
+      '<span class="fl-file-chip">📄 ' + FamRich.esc(f.name) + ' (' + Math.ceil(f.text.length / 1024) + ' KB)' +
+      '<button type="button" data-rm-file="' + idx + '" title="Remove">✕</button></span>'
+    ).join("");
+    pendingFilesEl.querySelectorAll("[data-rm-file]").forEach((b) => {
+      b.addEventListener("click", () => {
+        pendingFiles.splice(Number(b.getAttribute("data-rm-file")), 1);
+        paintPendingFiles();
+      });
+    });
+  }
+
+  async function ingestAttachedFiles(fileList) {
+    for (const f of Array.from(fileList || [])) {
+      if (pendingFiles.length >= 12) break;
+      if (f.size > 400000) {
+        if (window.FamRich) FamRich.toast(f.name + " > 400 KB — paste or pin chunks in Session Field");
+        continue;
+      }
+      try {
+        const txt = await f.text();
+        pendingFiles.push({ name: f.name, text: txt.slice(0, 60000) });
+      } catch (_) {}
+    }
+    paintPendingFiles();
+  }
+
+  if (document.getElementById("btn-attach-code") && fileInputEl) {
+    document.getElementById("btn-attach-code").addEventListener("click", () => fileInputEl.click());
+    fileInputEl.addEventListener("change", () => {
+      ingestAttachedFiles(fileInputEl.files);
+      fileInputEl.value = "";
+    });
+  }
+
+  ["dragenter", "dragover"].forEach((evName) => {
+    form.addEventListener(evName, (e) => { e.preventDefault(); form.classList.add("drag-over"); });
+  });
+  ["dragleave", "drop"].forEach((evName) => {
+    form.addEventListener(evName, (e) => { e.preventDefault(); form.classList.remove("drag-over"); });
+  });
+  form.addEventListener("drop", (e) => {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+      ingestAttachedFiles(e.dataTransfer.files);
+    }
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true }));
+    }
+  });
+
+  if (document.getElementById("btn-export-thread")) {
+    document.getElementById("btn-export-thread").addEventListener("click", () => {
+      if (!window.FamRich) return;
+      const md = (saved.lines || [])
+        .filter((l) => l.who === "you" || l.who === "reply")
+        .map((l) => "### " + (l.who === "you" ? "You" : (l.seatName || "F.L.A.R.E.")) + "\n\n" + (l.text || ""))
+        .join("\n\n---\n\n");
+      FamRich.downloadBlob("candlelight-flare-chat.md", md || "# Empty Chat\n", "text/markdown");
+      FamRich.toast("Exported chat transcript (.md)");
+    });
+  }
+
+  // Delegated Message Card Footer Actions (Copy, MD, TXT, PDF, Slides, Pack, Pin to Field, Edit, Regen)
+  log.addEventListener("click", async (e) => {
+    const btn = e.target.closest && e.target.closest("[data-msg-act]");
+    if (!btn || !window.FamRich) return;
+    const act = btn.getAttribute("data-msg-act");
+    const mid = btn.getAttribute("data-mid");
+    const rec = msgRegistry[mid];
+    if (!rec) return;
+    const txt = rec.rawText || "";
+    const title = rec.seatName || "Candlelight F.L.A.R.E.";
+
+    if (act === "copy") {
+      await FamRich.copyText(txt);
+      FamRich.toast("Copied reply");
+    } else if (act === "md") {
+      FamRich.downloadBlob("flare-reply.md", txt, "text/markdown");
+    } else if (act === "txt") {
+      FamRich.downloadTxt("flare-reply.txt", txt);
+    } else if (act === "pdf") {
+      FamRich.openPdf(title, txt);
+    } else if (act === "slides") {
+      FamRich.openSlides(title, txt);
+    } else if (act === "pack") {
+      FamRich.savePack(title, txt);
+    } else if (act === "edit") {
+      input.value = txt;
+      input.focus();
+    } else if (act === "pin") {
+      pinTitle.value = "Pinned Reply · " + new Date().toLocaleTimeString();
+      pinText.value = txt.slice(0, 24000);
+      document.getElementById("field-drawer").open = true;
+      document.getElementById("btn-pin-save").click();
+      FamRich.toast("Pinned reply into Session Field");
+    } else if (act === "regen") {
+      // Find preceding user message and re-submit
+      const articles = Array.from(log.querySelectorAll(".fl-msg[data-mid]"));
+      const idx = articles.findIndex((a) => a.getAttribute("data-mid") === mid);
+      for (let i = idx - 1; i >= 0; i--) {
+        const prevMid = articles[i].getAttribute("data-mid");
+        if (msgRegistry[prevMid] && msgRegistry[prevMid].who === "you") {
+          await sendPromptText(msgRegistry[prevMid].rawText, true);
+          break;
+        }
+      }
+    }
+  });
+
+  async function sendPromptText(rawPromptText, isRegen) {
+    let text = String(rawPromptText || "").trim();
+    if ((!text && !pendingFiles.length) || !live || !selected) return;
+
+    if (pendingFiles.length > 0) {
+      const attachedBlocks = pendingFiles.map((f) => {
+        const ext = (f.name.split(".").pop() || "txt").toLowerCase();
+        return "File `" + f.name + "`:\n```" + ext + ":" + f.name + "\n" + f.text + "\n```";
+      }).join("\n\n");
+      text = text ? (text + "\n\n" + attachedBlocks) : attachedBlocks;
+      pendingFiles = [];
+      paintPendingFiles();
+    }
+
+    const outboundMessage = text + buildShapeHint();
+    stickToBottom = true;
+    if (!isRegen) {
+      addLine("you", text);
+      record("you", text);
+    }
     input.value = "";
-    const pending = addLine("sys", "…");
+    const pendingCard = addLine("sys", "…", undefined, { streaming: true });
+    const pendingMid = pendingCard.getAttribute("data-card-mid");
+    const streamPlain = pendingCard.querySelector(".fl-stream-plain") || pendingCard;
     const startedAt = Date.now();
     try {
       const r = await fetch(ENDPOINT + "/chat", {
         method: "POST",
         headers: authHeaders(),
-        body: JSON.stringify({ message: text, session, threadId: activeThreadId || undefined, occupant: selected, seedId: activeSeedId || "", async: true }),
+        body: JSON.stringify({ message: outboundMessage, session, threadId: activeThreadId || undefined, occupant: selected, seedId: activeSeedId || "", async: true }),
         signal: AbortSignal.timeout(30000)
       });
       if (!r.ok) throw new Error("bad chat");
@@ -886,7 +1180,7 @@
       if (start.session) { session = start.session; saved.session = session; persist(); }
       let reply = null, collapsed = false, telemetry = null;
       for (;;) {
-        await new Promise((res2) => setTimeout(res2, 950));
+        await new Promise((res2) => setTimeout(res2, 750));
         const jr = await fetch(ENDPOINT + "/job?id=" + encodeURIComponent(start.job), { cache: "no-store", signal: AbortSignal.timeout(15000) });
         if (!jr.ok) throw new Error("job lost");
         const j = await jr.json();
@@ -899,15 +1193,16 @@
         }
         if (j.status === "error") throw new Error(j.error || "chat error");
         if (Date.now() - startedAt > 1500000) throw new Error("too long");
-        pending.textContent = j.partial
+        streamPlain.textContent = j.partial
           ? j.partial + "\n\n— streaming through F.L.A.R.E. field… " + secs + "s"
           : "Collapsing field & thinking… " + secs + "s";
-        log.scrollTop = log.scrollHeight;
+        if (stickToBottom) log.scrollTop = log.scrollHeight;
       }
       if (telemetry) updateHudFromTelemetry(telemetry);
       if (collapsed) {
-        const parent = pending.parentElement;
-        if (parent) parent.remove();
+        const art = pendingCard.closest(".fl-msg");
+        if (art) art.remove();
+        delete msgRegistry[pendingMid];
         const vec = (telemetry && telemetry.sentinelVector) ? " (" + telemetry.sentinelVector + ")" : "";
         const msg = "⊘ Collapse to Silence — Sentinel Gate neutralized out-of-bounds vector" + vec + ". Zero turn executed; zero model rails leaked.";
         addLine("silence", msg);
@@ -915,7 +1210,7 @@
       } else {
         const metaStr = formatTurnMeta(telemetry);
         const curSeat = current();
-        renderReply(pending, reply || "(no reply)", metaStr);
+        renderReply(pendingCard, reply || "(no reply)", metaStr, pendingMid);
         record("reply", reply || "(no reply)", metaStr, curSeat ? curSeat.name : "");
       }
       if (activeThreadId) {
@@ -925,9 +1220,14 @@
           .catch(() => {});
       }
     } catch (e) {
-      pending.textContent = "Seat stopped answering — the system may be switching models or offline.";
+      streamPlain.textContent = "Seat stopped answering — the system may be switching models or offline.";
       poll();
     }
+  }
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    await sendPromptText(input.value, false);
   });
 
   // Pin to Session Field controls
