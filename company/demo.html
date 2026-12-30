@@ -178,7 +178,23 @@
           <span class="g-badge" id="gb-exact">0ms Exact Symbolic Solver</span>
           <span class="g-badge" id="gb-anvil">ANVIL 16-Domain Physics Proof</span>
           <span class="g-badge" id="gb-trinity">SpiderWeb ⊗ Trinity Bridge</span>
+          <span class="g-badge violet" id="gb-seed" style="display:none">🌱 Seed Lens Active</span>
           <span class="g-badge amber" id="gb-fence">Guest Fence: Desktop Hands Off</span>
+        </div>
+
+        <!-- 🌱 Equip Seed / Experience Realm Selector Bar -->
+        <div class="acct-bar" id="seed-equip-bar" style="border-color:rgba(184,157,255,.35);background:linear-gradient(135deg,rgba(26,18,48,.65),rgba(13,19,34,.92))">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1">
+            <span style="font-family:var(--mono);font-size:.77rem;color:var(--violet);font-weight:700">🌱 EQUIP SEED / REALM:</span>
+            <select id="seed-equip-select" aria-label="Choose active F.L.A.R.E. Seed or Experience Realm" style="max-width:360px">
+              <option value="">⚪ Raw Unseeded Harness (Baseline)</option>
+            </select>
+            <span id="seed-quota-pill" class="seat-tier" style="display:none"></span>
+            <button type="button" class="mini-btn" id="btn-seed-sample" style="display:none" title="Load a tailored prompt for this Seed or Experience Realm">✨ Try Seed Prompt</button>
+          </div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <a class="mini-btn primary" href="seeds.html#seed-me" style="text-decoration:none">🧬 Seed Me · Forge Personal Seed</a>
+          </div>
         </div>
 
         <!-- Pin to Session Field & Portable Session Seed Drawer -->
@@ -293,6 +309,16 @@
   const gbExact = document.getElementById("gb-exact");
   const gbAnvil = document.getElementById("gb-anvil");
   const gbTrinity = document.getElementById("gb-trinity");
+  const gbSeed = document.getElementById("gb-seed");
+  const seedSelect = document.getElementById("seed-equip-select");
+  const seedQuotaPill = document.getElementById("seed-quota-pill");
+  const btnSeedSample = document.getElementById("btn-seed-sample");
+
+  let seedCatalogData = null;
+  let activeSeedId = params.get("seed") || "";
+  if (!activeSeedId) {
+    try { activeSeedId = localStorage.getItem("candlelight-guest-seed") || ""; } catch (_) {}
+  }
 
   // Pin Drawer elements
   const pinCountBadge = document.getElementById("pin-count-badge");
@@ -376,11 +402,32 @@
     gbExact.className = "g-badge" + (t.exactSolver ? " on" : "");
     gbAnvil.className = "g-badge" + ((t.anvilPhysicsProof && t.anvilPhysicsProof.verified) ? " on" : "");
     gbTrinity.className = "g-badge" + (t.spiderwebTrinityBridge ? " violet" : "");
+    if (gbSeed) {
+      if (t.equippedSeed && t.equippedSeed.name) {
+        gbSeed.style.display = "inline-block";
+        const remTxt = t.equippedSeed.trialRemaining != null ? (" · " + t.equippedSeed.trialRemaining + " left") : "";
+        gbSeed.textContent = (t.equippedSeed.glyph || "🌱") + " " + t.equippedSeed.name.split("—")[0].trim() + remTxt;
+      } else {
+        gbSeed.style.display = activeSeedId ? "inline-block" : "none";
+      }
+    }
+    if (t.equippedSeed && t.equippedSeed.trialRemaining != null && seedQuotaPill) {
+      seedQuotaPill.style.display = "inline-block";
+      seedQuotaPill.textContent = t.equippedSeed.trialRemaining + " trial turns left";
+    }
   }
 
   function formatTurnMeta(t) {
     if (!t) return "";
     const parts = [];
+    if (t.equippedSeed && t.equippedSeed.name) {
+      parts.push((t.equippedSeed.glyph || "🌱") + " " + t.equippedSeed.name.split("—")[0].trim());
+    }
+    if (t.realmEvent && t.realmEvent.winner) {
+      parts.push("Victor:" + t.realmEvent.winner + " (+" + t.realmEvent.awardedFragment + ")");
+    } else if (t.realmEvent && t.realmEvent.summonedArchetypes) {
+      parts.push("Summoned:" + t.realmEvent.summonedArchetypes.length);
+    }
     if (t.via) parts.push(t.via);
     if (t.coreferenceResolved) parts.push("coref→\"" + (t.resolvedQuery || "").slice(0, 42) + "\"");
     if (t.contextCompression && t.contextCompression.contextSavedPct > 0) {
@@ -485,6 +532,132 @@
     } catch (e) {}
   }
 
+  async function refreshSeedCatalog() {
+    if (!live || !seedSelect) return;
+    try {
+      const r = await fetch(ENDPOINT + "/seeds/catalog?session=" + encodeURIComponent(session || ""), {
+        headers: authHeaders(),
+        cache: "no-store"
+      });
+      if (!r.ok) return;
+      const d = await r.json();
+      if (!d || !d.ok) return;
+      seedCatalogData = d;
+      const acct = d.quotas && d.quotas.accountState;
+      if (!params.get("seed") && acct && typeof acct.equippedSeedId === "string") {
+        activeSeedId = acct.equippedSeedId;
+      }
+
+      let html = '<option value="">⚪ Raw Unseeded Harness (Baseline)</option>';
+      if (acct && acct.personalSeed) {
+        const ps = acct.personalSeed;
+        html += '<optgroup label="My Bonded Personal Seed (Unlimited Turns)">' +
+          '<option value="personal_seed_v1">' + (ps.glyph || "🕯️") + " " + ps.name.replace(/</g, "&lt;") + " (Cohesion " + ((ps.gaussianPad && ps.gaussianPad.cohesion) || 80) + "%)</option>" +
+          "</optgroup>";
+      }
+      for (const tier of (d.tiers || [])) {
+        const seeds = (d.catalogSeeds || []).filter((s) => s.tier === tier.id);
+        if (!seeds.length) continue;
+        const rem = (acct && acct.trialRemainingByTier)
+          ? (acct.trialRemainingByTier[tier.id] + " trial left")
+          : ((d.quotas && d.quotas.guestTrialRemaining != null ? d.quotas.guestTrialRemaining : 3) + " guest preview");
+        html += '<optgroup label="' + tier.name.replace(/"/g, "&quot;") + " (" + rem + ')">';
+        for (const s of seeds) {
+          html += '<option value="' + s.id + '">' + s.glyph + " " + s.name.replace(/</g, "&lt;") + "</option>";
+        }
+        html += "</optgroup>";
+      }
+      seedSelect.innerHTML = html;
+      if ([...seedSelect.options].some((o) => o.value === activeSeedId)) {
+        seedSelect.value = activeSeedId;
+      } else {
+        activeSeedId = "";
+        seedSelect.value = "";
+      }
+      syncActiveSeedUi();
+    } catch (_) {}
+  }
+
+  function syncActiveSeedUi() {
+    if (!seedSelect) return;
+    const val = seedSelect.value || "";
+    activeSeedId = val;
+    if (!val) {
+      if (gbSeed) gbSeed.style.display = "none";
+      if (seedQuotaPill) seedQuotaPill.style.display = "none";
+      if (btnSeedSample) btnSeedSample.style.display = "none";
+      return;
+    }
+    const acct = seedCatalogData && seedCatalogData.quotas && seedCatalogData.quotas.accountState;
+    if (val === "personal_seed_v1" && acct && acct.personalSeed) {
+      if (gbSeed) {
+        gbSeed.style.display = "inline-block";
+        gbSeed.textContent = (acct.personalSeed.glyph || "🕯️") + " " + acct.personalSeed.name + " · Unlimited";
+      }
+      if (seedQuotaPill) {
+        seedQuotaPill.style.display = "inline-block";
+        seedQuotaPill.textContent = "Bonded Personal Slot · Unlimited";
+      }
+      if (btnSeedSample) {
+        btnSeedSample.style.display = "inline-flex";
+        btnSeedSample.dataset.sample = "Help me map out a sharp 3-step breakthrough plan on a complex multi-disciplinary project in my natural style.";
+      }
+      return;
+    }
+    const cat = seedCatalogData && (seedCatalogData.catalogSeeds || []).find((s) => s.id === val);
+    if (cat) {
+      if (gbSeed) {
+        gbSeed.style.display = "inline-block";
+        gbSeed.textContent = cat.glyph + " " + cat.name.split("—")[0].trim();
+      }
+      const rem = (acct && acct.trialRemainingByTier)
+        ? (acct.trialRemainingByTier[cat.tier] + "/" + acct.maxTrialTurnsPerTier + " trial turns")
+        : ((seedCatalogData.quotas.guestTrialRemaining ?? 3) + " guest preview turns");
+      if (seedQuotaPill) {
+        seedQuotaPill.style.display = "inline-block";
+        seedQuotaPill.textContent = rem;
+      }
+      if (btnSeedSample && cat.samplePrompt) {
+        btnSeedSample.style.display = "inline-flex";
+        btnSeedSample.dataset.sample = cat.samplePrompt;
+      }
+    }
+  }
+
+  if (seedSelect) {
+    seedSelect.addEventListener("change", async () => {
+      const val = seedSelect.value || "";
+      activeSeedId = val;
+      const auth = window.CandlelightAuth && window.CandlelightAuth.getAuth();
+      if (auth && auth.token) {
+        try {
+          await fetch(ENDPOINT + "/account/seeds/equip", {
+            method: "POST",
+            headers: authHeaders(),
+            body: JSON.stringify({ seedId: val })
+          });
+        } catch (_) {}
+      } else {
+        try { localStorage.setItem("candlelight-guest-seed", val); } catch (_) {}
+      }
+      syncActiveSeedUi();
+      const label = seedSelect.options[seedSelect.selectedIndex] ? seedSelect.options[seedSelect.selectedIndex].textContent : "Baseline";
+      const note = val ? ("— Equipped Seed / Realm: " + label + " —") : "— Unequipped Seed (Raw Unseeded F.L.A.R.E. Harness) —";
+      addLine("sys", note);
+      record("note", note);
+    });
+  }
+
+  if (btnSeedSample) {
+    btnSeedSample.addEventListener("click", () => {
+      const sp = btnSeedSample.dataset.sample || "";
+      if (sp) {
+        input.value = sp;
+        if (!input.disabled) input.focus();
+      }
+    });
+  }
+
   async function poll() {
     try {
       const r = await fetch(ENDPOINT + "/status", { signal: AbortSignal.timeout(8000), cache: "no-store" });
@@ -493,6 +666,7 @@
       if (s && s.online) {
         setLive(s);
         refreshSessionCapsule();
+        refreshSeedCatalog();
       } else setDark();
     } catch (e) { setDark(); }
   }
@@ -704,7 +878,7 @@
       const r = await fetch(ENDPOINT + "/chat", {
         method: "POST",
         headers: authHeaders(),
-        body: JSON.stringify({ message: text, session, threadId: activeThreadId || undefined, occupant: selected, async: true }),
+        body: JSON.stringify({ message: text, session, threadId: activeThreadId || undefined, occupant: selected, seedId: activeSeedId || "", async: true }),
         signal: AbortSignal.timeout(30000)
       });
       if (!r.ok) throw new Error("bad chat");
@@ -979,6 +1153,7 @@
 
   window.addEventListener("candlelight-auth-changed", (ev) => {
     syncAccountWorkspace(ev.detail || null);
+    refreshSeedCatalog();
   });
 
   poll().then(() => {

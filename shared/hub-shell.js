@@ -200,9 +200,11 @@
 
         <div id="cl-auth-signedin-view" style="display:none">
           <p style="margin:0 0 10px;font-size:.92rem">Signed in as <strong id="cl-acct-handle" style="color:var(--green)"></strong> (<span id="cl-acct-email"></span>)</p>
-          <p id="cl-acct-stats" style="font-family:var(--mono);font-size:.8rem;color:var(--txt2);margin-bottom:16px"></p>
+          <p id="cl-acct-stats" style="font-family:var(--mono);font-size:.8rem;color:var(--txt2);margin-bottom:8px"></p>
+          <p id="cl-acct-seed-stats" style="font-family:var(--mono);font-size:.8rem;color:var(--violet);margin-bottom:16px"></p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-primary btn-sm" id="cl-acct-go-demo" href="${depthPrefix()}company/demo.html">Open My Saved Chats</a>
+            <a class="btn btn-primary btn-sm" id="cl-acct-go-demo" href="${depthPrefix()}company/demo.html">Open Saved Chats</a>
+            <a class="btn btn-ghost btn-sm" id="cl-acct-go-seeds" href="${depthPrefix()}company/seeds.html#seed-me">🌱 My Seeds &amp; Seed Me</a>
             <button type="button" class="btn btn-ghost btn-sm" id="cl-acct-logout">Sign Out</button>
           </div>
         </div>
@@ -263,6 +265,7 @@
           user: r.json.user,
           threads: r.json.threads || [],
           activeThread: r.json.activeThread || null,
+          seedVault: r.json.seedVault || null,
         };
         saveStoredAuth({ token: authState.token, user: authState.user });
         document.getElementById('cl-inp-pass').value = '';
@@ -301,6 +304,16 @@
         if (me.ok && me.json && me.json.ok) {
           const cnt = (me.json.threads || []).length;
           document.getElementById('cl-acct-stats').textContent = cnt + (cnt === 1 ? ' saved chat thread' : ' saved chat threads') + ' in your Candlelight Vault.';
+          const sv = me.json.seedVault;
+          const seedEl = document.getElementById('cl-acct-seed-stats');
+          if (seedEl) {
+            if (sv && sv.personalSeed) {
+              const gp = sv.personalSeed.gaussianPad || {};
+              seedEl.textContent = 'My Personal Seed: ' + (sv.personalSeed.glyph || '🕯️') + ' ' + sv.personalSeed.name + ' (Cohesion ' + (gp.cohesion || 80) + '%)';
+            } else {
+              seedEl.textContent = 'My Seeds: 1 free Personal Seed slot ready in Seed Me!';
+            }
+          }
         } else {
           signedInView.style.display = 'none';
           signedOutView.style.display = '';

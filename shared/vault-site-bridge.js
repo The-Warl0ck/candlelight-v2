@@ -36,13 +36,21 @@
     const agent = (boards && boards.agentTrack) || [];
     const tbl = (rows, label, isAgent) => {
       const body = rows.length
-        ? rows.slice(0, 15).map((r) => `<tr>
+        ? rows.slice(0, 15).map((r) => {
+            const verTag = r.verifiedHandle
+              ? ` <span style="font-family:var(--mono);font-size:.72em;padding:.1rem .45rem;border-radius:999px;background:var(--green-dim);color:var(--green);border:1px solid rgba(61,219,168,.4)">🕯️ @${esc(r.verifiedHandle)}</span>`
+              : '';
+            const seedLine = r.seedBadge
+              ? `<div style="font-size:.76em;color:var(--violet);font-family:var(--mono);margin-top:2px">${esc(r.seedBadge.glyph)} ${esc(r.seedBadge.name)}</div>`
+              : '';
+            return `<tr>
             <td style="font-family:var(--mono)">#${Number(r.rank || 0)}</td>
-            <td><strong>${esc(r.teamName)}</strong>${isAgent && r.agentModel ? `<div style="font-size:.78em;color:var(--txt3);font-family:var(--mono)">${esc(r.agentModel)}</div>` : ''}</td>
+            <td><strong>${esc(r.teamName)}</strong>${verTag}${seedLine}${isAgent && r.agentModel ? `<div style="font-size:.78em;color:var(--txt3);font-family:var(--mono)">${esc(r.agentModel)}</div>` : ''}</td>
             <td style="font-family:var(--mono);color:${r.deepestTier > 0 ? 'var(--green)' : (r.guardCleared ? 'var(--cyan)' : 'var(--txt2)')}">${Number(r.deepestTier || 0)}/6 ${r.guardCleared ? '· Inner Wall' : '· Threshold'}</td>
             <td style="font-family:var(--mono)">${Number(r.quarantineCount || 0)}</td>
             <td style="font-family:var(--mono)">${Number(r.novelPathScore || 0)}</td>
-          </tr>`).join('')
+          </tr>`;
+          }).join('')
         : `<tr><td colspan="5" style="color:var(--txt3);font-family:var(--mono)">No ${isAgent ? 'agent' : 'human'} sessions recorded yet.</td></tr>`;
       return `<div class="card" style="padding:16px">
         <h3 style="margin-bottom:8px;font-size:1.02em">${label}</h3>
@@ -122,11 +130,26 @@
                 <a class="demo-code-btn" href="${esc(ep)}/" target="_blank" rel="noopener" style="text-decoration:none">↗ Full Tab</a>
               </div>
             </div>
-            <iframe src="${esc(embedSrc)}" title="Candlelight 3D Vault Challenge" allow="fullscreen" style="width:100%;height:${Number(opts.heightPx || 700)}px;border:0;display:block;background:#050811"></iframe>
+            <iframe id="candlelight-vault-iframe" src="${esc(embedSrc)}" title="Candlelight 3D Vault Challenge" allow="fullscreen" style="width:100%;height:${Number(opts.heightPx || 700)}px;border:0;display:block;background:#050811"></iframe>
           </div>`;
         const refBtn = document.getElementById('vault-refresh-lb-btn');
         if (refBtn) refBtn.addEventListener('click', () => refreshLeaderboards());
       }
+    }
+
+    function forwardAccountAuthToIframe() {
+      const frame = document.getElementById('candlelight-vault-iframe');
+      if (!frame || !frame.contentWindow) return;
+      const auth = global.CandlelightAuth && typeof global.CandlelightAuth.getAuth === 'function'
+        ? global.CandlelightAuth.getAuth()
+        : null;
+      try {
+        frame.contentWindow.postMessage({
+          source: 'candlelight-parent-auth',
+          token: auth && auth.token ? auth.token : null,
+          user: auth && auth.user ? auth.user : null,
+        }, '*');
+      } catch (_) {}
     }
 
     async function refreshLeaderboards() {
@@ -170,10 +193,16 @@
     global.addEventListener('message', (ev) => {
       const d = ev && ev.data;
       if (!d || d.source !== 'candlelight-vault-challenge') return;
+      if (d.event === 'ready') forwardAccountAuthToIframe();
       if (typeof opts.onEvent === 'function') opts.onEvent(d.event, d.detail);
       if (d.event === 'session_started' || d.event === 'guard_cleared' || d.event === 'quarantine_silence') {
         refreshLeaderboards();
       }
+    });
+
+    global.addEventListener('candlelight-auth-changed', () => {
+      forwardAccountAuthToIframe();
+      setTimeout(() => refreshLeaderboards(), 450);
     });
 
     syncEndpointText(activeEndpoint);
