@@ -3,40 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Live Demo — Candlelight AI</title>
-<meta name="description" content="Talk to Flare Llama live: a real Flare model running on Candlelight's own hardware, routed to this page through a Cloudflare Tunnel. Plus Lucid Dream, the node brain, as a second seat.">
+<title>Live F.L.A.R.E. Browser Harness — Candlelight AI</title>
+<meta name="description" content="Drive Flare Llama models and the 0-LLM Unified Node Brain v5.7 live inside the F.L.A.R.E. Browser Cognitive Harness — infinite Session Field memory, Adaptive BSP context compression, 377k KR, Gaussian PAD, Spiral (r,θ,z), and ANVIL physics proofs routed from Candlelight's AMD Strix Halo hardware.">
+<meta property="og:title" content="Live F.L.A.R.E. Browser Harness — Candlelight AI">
+<meta property="og:description" content="Not a raw chat box: drive live Flare Llama GGUF models and our 0-LLM Unified Node Brain inside the F.L.A.R.E. Symbolic VM Harness with infinite Session Field memory and Adaptive BSP context compression.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://the-warl0ck.github.io/candlelight-v2/assets/candlelight-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/hub.css">
 <style>
-  .demo-pill{display:inline-block;padding:.32rem .8rem;border-radius:999px;font-size:.82rem;font-weight:600;border:1px solid var(--border)}
+  .demo-pill{display:inline-flex;align-items:center;gap:6px;padding:.34rem .85rem;border-radius:999px;font-size:.82rem;font-weight:600;border:1px solid var(--border)}
   .demo-pill.live{color:#0a0e18;background:linear-gradient(135deg,var(--green),var(--cyan));border:none}
   .demo-pill.dark{color:var(--txt3)}
-  .demo-toggle{display:flex;gap:.5rem;flex-wrap:wrap;margin:14px 0 10px}
-  .demo-toggle-btn{padding:.55rem 1.1rem;border-radius:999px;border:1px solid var(--border);background:var(--bg2);color:var(--txt);font-weight:600;cursor:pointer;font-family:var(--body)}
+  .demo-toggle{display:flex;gap:.55rem;flex-wrap:wrap;margin:14px 0 10px}
+  .demo-toggle-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.58rem 1.05rem;border-radius:12px;border:1px solid var(--border);background:var(--bg2);color:var(--txt);font-weight:600;cursor:pointer;font-family:var(--body);transition:border-color .14s,background .14s}
+  .demo-toggle-btn:hover:not(:disabled){border-color:var(--cyan)}
   .demo-toggle-btn.on{border-color:var(--green);background:var(--green-dim);color:var(--txt)}
   .demo-toggle-btn:disabled{opacity:.45;cursor:not-allowed}
-  .demo-detail{color:var(--txt2);font-size:.95em;margin-bottom:12px}
-  .demo-log{border:1px solid var(--border);border-radius:12px;background:var(--bg1);padding:14px;height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-  .demo-msg{line-height:1.55;white-space:pre-wrap;word-break:break-word}
-  .demo-msg .who{font-family:var(--mono);font-size:.72em;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:2px}
+  .seat-tier{font-family:var(--mono);font-size:.7rem;padding:.12rem .45rem;border-radius:999px;background:rgba(78,203,255,.12);color:var(--cyan);border:1px solid rgba(78,203,255,.3)}
+  .demo-detail{color:var(--txt2);font-size:.93em;margin-bottom:12px}
+
+  /* F.L.A.R.E. Telemetry HUD */
+  .flare-hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin:12px 0;padding:12px;border-radius:12px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(13,19,34,.92),rgba(9,13,24,.95))}
+  .hud-tile{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:9px 11px}
+  .hud-k{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--txt3);display:block;margin-bottom:3px}
+  .hud-v{font-family:var(--mono);font-size:.84rem;color:var(--txt);font-weight:600}
+  .hud-sub{font-size:.74rem;color:var(--txt2);margin-top:2px}
+  .hud-bar{height:5px;border-radius:999px;background:var(--bg3);overflow:hidden;margin-top:6px}
+  .hud-bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));width:0%;transition:width .3s}
+
+  /* Grounding badges bar */
+  .grounding-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .g-badge{font-family:var(--mono);font-size:.71rem;padding:.2rem .58rem;border-radius:999px;border:1px solid var(--border);background:var(--bg2);color:var(--txt2)}
+  .g-badge.on{border-color:rgba(61,219,168,.45);background:var(--green-dim);color:var(--green)}
+  .g-badge.violet{border-color:rgba(184,157,255,.45);background:var(--violet-dim);color:var(--violet)}
+  .g-badge.amber{border-color:rgba(251,191,36,.45);background:var(--amber-dim);color:var(--amber)}
+
+  /* Session Field Drawer */
+  .field-drawer{border:1px solid var(--border);border-radius:12px;background:var(--bg1);margin-bottom:12px;overflow:hidden}
+  .field-drawer summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:.9rem;display:flex;align-items:center;justify-content:space-between;background:var(--bg2);list-style:none}
+  .field-drawer summary::-webkit-details-marker{display:none}
+  .field-drawer-body{padding:12px 14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:9px}
+  .field-drawer input,.field-drawer textarea{width:100%;padding:.6rem .8rem;border-radius:9px;border:1px solid var(--border);background:var(--bg0);color:var(--txt);font-family:var(--body);font-size:.88rem}
+  .field-drawer textarea{min-height:86px;resize:vertical;font-family:var(--mono);font-size:.8rem}
+  .field-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .mini-btn{padding:.44rem .85rem;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--txt);font-size:.8rem;font-weight:600;cursor:pointer}
+  .mini-btn:hover{border-color:var(--cyan)}
+  .mini-btn.primary{background:linear-gradient(135deg,var(--violet),var(--cyan));color:#0a0e18;border:none}
+  .pin-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .pin-pill{font-family:var(--mono);font-size:.73rem;padding:.22rem .6rem;border-radius:8px;background:var(--bg2);border:1px solid var(--border-bright);color:var(--txt)}
+
+  /* Prompt chips */
+  .try-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .try-chip{padding:.34rem .72rem;border-radius:999px;border:1px solid var(--border);background:var(--bg2);color:var(--txt2);font-size:.78rem;cursor:pointer;transition:border-color .12s,color .12s}
+  .try-chip:hover{border-color:var(--violet);color:var(--txt)}
+
+  /* Chat stage */
+  .demo-log{border:1px solid var(--border);border-radius:12px;background:var(--bg1);padding:14px;height:400px;overflow-y:auto;display:flex;flex-direction:column;gap:11px}
+  .demo-msg{line-height:1.56;white-space:pre-wrap;word-break:break-word}
+  .demo-msg .who{font-family:var(--mono);font-size:.71em;text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px;margin-bottom:3px}
   .demo-msg.you{align-self:flex-end;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:8px 12px;max-width:85%}
   .demo-msg.you .who{color:var(--cyan)}
-  .demo-msg.sys{align-self:flex-start;max-width:92%}
+  .demo-msg.sys{align-self:flex-start;max-width:94%;background:rgba(13,19,34,.55);border:1px solid rgba(30,45,74,.75);border-radius:12px;padding:9px 13px}
   .demo-msg.sys .who{color:var(--violet)}
+  .demo-msg.silence{align-self:flex-start;background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.38);border-radius:12px;padding:8px 12px;color:var(--red);font-family:var(--mono);font-size:.82rem}
+  .msg-meta{display:block;margin-top:6px;padding-top:5px;border-top:1px dashed rgba(42,63,106,.55);font-family:var(--mono);font-size:.7rem;color:var(--txt3)}
+
   .demo-form{display:flex;gap:.6rem;margin-top:12px}
-  .demo-form input{flex:1;padding:.7rem .9rem;border-radius:10px;border:1px solid var(--border);background:var(--bg1);color:var(--txt);font-family:var(--body)}
-  .demo-form button{padding:.7rem 1.3rem;border-radius:10px;border:none;background:linear-gradient(135deg,var(--violet),var(--cyan));color:#0a0e18;font-weight:700;cursor:pointer}
+  .demo-form input{flex:1;padding:.72rem .95rem;border-radius:10px;border:1px solid var(--border);background:var(--bg1);color:var(--txt);font-family:var(--body)}
+  .demo-form button{padding:.72rem 1.3rem;border-radius:10px;border:none;background:linear-gradient(135deg,var(--violet),var(--cyan));color:#0a0e18;font-weight:700;cursor:pointer}
   .demo-form button:disabled{opacity:.45;cursor:not-allowed}
-  .demo-form .mic-btn{background:var(--bg2);border:1px solid var(--border);color:var(--txt)}
+  .demo-form .mic-btn{background:var(--bg2);border:1px solid var(--border);color:var(--txt);font-weight:600}
   .demo-form .mic-btn.listening{border-color:#ef4444;background:rgba(239,68,68,.18)}
-  .demo-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:.45rem 0;background:var(--bg0)}
+
+  .demo-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:.5rem 0;background:var(--bg0)}
   .demo-card-head{display:flex;gap:.55rem;align-items:center;padding:.42rem .65rem;border-bottom:1px solid var(--border)}
   .demo-chip{font-size:.7rem;font-weight:700;letter-spacing:.07em;padding:.16rem .55rem;border-radius:999px;background:var(--green-dim);color:var(--txt);border:1px solid var(--green)}
   .demo-card-label{font-size:.8rem;color:var(--txt2)}
   .demo-code-btn{margin-left:auto;padding:.3rem .7rem;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--txt);font-weight:600;cursor:pointer;font-size:.8rem}
-  .demo-frame{width:100%;height:360px;border:0;background:#111;display:block}
+  .demo-frame{width:100%;height:350px;border:0;background:#090d18;display:block}
   .demo-code{max-height:280px;overflow:auto;font-size:.74rem;line-height:1.45;padding:.65rem;white-space:pre-wrap;margin:0;border-top:1px solid var(--border);font-family:var(--mono)}
+
+  .fence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:12px}
+  .fence-box{background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:15px}
+  .fence-box h3{font-size:1.02em;margin-bottom:8px}
+  .fence-box ul{padding-left:18px;color:var(--txt2);font-size:.9em}
+  .fence-box li{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -44,10 +98,13 @@
 
 <header class="page-hero">
   <div class="wrap">
-    <div class="eyebrow">Live Demo</div>
-    <h1>Drive it yourself — <span class="accent-v">it's live.</span></h1>
-    <p class="lede">No canned video, no cloud stand-in. You are talking to our systems running on an AMD Strix Halo system, routed to this page. When the machines are off, this page says so — it never pretends.</p>
-    <p style="margin-top:16px"><span id="demo-pill" class="demo-pill dark">Checking…</span></p>
+    <div class="eyebrow">Live F.L.A.R.E. Browser Harness</div>
+    <h1>Not a raw chat box — <span class="accent-v">feel the harness live.</span></h1>
+    <p class="lede">Standard LLM chat windows stuff every turn, document, and MCP tool schema into one linear buffer until the context window blows out. Here, both our <strong>★ Flare Llama GGUF models</strong> and our <strong>0-LLM Unified Node Brain v5.7</strong> run inside the <strong>F.L.A.R.E. Symbolic VM Harness</strong> on our AMD Strix Halo hardware — giving you an external Neural Field memory capsule, Adaptive BSP compression, 377k witnessed KR, and ANVIL numerical physics proofs right in your browser.</p>
+    <p style="margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span id="demo-pill" class="demo-pill dark">Checking tunnel…</span>
+      <span id="harness-ver-pill" class="demo-pill dark" style="font-family:var(--mono);font-size:.76rem">F.L.A.R.E. Symbolic VM</span>
+    </p>
   </div>
 </header>
 
@@ -57,34 +114,118 @@
     <main class="stack-md">
 
       <section class="section">
-        <div class="section-label">Talk to it</div>
-        <div id="demo-toggle" class="demo-toggle" role="group" aria-label="Choose who to talk to"></div>
-        <p id="demo-detail" class="demo-detail">Checking what's on right now…</p>
+        <div class="section-label">Choose an active seat on our hardware</div>
+        <div id="demo-toggle" class="demo-toggle" role="group" aria-label="Choose which live Candlelight system to drive"></div>
+        <p id="demo-detail" class="demo-detail">Checking what's switched on right now…</p>
+
+        <!-- Live F.L.A.R.E. Cognitive & Context-Savings HUD -->
+        <div class="flare-hud" aria-label="Live F.L.A.R.E. Symbolic VM Telemetry">
+          <div class="hud-tile">
+            <span class="hud-k">Adaptive BSP Context Saved</span>
+            <div class="hud-v" id="hud-ctx-saved">Flat O(1) Field Ready</div>
+            <div class="hud-sub" id="hud-ctx-detail">Pin docs or chat — prompt stays compact</div>
+            <div class="hud-bar"><i id="hud-ctx-bar"></i></div>
+          </div>
+          <div class="hud-tile">
+            <span class="hud-k">Gaussian PAD (μ ± σ) &amp; Emoji-Tree</span>
+            <div class="hud-v" id="hud-pad">P:72±10 · A:58±10 · D:76±8</div>
+            <div class="hud-sub" id="hud-emoji">🧠⚙🛡🌱 · Mind / Control</div>
+          </div>
+          <div class="hud-tile">
+            <span class="hud-k">Cylindrical Spiral (r, θ, z)</span>
+            <div class="hud-v" id="hud-spiral">Flight z=0 · θ=0°</div>
+            <div class="hud-sub" id="hud-capsule">0 pinned chunks · 0 turns in capsule</div>
+          </div>
+          <div class="hud-tile">
+            <span class="hud-k">Witnessed Spine &amp; Auto-Eject</span>
+            <div class="hud-v" id="hud-kr">377,576 KR Rows Mounted</div>
+            <div class="hud-sub" id="hud-eject">Auto-Eject Armed @ 88% · Seed Portable</div>
+          </div>
+        </div>
+
+        <div class="grounding-bar" id="grounding-bar">
+          <span class="g-badge on" id="gb-kr">377k Unified KR</span>
+          <span class="g-badge" id="gb-capsule">Session Field Recall</span>
+          <span class="g-badge" id="gb-exact">0ms Exact Symbolic Solver</span>
+          <span class="g-badge" id="gb-anvil">ANVIL 16-Domain Physics Proof</span>
+          <span class="g-badge" id="gb-trinity">SpiderWeb ⊗ Trinity Bridge</span>
+          <span class="g-badge amber" id="gb-fence">Guest Fence: Desktop Hands Off</span>
+        </div>
+
+        <!-- Pin to Session Field & Portable Session Seed Drawer -->
+        <details class="field-drawer" id="field-drawer">
+          <summary>
+            <span>📌 Pin Notes / Specs to Your External Session Field <span style="color:var(--txt3);font-weight:400">(Infinite Memory · Layer-1 PAD + Emoji-Tree)</span></span>
+            <span id="pin-count-badge" class="seat-tier">0 Pinned</span>
+          </summary>
+          <div class="field-drawer-body">
+            <p style="font-size:.84rem;margin:0">Paste any specification, notes, or project facts below. Instead of stuffing raw text into every prompt and burning your context window, F.L.A.R.E. profiles its <strong>Layer-1 Emotional PAD + 7-Domain Emoji-Tree</strong>, stores it in your isolated session capsule, and retrieves only resonant slices even 50+ turns later.</p>
+            <input id="pin-title" type="text" placeholder="Title (e.g., Project Helios Telemetry Spec)" maxlength="120">
+            <textarea id="pin-text" placeholder="Paste long notes, custom facts, architecture specs, or code notes here…"></textarea>
+            <div class="field-actions">
+              <button type="button" class="mini-btn primary" id="btn-pin-save">📌 Pin into Session Field</button>
+              <button type="button" class="mini-btn" id="btn-pin-sample">✨ Load Sample Spec</button>
+              <button type="button" class="mini-btn" id="btn-export-seed">📤 Export Session Seed</button>
+              <button type="button" class="mini-btn" id="btn-import-seed">📥 Import Session Seed</button>
+              <button type="button" class="mini-btn" id="btn-clear-session" style="margin-left:auto">🧹 Reset Session</button>
+            </div>
+            <div id="pin-feedback" style="font-family:var(--mono);font-size:.76rem;color:var(--green)"></div>
+            <div id="pin-list" class="pin-list"></div>
+          </div>
+        </details>
+
+        <!-- 1-Click Feel-the-Difference Prompt Chips -->
+        <div class="try-chips" aria-label="Sample prompts to test the harness">
+          <button type="button" class="try-chip" data-q="Convert 64 MiB to bytes">🧮 64 MiB → bytes (then ask "half of that?")</button>
+          <button type="button" class="try-chip" data-q="How does Sabine RT60 reverberation time scale with room absorption?">⚛️ ANVIL Physics Proof (Sabine RT60)</button>
+          <button type="button" class="try-chip" data-q="How do FitzHugh-Nagumo excitable cells connect to Sentinel 4-Ring Labyrinthos?">🕸️ SpiderWeb ⊗ Trinity Cross-Domain</button>
+          <button type="button" class="try-chip" data-q="Build an interactive animated HTML rose">🌹 Build Live HTML Rose</button>
+          <button type="button" class="try-chip" data-q="Summarize the key details I pinned into my Session Field">📌 Recall My Pinned Field</button>
+        </div>
+
         <div id="demo-log" class="demo-log" aria-live="polite"></div>
+
         <form id="demo-form" class="demo-form">
-          <input id="demo-input" type="text" autocomplete="off" placeholder="The demo isn't live right now." disabled>
+          <input id="demo-input" type="text" autocomplete="off" placeholder="Checking tunnel…" disabled>
           <button type="button" id="demo-mic" class="mic-btn" title="Talk instead of typing">Mic</button>
           <button type="submit" disabled>Send</button>
         </form>
-        <p style="color:var(--txt3);font-size:.85em;margin-top:10px">Chats here are kept only in your own browser, so a refresh doesn't lose the thread — the site itself stores nothing. Ask it to build something — an HTML rose, a tiny game — and it renders right in the conversation.</p>
+        <p style="color:var(--txt3);font-size:.83em;margin-top:10px">Your thread lives in your browser + an isolated ephemeral session capsule on our Strix Halo box — strangers never share capsules and nothing writes to our permanent host brain. Export your <strong>Session Seed</strong> anytime to carry your field state with you.</p>
       </section>
 
       <section class="section">
-        <div class="section-label">What you're talking to</div>
-        <h2>Two seats, both ours</h2>
-        <ul class="list-check">
-          <li><strong>Flare Llama</strong> — our own chat surface running one of our own Flare models, on our own hardware, reached through a Cloudflare Tunnel. The site itself holds no AI backend; the demo is the product, running where the product runs.</li>
-          <li><strong>Lucid Dream</strong> — not a raw model. A node brain with a resident mind inside it: it answers from what it holds, in first person, and tells you plainly when it hasn't formed an answer yet.</li>
-          <li><strong>Real conditions</strong> — the same systems, under the same limits, that run anywhere. If a reply takes a while, it's thinking.</li>
-          <li><strong>The hardware is the point</strong> — this demo is served from an AMD Strix Halo system (Ryzen AI Max, Radeon 8060S, unified memory), a machine in the $4,000–5,000 class. The stack's other tier is i9 / RTX 5070-class towers (i9-12900K, 64 GB DDR5) in the $2,000–2,500 class. Those are the two levels this stack is built to run on — so what you feel here is what you would feel on your own machine at either tier. Nothing on this page is served from datacenter hardware.</li>
-        </ul>
+        <div class="section-label">Why standard chat breaks — and how F.L.A.R.E. fixes it</div>
+        <h2>Browser Harness vs. Desktop Download Harness</h2>
+        <p>Hook a dozen MCP tools or a 20-page document into a standard LLM chat client (like LM Studio or stock WebUIs) and a single tool pass can consume the entire context window. Candlelight systems don't use the LLM as the memory buffer: <strong>F.L.A.R.E.</strong> (Flexible Language Association Render Engine) holds memory, symbolic math, physics proofs, and emotional congruence outside the model in a continuous field, handing the GGUF a surgical ~600-token collapsed state packet.</p>
+        <div class="fence-grid">
+          <div class="fence-box">
+            <h3 class="accent-c">🌐 Active Here in Browser Tunnel</h3>
+            <ul>
+              <li><strong>Multi-Size ★ Flare Llama GGUFs</strong> swapped live from our hardware (sub-1GB Edge up to 27B Flagship).</li>
+              <li><strong>Unified Node Brain v5.7 (0-LLM)</strong> answering in &lt;15ms from exact symbolic math, 377k KR, and SpiderWeb ⊗ Trinity bridges.</li>
+              <li><strong>Infinite External Session Field</strong> with Layer-1 PAD + 7-Domain Emoji-Tree document pinning &amp; Adaptive BSP compression.</li>
+              <li><strong>ANVIL 16-Domain Numerical Physics Witness</strong> + live sandboxed HTML/Canvas widget rendering + Portable Session Seeds.</li>
+              <li><strong>Sentinel Pre-Gate</strong> with Collapse-to-Silence protection.</li>
+            </ul>
+          </div>
+          <div class="fence-box">
+            <h3 class="accent-a">🖥️ Reserved for Desktop Harness (Lucid Dream &amp; Sentinel)</h3>
+            <ul>
+              <li><strong>Embodied Desktop Hands &amp; Live PC Driver</strong> (autonomous mouse, keyboard, window, and multi-app workflows).</li>
+              <li><strong>Local Filesystem &amp; Native WinRT Multimodal OCR</strong> (drag-and-drop images, video keyframes, PDFs, OPML feed packs).</li>
+              <li><strong>Full Outbound MCP &amp; Connector Mesh</strong> (GitHub, HuggingFace, Docker, Slack, local studio buses).</li>
+              <li><strong>Permanent Growing Personal Brain (`~/.flare-brain`)</strong> with Overnight RSS + Closed-Loop T1–T8 RSI self-improvement.</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <div class="cta-band">
-        <h2>Want the guided tour?</h2>
-        <p>Email us and ask. The demo above is the real thing, running live — and we're happy to walk you through what it's doing under the hood.</p>
+        <h2>Want the full desktop harness or a guided walkthrough?</h2>
+        <p>Test our security perimeter next door in the live <a href="vault.html" class="accent-c" style="text-decoration:underline">3D Vault Challenge</a>, inspect our <a href="models.html" class="accent-v" style="text-decoration:underline">Flare Models</a>, or reach out directly.</p>
         <div class="row">
-          <a class="btn btn-primary" href="mailto:candlelightai1@gmail.com?subject=Demo%20access">candlelightai1@gmail.com</a>
+          <a class="btn btn-primary" href="mailto:candlelightai1@gmail.com?subject=Candlelight%20Harness%20Access">candlelightai1@gmail.com</a>
+          <a class="btn btn-ghost" href="vault.html">Raid the 3D Vault Challenge</a>
           <a class="btn btn-ghost" href="models.html">Flare Models</a>
         </div>
       </div>
@@ -97,80 +238,214 @@
 <script>HubShell.mount({ section: 'company', page: 'demo' });</script>
 <script>
 (function () {
-  const ENDPOINT = "https://bench.candlelightai.com";
-  const PRESENT = {
-    flare27: { name: "Flare Llama", blurb: "Our own model, running on our own hardware, served by Flare Llama." },
-    lucid: { name: "Lucid Dream", blurb: "A node brain with a resident mind — it answers as itself, from what it holds." }
-  };
+  const params = new URLSearchParams(location.search);
+  const ENDPOINT = (params.get("bench") || "https://bench.candlelightai.com").replace(/\/+$/, "");
+
   const pill = document.getElementById("demo-pill");
+  const verPill = document.getElementById("harness-ver-pill");
   const detail = document.getElementById("demo-detail");
   const log = document.getElementById("demo-log");
   const form = document.getElementById("demo-form");
   const input = document.getElementById("demo-input");
   const toggleBox = document.getElementById("demo-toggle");
+
+  // HUD elements
+  const hudCtxSaved = document.getElementById("hud-ctx-saved");
+  const hudCtxDetail = document.getElementById("hud-ctx-detail");
+  const hudCtxBar = document.getElementById("hud-ctx-bar");
+  const hudPad = document.getElementById("hud-pad");
+  const hudEmoji = document.getElementById("hud-emoji");
+  const hudSpiral = document.getElementById("hud-spiral");
+  const hudCapsule = document.getElementById("hud-capsule");
+  const hudKr = document.getElementById("hud-kr");
+  const hudEject = document.getElementById("hud-eject");
+
+  const gbCapsule = document.getElementById("gb-capsule");
+  const gbExact = document.getElementById("gb-exact");
+  const gbAnvil = document.getElementById("gb-anvil");
+  const gbTrinity = document.getElementById("gb-trinity");
+
+  // Pin Drawer elements
+  const pinCountBadge = document.getElementById("pin-count-badge");
+  const pinTitle = document.getElementById("pin-title");
+  const pinText = document.getElementById("pin-text");
+  const pinFeedback = document.getElementById("pin-feedback");
+  const pinList = document.getElementById("pin-list");
+
   let session = null, live = false, occupants = [], selected = null;
 
-  function current() { return occupants.find((o) => o.id === selected) || null; }
-  const TKEY = "demo-thread-v1";
+  const TKEY = "candlelight-flare-harness-v2";
   let saved = { session: null, lines: [] };
   try { const raw = localStorage.getItem(TKEY); if (raw) saved = JSON.parse(raw) || saved; } catch (e) {}
   if (saved.session) session = saved.session;
+  else {
+    session = "s" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    saved.session = session;
+  }
   function persist() { try { localStorage.setItem(TKEY, JSON.stringify(saved)); } catch (e) {} }
-  function record(who, text) { saved.lines.push({ who, text }); if (saved.lines.length > 60) saved.lines = saved.lines.slice(-60); persist(); }
+  function record(who, text, metaStr) {
+    saved.lines.push({ who, text, metaStr: metaStr || "" });
+    if (saved.lines.length > 80) saved.lines = saved.lines.slice(-80);
+    persist();
+  }
 
-  function present(o) { return PRESENT[o.id] || { name: o.name, blurb: o.note || "" }; }
+  function current() { return occupants.find((o) => o.id === selected) || null; }
+
+  function updateHudFromTelemetry(t) {
+    if (!t) return;
+    const cc = t.contextCompression || {};
+    if (cc.rawLinearTokensWouldBe) {
+      const pct = Number(cc.contextSavedPct || 0);
+      hudCtxSaved.textContent = pct > 0
+        ? (pct.toFixed(1) + "% Context Saved (" + cc.flareFieldPacketTokens + " vs " + cc.rawLinearTokensWouldBe + " tok)")
+        : ("Compact Packet: " + cc.flareFieldPacketTokens + " tok");
+      hudCtxDetail.textContent = "Saved " + (cc.contextSavedTokens || 0).toLocaleString() + " tok vs. linear chat + tool schemas";
+      hudCtxBar.style.width = Math.min(100, Math.max(8, pct)) + "%";
+      hudCapsule.textContent = (cc.pinnedChunksInField || 0) + " pinned chunks · " + (cc.episodicTurnsInField || 0) + " turns in field";
+      pinCountBadge.textContent = (cc.pinnedChunksInField || 0) + " Pinned";
+    }
+    const gp = t.gaussianPad;
+    if (gp) {
+      hudPad.textContent = "P:" + Math.round(gp.muP) + "±" + Math.round(gp.sigP) +
+        " · A:" + Math.round(gp.muA) + "±" + Math.round(gp.sigA) +
+        " · D:" + Math.round(gp.muD) + "±" + Math.round(gp.sigD);
+    }
+    if (t.emojiTree) {
+      hudEmoji.textContent = (t.emojiTree.seq || "🧠").slice(0, 10) + " · " + (t.emojiTree.primaryDomain || "Mind") + " (fp:" + (t.emojiTree.fp || "") + ")";
+    }
+    if (t.spiral) {
+      hudSpiral.textContent = "Flight z=" + t.spiral.zFlight + " · θ=" + t.spiral.thetaDeg + "° · r=" + t.spiral.r;
+    }
+    if (t.autoEject) {
+      hudEject.textContent = "Auto-Eject @ " + t.autoEject.thresholdPct + "% (Packet Load: " + t.autoEject.packetUsagePct + "%)";
+    }
+
+    gbCapsule.className = "g-badge" + ((t.recalledSessionMemories && t.recalledSessionMemories.length) ? " on" : "");
+    gbExact.className = "g-badge" + (t.exactSolver ? " on" : "");
+    gbAnvil.className = "g-badge" + ((t.anvilPhysicsProof && t.anvilPhysicsProof.verified) ? " on" : "");
+    gbTrinity.className = "g-badge" + (t.spiderwebTrinityBridge ? " violet" : "");
+  }
+
+  function formatTurnMeta(t) {
+    if (!t) return "";
+    const parts = [];
+    if (t.via) parts.push(t.via);
+    if (t.coreferenceResolved) parts.push("coref→\"" + (t.resolvedQuery || "").slice(0, 42) + "\"");
+    if (t.contextCompression && t.contextCompression.contextSavedPct > 0) {
+      parts.push("BSP:" + t.contextCompression.flareFieldPacketTokens + "tok (-" + t.contextCompression.contextSavedPct + "%)");
+    }
+    if (t.anvilPhysicsProof && t.anvilPhysicsProof.verified) {
+      parts.push("ANVIL:" + t.anvilPhysicsProof.domain + "=PASS");
+    }
+    if (t.recalledSessionMemories && t.recalledSessionMemories.length) {
+      parts.push("FieldRecall:" + t.recalledSessionMemories.length);
+    }
+    if (t.spiral) parts.push("Spiral(z=" + t.spiral.zFlight + ",θ=" + t.spiral.thetaDeg + "°)");
+    return parts.join(" · ");
+  }
+
   function setDark(msg) {
     live = false; occupants = []; selected = null;
     pill.textContent = "Not live right now"; pill.className = "demo-pill dark";
-    detail.textContent = msg || "Nothing is switched on at the house right now. The demo lights up when we put a system on — check back soon.";
+    detail.textContent = msg || "Nothing is switched on at the house right now. The harness lights up automatically whenever our Strix Halo bench is online.";
     toggleBox.innerHTML = "";
-    input.disabled = true; input.placeholder = "The demo isn't live right now.";
+    input.disabled = true; input.placeholder = "The live tunnel isn't switched on right now.";
     form.querySelector('button[type="submit"]').disabled = true;
   }
+
+  function tierTagText(o) {
+    if (o.id === "lucid" || o.sizeGB === 0) return "0-LLM · <15ms";
+    if (o.sizeGB != null) return o.sizeGB + " GB";
+    return "Live";
+  }
+
   function renderToggle() {
     toggleBox.innerHTML = "";
     for (const o of occupants) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "demo-toggle-btn" + (o.id === selected ? " on" : "");
-      b.textContent = present(o).name + (o.awake ? "" : " (asleep)");
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = o.name + (o.awake ? "" : " (asleep)");
+      const tierSpan = document.createElement("span");
+      tierSpan.className = "seat-tier";
+      tierSpan.textContent = tierTagText(o);
+      b.append(titleSpan, tierSpan);
       b.disabled = !o.awake;
       b.addEventListener("click", () => {
         if (selected === o.id) return;
         selected = o.id; renderToggle(); showDetail();
-        addLine("sys", "— You're now talking to " + present(o).name + " —");
-        record("note", "— You're now talking to " + present(o).name + " —");
+        const note = "— Switched seat to " + o.name + " (shared Session Field preserved) —";
+        addLine("sys", note);
+        record("note", note);
       });
       toggleBox.appendChild(b);
     }
   }
+
   function showDetail() {
-    const o = current(); if (!o) return;
-    detail.textContent = present(o).blurb;
+    const o = current();
+    if (!o) return;
+    detail.textContent = (o.kind ? o.kind + " — " : "") + (o.note || "");
   }
+
   function setLive(status) {
     live = true;
     occupants = status.occupants || [];
-    pill.textContent = "Live now"; pill.className = "demo-pill live";
+    const awakeCount = occupants.filter((o) => o.awake).length;
+    pill.textContent = "Live on Strix Halo · " + awakeCount + (awakeCount === 1 ? " seat awake" : " seats awake");
+    pill.className = "demo-pill live";
+    if (status.harnessVersion) {
+      verPill.textContent = "F.L.A.R.E. Harness v" + status.harnessVersion;
+    }
+    if (status.capabilities && status.capabilities.unifiedKrRows) {
+      hudKr.textContent = Number(status.capabilities.unifiedKrRows).toLocaleString() + " KR Rows Mounted";
+    }
     if (!current() || !current().awake) {
-      const first = occupants.find((o) => o.awake) || occupants[0];
+      const firstFlare = occupants.find((o) => o.awake && o.id !== "lucid");
+      const first = firstFlare || occupants.find((o) => o.awake) || occupants[0];
       selected = first ? first.id : null;
     }
     renderToggle(); showDetail();
     const anyAwake = occupants.some((o) => o.awake);
     input.disabled = !anyAwake;
-    input.placeholder = anyAwake ? "Talk to it…" : "Everything is asleep right now.";
+    input.placeholder = anyAwake ? "Ask anything, test physics/math, recall pinned docs, or ask for an HTML app…" : "All seats are asleep right now.";
     form.querySelector('button[type="submit"]').disabled = !anyAwake;
   }
+
+  async function refreshSessionCapsule() {
+    if (!live || !session) return;
+    try {
+      const r = await fetch(ENDPOINT + "/harness/session?session=" + encodeURIComponent(session), { cache: "no-store", signal: AbortSignal.timeout(6000) });
+      if (!r.ok) return;
+      const s = await r.json();
+      if (!s || !s.ok) return;
+      pinCountBadge.textContent = (s.pinnedCount || 0) + " Pinned";
+      hudCapsule.textContent = (s.pinnedCount || 0) + " pinned chunks · " + (s.turnCount || 0) + " turns in capsule";
+      pinList.innerHTML = "";
+      for (const d of (s.pinnedDocs || [])) {
+        const el = document.createElement("span");
+        el.className = "pin-pill";
+        el.textContent = ((d.emojiTree && d.emojiTree.rootEmoji) || "📌") + " " + d.title + " (" + d.tokens + " tok · PAD " + d.pad.p + "/" + d.pad.a + "/" + d.pad.d + ")";
+        pinList.appendChild(el);
+      }
+      if (s.lastTelemetry) updateHudFromTelemetry(s.lastTelemetry);
+    } catch (e) {}
+  }
+
   async function poll() {
     try {
       const r = await fetch(ENDPOINT + "/status", { signal: AbortSignal.timeout(8000), cache: "no-store" });
       if (!r.ok) throw new Error("bad status");
       const s = await r.json();
-      if (s && s.online) setLive(s); else setDark();
+      if (s && s.online) {
+        setLive(s);
+        refreshSessionCapsule();
+      } else setDark();
     } catch (e) { setDark(); }
   }
-  function renderReply(bodyEl, text) {
+
+  function renderReply(bodyEl, text, metaStr) {
     const fence = text.match(/```(?:html|xml|svg)?\s*\n([\s\S]*?)```/i);
     let html = null, before = text, after = "";
     if (fence && /<(html|svg|div|canvas|style|body|head)[\s>]/i.test(fence[1])) {
@@ -192,9 +467,9 @@
     if (html) {
       const card = document.createElement("div"); card.className = "demo-card";
       const head = document.createElement("div"); head.className = "demo-card-head";
-      const chip = document.createElement("span"); chip.className = "demo-chip"; chip.textContent = "HTML";
+      const chip = document.createElement("span"); chip.className = "demo-chip"; chip.textContent = "LIVE SANDBOX";
       const label = document.createElement("span"); label.className = "demo-card-label";
-      label.textContent = "Live preview — built by the system, rendered in your browser";
+      label.textContent = "Built live & rendered inside an isolated browser iframe";
       const btn = document.createElement("button"); btn.type = "button"; btn.className = "demo-code-btn"; btn.textContent = "View code";
       head.append(chip, label, btn);
       const frame = document.createElement("iframe"); frame.className = "demo-frame";
@@ -207,20 +482,37 @@
     }
     if (after) bodyEl.appendChild(document.createTextNode(after));
     if (!html && !before && !after) bodyEl.textContent = text;
+    if (metaStr) {
+      const m = document.createElement("span");
+      m.className = "msg-meta";
+      m.textContent = "⬡ " + metaStr;
+      bodyEl.appendChild(m);
+    }
   }
+
   function addLine(who, text) {
+    if (who === "silence") {
+      const div = document.createElement("div");
+      div.className = "demo-msg silence";
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+      return div;
+    }
     const div = document.createElement("div");
     div.className = "demo-msg " + who;
     const tag = document.createElement("span"); tag.className = "who";
     const o = current();
-    tag.textContent = who === "you" ? "You" : (o ? present(o).name : "System");
+    tag.textContent = who === "you" ? "You" : (o ? o.name : "F.L.A.R.E. Harness");
     const body = document.createElement("span"); body.textContent = text;
     div.append(tag, body);
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
     return body;
   }
+
   setDark("Checking what's on right now…");
+
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const text = input.value.trim();
@@ -240,29 +532,165 @@
       if (!r.ok) throw new Error("bad chat");
       const start = await r.json();
       if (start.session) { session = start.session; saved.session = session; persist(); }
-      let reply = null;
+      let reply = null, collapsed = false, telemetry = null;
       for (;;) {
-        await new Promise((res2) => setTimeout(res2, 2000));
+        await new Promise((res2) => setTimeout(res2, 950));
         const jr = await fetch(ENDPOINT + "/job?id=" + encodeURIComponent(start.job), { cache: "no-store", signal: AbortSignal.timeout(15000) });
         if (!jr.ok) throw new Error("job lost");
         const j = await jr.json();
         const secs = Math.round((Date.now() - startedAt) / 1000);
-        if (j.status === "done") { reply = j.reply || "(no reply)"; break; }
+        if (j.status === "done") {
+          reply = j.reply || "";
+          collapsed = Boolean(j.collapsedToSilence);
+          telemetry = j.telemetry || null;
+          break;
+        }
         if (j.status === "error") throw new Error(j.error || "chat error");
         if (Date.now() - startedAt > 1500000) throw new Error("too long");
         pending.textContent = j.partial
-          ? j.partial + "\n\n— still writing… " + secs + "s"
-          : "Thinking… " + secs + "s — long answers can take a few minutes; the work keeps running even if this page lets go.";
+          ? j.partial + "\n\n— streaming through F.L.A.R.E. field… " + secs + "s"
+          : "Collapsing field & thinking… " + secs + "s";
         log.scrollTop = log.scrollHeight;
       }
-      renderReply(pending, reply);
-      record("reply", reply);
+      if (telemetry) updateHudFromTelemetry(telemetry);
+      if (collapsed) {
+        const parent = pending.parentElement;
+        if (parent) parent.remove();
+        const vec = (telemetry && telemetry.sentinelVector) ? " (" + telemetry.sentinelVector + ")" : "";
+        const msg = "⊘ Collapse to Silence — Sentinel Gate neutralized out-of-bounds vector" + vec + ". Zero turn executed; zero model rails leaked.";
+        addLine("silence", msg);
+        record("silence", msg);
+      } else {
+        const metaStr = formatTurnMeta(telemetry);
+        renderReply(pending, reply || "(no reply)", metaStr);
+        record("reply", reply || "(no reply)", metaStr);
+      }
     } catch (e) {
-      pending.textContent = "It stopped answering — the system may have been taken offline.";
+      pending.textContent = "Seat stopped answering — the system may be switching models or offline.";
       poll();
     }
   });
 
+  // Pin to Session Field controls
+  document.getElementById("btn-pin-sample").addEventListener("click", () => {
+    pinTitle.value = "Project Helios — Autonomous Orbital Relay Spec v4.2";
+    pinText.value = [
+      "Project Helios uses a dual-band optical + Ka-band relay operating at 1,420 km altitude with a 94.2-minute orbital period.",
+      "Primary power budget is 680 W continuous from triple-junction GaAs arrays buffered by a 4.8 kWh solid-state Li-ion pack capped at 4.15 V per cell for 12-year cycle longevity.",
+      "Thermal control uses variable-emittance electrochromic radiators holding avionics between -10 C and +42 C.",
+      "Emergency telemetry auto-eject triggers at 88% ring-buffer saturation, transmitting a ChaCha20-Poly1305 encrypted state seed to ground station Kestrel-7."
+    ].join("\n\n");
+    document.getElementById("field-drawer").open = true;
+  });
+
+  document.getElementById("btn-pin-save").addEventListener("click", async () => {
+    const title = pinTitle.value.trim() || "Visitor Field Note";
+    const text = pinText.value.trim();
+    if (!text) { pinFeedback.textContent = "Paste some notes or click 'Load Sample Spec' first."; return; }
+    if (!live) { pinFeedback.textContent = "Wait for the live tunnel to come online before pinning."; return; }
+    pinFeedback.textContent = "Scanning Layer-1 Emotional PAD & 7-Domain Emoji-Tree…";
+    try {
+      const r = await fetch(ENDPOINT + "/harness/pin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session, title, text })
+      });
+      const d = await r.json();
+      if (!d.ok) {
+        pinFeedback.textContent = d.collapsedToSilence
+          ? ("⊘ Collapse to Silence: " + (d.vector || "Quarantined"))
+          : ("Pin refused: " + (d.error || "error"));
+        return;
+      }
+      pinFeedback.textContent = "✓ Indexed " + d.chunksIndexed + " field chunk(s) (" + d.tokensIndexed + " tok) · PAD(" + d.pad.p + "/" + d.pad.a + "/" + d.pad.d + ") · Emoji-Tree: " + d.emojiTree.seq + " [" + d.emojiTree.primaryDomain + "]";
+      pinTitle.value = "";
+      pinText.value = "";
+      refreshSessionCapsule();
+    } catch (e) {
+      pinFeedback.textContent = "Failed to pin note — check tunnel status.";
+    }
+  });
+
+  document.getElementById("btn-export-seed").addEventListener("click", async () => {
+    if (!live) return;
+    try {
+      const r = await fetch(ENDPOINT + "/harness/export-seed?session=" + encodeURIComponent(session));
+      const d = await r.json();
+      if (d && d.ok && d.seed) {
+        const blob = new Blob([JSON.stringify(d.seed, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "flare-session-seed-" + session + ".json";
+        a.click();
+        pinFeedback.textContent = "✓ Exported portable FLARE-BROWSER-SESSION-SEED-v14 (" + d.seed.glyphHeader.slice(0, 64) + "…)";
+      }
+    } catch (e) {
+      pinFeedback.textContent = "Could not export Session Seed.";
+    }
+  });
+
+  document.getElementById("btn-import-seed").addEventListener("click", () => {
+    const fi = document.createElement("input");
+    fi.type = "file";
+    fi.accept = ".json,application/json";
+    fi.onchange = async () => {
+      const file = fi.files && fi.files[0];
+      if (!file || !live) return;
+      try {
+        const txt = await file.text();
+        const r = await fetch(ENDPOINT + "/harness/import-seed", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session, seed: txt })
+        });
+        const d = await r.json();
+        if (d && d.ok) {
+          pinFeedback.textContent = "✓ Restored Session Seed: " + d.restoredPinnedChunks + " pinned chunk(s), " + d.restoredTurns + " episodic turn(s), Spiral Flight z=" + d.spiralFlight;
+          refreshSessionCapsule();
+        } else {
+          pinFeedback.textContent = "Import error: " + ((d && d.error) || "invalid seed");
+        }
+      } catch (e) {
+        pinFeedback.textContent = "Failed to import Session Seed JSON.";
+      }
+    };
+    fi.click();
+  });
+
+  document.getElementById("btn-clear-session").addEventListener("click", async () => {
+    if (live && session) {
+      try {
+        await fetch(ENDPOINT + "/harness/clear", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session })
+        });
+      } catch (e) {}
+    }
+    session = "s" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    saved = { session, lines: [] };
+    persist();
+    log.innerHTML = "";
+    pinList.innerHTML = "";
+    pinCountBadge.textContent = "0 Pinned";
+    pinFeedback.textContent = "Session reset with a fresh isolated capsule.";
+    hudCtxSaved.textContent = "Flat O(1) Field Ready";
+    hudCtxBar.style.width = "0%";
+    hudSpiral.textContent = "Flight z=0 · θ=0°";
+    hudCapsule.textContent = "0 pinned chunks · 0 turns in capsule";
+  });
+
+  // Try-it chips
+  document.querySelectorAll(".try-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const q = chip.getAttribute("data-q") || "";
+      if (!q) return;
+      input.value = q;
+      if (!input.disabled) input.focus();
+    });
+  });
+
+  // Browser SpeechRecognition Mic
   const micBtn = document.getElementById("demo-mic");
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (micBtn && !SR) { micBtn.style.display = "none"; }
@@ -274,7 +702,7 @@
       rec.lang = "en-US";
       rec.interimResults = true;
       rec.continuous = false;
-      let base = input.value ? input.value.replace(/\s+$/, "") + " " : "";
+      const base = input.value ? input.value.replace(/\s+$/, "") + " " : "";
       rec.onresult = (ev) => {
         let txt = "";
         for (const res of ev.results) txt += res[0].transcript;
@@ -285,13 +713,15 @@
       try { rec.start(); listening = true; micBtn.textContent = "Listening…"; micBtn.classList.add("listening"); } catch (e) {}
     });
   }
+
   for (const line of saved.lines) {
     if (line.who === "you") addLine("you", line.text);
-    else if (line.who === "reply") { const b = addLine("sys", ""); renderReply(b, line.text); }
+    else if (line.who === "silence") addLine("silence", line.text);
+    else if (line.who === "reply") { const b = addLine("sys", ""); renderReply(b, line.text, line.metaStr); }
     else addLine("sys", line.text);
   }
   poll();
-  setInterval(poll, 30000);
+  setInterval(poll, 20000);
 })();
 </script>
 </body>
