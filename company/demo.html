@@ -91,6 +91,11 @@
   .fence-box h3{font-size:1.02em;margin-bottom:8px}
   .fence-box ul{padding-left:18px;color:var(--txt2);font-size:.9em}
   .fence-box li{margin-bottom:6px}
+
+  /* Optional Account & Saved Chats Bar */
+  .acct-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 13px;margin-bottom:14px;border-radius:12px;border:1px solid var(--border);background:linear-gradient(135deg,rgba(19,28,50,.72),rgba(13,19,34,.9))}
+  .acct-bar select{padding:.42rem .7rem;border-radius:8px;border:1px solid var(--border-bright);background:var(--bg0);color:var(--txt);font-size:.84rem;max-width:300px}
+  .acct-tag{font-family:var(--mono);font-size:.76rem;padding:.2rem .58rem;border-radius:999px;background:var(--green-dim);border:1px solid rgba(61,219,168,.4);color:var(--green)}
 </style>
 </head>
 <body>
@@ -114,6 +119,30 @@
     <main class="stack-md">
 
       <section class="section">
+        <!-- Optional Candlelight Account & Saved Chats Workspace Bar -->
+        <div class="acct-bar" id="acct-bar">
+          <div id="acct-guest-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%">
+            <span style="font-size:.86rem;color:var(--txt2)">👤 <strong>Guest Mode</strong> — use freely without logging in, or create a Candlelight account to save chats &amp; Session Fields across devices.</span>
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <button type="button" class="mini-btn" id="btn-demo-login">Sign In</button>
+              <button type="button" class="mini-btn primary" id="btn-demo-register">🕯️ Create Free Account</button>
+            </div>
+          </div>
+          <div id="acct-user-row" style="display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="acct-tag" id="acct-user-badge">🕯️ @user</span>
+              <select id="acct-thread-select" aria-label="Saved chats"></select>
+              <button type="button" class="mini-btn primary" id="btn-thread-new">+ New Chat</button>
+              <button type="button" class="mini-btn" id="btn-thread-rename">✏️ Rename</button>
+              <button type="button" class="mini-btn" id="btn-thread-delete">🗑️ Delete</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span id="acct-save-status" style="font-family:var(--mono);font-size:.73rem;color:var(--green)">Vault Synced ✓</span>
+              <button type="button" class="mini-btn" id="btn-demo-logout">Sign Out</button>
+            </div>
+          </div>
+        </div>
+
         <div class="section-label">Choose an active seat on our hardware</div>
         <div id="demo-toggle" class="demo-toggle" role="group" aria-label="Choose which live Candlelight system to drive"></div>
         <p id="demo-detail" class="demo-detail">Checking what's switched on right now…</p>
@@ -273,6 +302,7 @@
   const pinList = document.getElementById("pin-list");
 
   let session = null, live = false, occupants = [], selected = null;
+  let activeThreadId = null, accountThreads = [];
 
   const TKEY = "candlelight-flare-harness-v2";
   let saved = { session: null, lines: [] };
@@ -282,11 +312,33 @@
     session = "s" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
     saved.session = session;
   }
-  function persist() { try { localStorage.setItem(TKEY, JSON.stringify(saved)); } catch (e) {} }
-  function record(who, text, metaStr) {
-    saved.lines.push({ who, text, metaStr: metaStr || "" });
-    if (saved.lines.length > 80) saved.lines = saved.lines.slice(-80);
+  function persist() {
+    if (activeThreadId) return; // Logged-in threads persist directly to the user's Candlelight Account Vault
+    try { localStorage.setItem(TKEY, JSON.stringify(saved)); } catch (e) {}
+  }
+  function record(who, text, metaStr, seatName) {
+    saved.lines.push({ who, text, metaStr: metaStr || "", seatName: seatName || "" });
+    if (saved.lines.length > 100) saved.lines = saved.lines.slice(-100);
     persist();
+  }
+
+  function authHeaders() {
+    const h = { "Content-Type": "application/json" };
+    const auth = window.CandlelightAuth && window.CandlelightAuth.getAuth();
+    if (auth && auth.token) h.Authorization = "Bearer " + auth.token;
+    return h;
+  }
+
+  if (window.CandlelightAuth) {
+    window.CandlelightAuth.setClaimGuestProvider(() => {
+      if (activeThreadId) return null;
+      const hasUserTurns = (saved.lines || []).some((l) => l && l.who === "you");
+      return {
+        session,
+        messages: hasUserTurns ? saved.lines : [],
+        lastSeat: selected || "flare27",
+      };
+    });
   }
 
   function current() { return occupants.find((o) => o.id === selected) || null; }
@@ -490,7 +542,7 @@
     }
   }
 
-  function addLine(who, text) {
+  function addLine(who, text, explicitSeatName) {
     if (who === "silence") {
       const div = document.createElement("div");
       div.className = "demo-msg silence";
@@ -503,12 +555,138 @@
     div.className = "demo-msg " + who;
     const tag = document.createElement("span"); tag.className = "who";
     const o = current();
-    tag.textContent = who === "you" ? "You" : (o ? o.name : "F.L.A.R.E. Harness");
+    tag.textContent = who === "you" ? "You" : (explicitSeatName || (o ? o.name : "F.L.A.R.E. Harness"));
     const body = document.createElement("span"); body.textContent = text;
     div.append(tag, body);
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
     return body;
+  }
+
+  function renderSavedLines(linesArr) {
+    log.innerHTML = "";
+    for (const line of (linesArr || [])) {
+      if (line.who === "you") addLine("you", line.text);
+      else if (line.who === "silence") addLine("silence", line.text);
+      else if (line.who === "reply") {
+        const b = addLine("sys", "", line.seatName);
+        renderReply(b, line.text, line.metaStr);
+      } else addLine("sys", line.text);
+    }
+  }
+
+  function renderAccountBar() {
+    const auth = window.CandlelightAuth && window.CandlelightAuth.getAuth();
+    const guestRow = document.getElementById("acct-guest-row");
+    const userRow = document.getElementById("acct-user-row");
+    const badge = document.getElementById("acct-user-badge");
+    const sel = document.getElementById("acct-thread-select");
+
+    if (!auth || !auth.user) {
+      guestRow.style.display = "flex";
+      userRow.style.display = "none";
+      return;
+    }
+    guestRow.style.display = "none";
+    userRow.style.display = "flex";
+    badge.textContent = "🕯️ @" + auth.user.handle;
+    sel.innerHTML = accountThreads.map((th) => {
+      const pins = th.pinnedCount ? (" · 📌" + th.pinnedCount) : "";
+      const label = (th.title || "Saved Chat") + " (" + (th.messageCount || 0) + " msgs" + pins + ")";
+      return '<option value="' + th.id + '"' + (th.id === activeThreadId ? " selected" : "") + ">" + label.replace(/</g, "&lt;") + "</option>";
+    }).join("");
+  }
+
+  async function loadAccountThread(threadId) {
+    const auth = window.CandlelightAuth && window.CandlelightAuth.getAuth();
+    if (!auth || !auth.token || !threadId) return;
+    const saveStatus = document.getElementById("acct-save-status");
+    saveStatus.textContent = "Loading thread…";
+    try {
+      const r = await fetch(ENDPOINT + "/account/threads/get?id=" + encodeURIComponent(threadId), {
+        headers: authHeaders(),
+        cache: "no-store"
+      });
+      const d = await r.json();
+      if (!r.ok || !d.ok || !d.thread) return;
+      const th = d.thread;
+      activeThreadId = th.id;
+      session = th.sessionId;
+      saved = { session: th.sessionId, lines: th.messages || [] };
+      if (th.lastSeat && occupants.some((o) => o.id === th.lastSeat && o.awake)) {
+        selected = th.lastSeat;
+        renderToggle();
+        showDetail();
+      }
+      renderSavedLines(saved.lines);
+      renderAccountBar();
+      await refreshSessionCapsule();
+      saveStatus.textContent = "Vault Synced ✓";
+    } catch (e) {
+      saveStatus.textContent = "Offline";
+    }
+  }
+
+  async function syncAccountWorkspace(initialDetail) {
+    const auth = window.CandlelightAuth && window.CandlelightAuth.getAuth();
+    if (!auth || !auth.token) {
+      activeThreadId = null;
+      accountThreads = [];
+      try {
+        const raw = localStorage.getItem(TKEY);
+        saved = raw ? (JSON.parse(raw) || { session: null, lines: [] }) : { session: null, lines: [] };
+      } catch (e) { saved = { session: null, lines: [] }; }
+      if (!saved.session || String(saved.session).startsWith("acct_")) {
+        saved.session = "s" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        saved.lines = [];
+      }
+      session = saved.session;
+      renderAccountBar();
+      renderSavedLines(saved.lines);
+      refreshSessionCapsule();
+      return;
+    }
+
+    renderAccountBar();
+    if (initialDetail && Array.isArray(initialDetail.threads)) {
+      accountThreads = initialDetail.threads;
+      if (initialDetail.activeThread) {
+        activeThreadId = initialDetail.activeThread.id;
+        session = initialDetail.activeThread.sessionId;
+        saved = { session, lines: initialDetail.activeThread.messages || [] };
+        renderSavedLines(saved.lines);
+        renderAccountBar();
+        refreshSessionCapsule();
+        return;
+      }
+    }
+
+    try {
+      const r = await fetch(ENDPOINT + "/auth/me", { headers: authHeaders(), cache: "no-store" });
+      if (r.status === 401) {
+        if (window.CandlelightAuth) await window.CandlelightAuth.logout();
+        return;
+      }
+      const d = await r.json();
+      if (d && d.ok) {
+        accountThreads = d.threads || [];
+        if (accountThreads.length > 0) {
+          const target = accountThreads.find((t) => t.id === activeThreadId) || accountThreads[0];
+          await loadAccountThread(target.id);
+        } else {
+          const cr = await fetch(ENDPOINT + "/account/threads", {
+            method: "POST",
+            headers: authHeaders(),
+            body: JSON.stringify({ title: "New F.L.A.R.E. Chat", lastSeat: selected || "flare27" })
+          });
+          const cd = await cr.json();
+          if (cd && cd.ok && cd.thread) {
+            accountThreads = cd.threads || [cd.thread];
+            await loadAccountThread(cd.thread.id);
+          }
+        }
+      }
+    } catch (e) {}
   }
 
   setDark("Checking what's on right now…");
@@ -525,8 +703,8 @@
     try {
       const r = await fetch(ENDPOINT + "/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, session, occupant: selected, async: true }),
+        headers: authHeaders(),
+        body: JSON.stringify({ message: text, session, threadId: activeThreadId || undefined, occupant: selected, async: true }),
         signal: AbortSignal.timeout(30000)
       });
       if (!r.ok) throw new Error("bad chat");
@@ -562,8 +740,15 @@
         record("silence", msg);
       } else {
         const metaStr = formatTurnMeta(telemetry);
+        const curSeat = current();
         renderReply(pending, reply || "(no reply)", metaStr);
-        record("reply", reply || "(no reply)", metaStr);
+        record("reply", reply || "(no reply)", metaStr, curSeat ? curSeat.name : "");
+      }
+      if (activeThreadId) {
+        fetch(ENDPOINT + "/account/threads", { headers: authHeaders(), cache: "no-store" })
+          .then((r2) => r2.json())
+          .then((d2) => { if (d2 && d2.ok) { accountThreads = d2.threads || accountThreads; renderAccountBar(); } })
+          .catch(() => {});
       }
     } catch (e) {
       pending.textContent = "Seat stopped answering — the system may be switching models or offline.";
@@ -592,8 +777,8 @@
     try {
       const r = await fetch(ENDPOINT + "/harness/pin", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session, title, text })
+        headers: authHeaders(),
+        body: JSON.stringify({ session, threadId: activeThreadId || undefined, title, text })
       });
       const d = await r.json();
       if (!d.ok) {
@@ -714,13 +899,95 @@
     });
   }
 
-  for (const line of saved.lines) {
-    if (line.who === "you") addLine("you", line.text);
-    else if (line.who === "silence") addLine("silence", line.text);
-    else if (line.who === "reply") { const b = addLine("sys", ""); renderReply(b, line.text, line.metaStr); }
-    else addLine("sys", line.text);
-  }
-  poll();
+  renderSavedLines(saved.lines);
+
+  // Account & Saved-Thread UI bindings
+  document.getElementById("btn-demo-login").addEventListener("click", () => {
+    if (window.CandlelightAuth) window.CandlelightAuth.openModal("login");
+  });
+  document.getElementById("btn-demo-register").addEventListener("click", () => {
+    if (window.CandlelightAuth) window.CandlelightAuth.openModal("register");
+  });
+  document.getElementById("btn-demo-logout").addEventListener("click", async () => {
+    if (window.CandlelightAuth) await window.CandlelightAuth.logout();
+  });
+  document.getElementById("acct-thread-select").addEventListener("change", (ev) => {
+    if (ev.target.value) loadAccountThread(ev.target.value);
+  });
+  document.getElementById("btn-thread-new").addEventListener("click", async () => {
+    if (!live || !activeThreadId) return;
+    try {
+      const r = await fetch(ENDPOINT + "/account/threads", {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ title: "New F.L.A.R.E. Chat", lastSeat: selected || "flare27" })
+      });
+      const d = await r.json();
+      if (d && d.ok && d.thread) {
+        accountThreads = d.threads || accountThreads;
+        await loadAccountThread(d.thread.id);
+      }
+    } catch (e) {}
+  });
+  document.getElementById("btn-thread-rename").addEventListener("click", async () => {
+    if (!live || !activeThreadId) return;
+    const curTh = accountThreads.find((t) => t.id === activeThreadId);
+    const nextTitle = prompt("Rename saved chat:", (curTh && curTh.title) || "Saved Chat");
+    if (!nextTitle || !nextTitle.trim()) return;
+    try {
+      const r = await fetch(ENDPOINT + "/account/threads/save", {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ threadId: activeThreadId, title: nextTitle.trim() })
+      });
+      const d = await r.json();
+      if (d && d.ok) {
+        accountThreads = d.threads || accountThreads;
+        renderAccountBar();
+      }
+    } catch (e) {}
+  });
+  document.getElementById("btn-thread-delete").addEventListener("click", async () => {
+    if (!live || !activeThreadId) return;
+    if (!confirm("Delete this saved chat from your Candlelight Account?")) return;
+    try {
+      const r = await fetch(ENDPOINT + "/account/threads/delete", {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ threadId: activeThreadId })
+      });
+      const d = await r.json();
+      if (d && d.ok) {
+        accountThreads = d.threads || [];
+        if (accountThreads.length > 0) {
+          await loadAccountThread(accountThreads[0].id);
+        } else {
+          const cr = await fetch(ENDPOINT + "/account/threads", {
+            method: "POST",
+            headers: authHeaders(),
+            body: JSON.stringify({ title: "New F.L.A.R.E. Chat", lastSeat: selected || "flare27" })
+          });
+          const cd = await cr.json();
+          if (cd && cd.ok && cd.thread) {
+            accountThreads = cd.threads || [cd.thread];
+            await loadAccountThread(cd.thread.id);
+          }
+        }
+      }
+    } catch (e) {}
+  });
+
+  window.addEventListener("candlelight-auth-changed", (ev) => {
+    syncAccountWorkspace(ev.detail || null);
+  });
+
+  poll().then(() => {
+    if (window.CandlelightAuth && window.CandlelightAuth.getAuth()) {
+      syncAccountWorkspace(null);
+    } else {
+      renderAccountBar();
+    }
+  });
   setInterval(poll, 20000);
 })();
 </script>
