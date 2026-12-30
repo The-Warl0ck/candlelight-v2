@@ -25,6 +25,7 @@
       { href: base + 'security.html', label: 'Security', id: 'security' },
       { href: base + 'seeds.html', label: 'Seeds', id: 'seeds' },
       { href: base + 'engines.html', label: 'Engines', id: 'engines' },
+      { href: base + 'vault.html', label: 'Vault Challenge', id: 'vault' },
       { href: base + 'demo.html', label: 'Live Demo', id: 'demo' },
     ];
   }
@@ -94,6 +95,7 @@
           </div>
           <div>
             <h4>Company</h4>
+            <a href="${p}company/vault.html">Vault challenge</a>
             <a href="${p}company/demo.html">Live demo</a>
             <a href="${p}company/about.html">About</a>
             <a href="${p}company/contact.html">Contact</a>
@@ -119,6 +121,7 @@
       ['security', 'Security', 'security.html'],
       ['seeds', 'Seeds', 'seeds.html'],
       ['engines', 'Engines', 'engines.html'],
+      ['vault', 'Vault Challenge', 'vault.html'],
       ['demo', 'Live Demo', 'demo.html'],
       ['about', 'About', 'about.html'],
       ['contact', 'Contact', 'contact.html'],
