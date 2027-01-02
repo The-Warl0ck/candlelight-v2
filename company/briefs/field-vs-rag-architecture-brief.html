@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candlelight AI — Continuous Fields vs. Vector RAG Architecture Brief (2-Page PDF)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brief.css">
+</head>
+<body>
+<div class="brief-toolbar">
+  <div class="tb-left">
+    <a class="tb-btn" href="../architecture.html">← Back to Architecture &amp; Briefs</a>
+    <span class="tb-hint">Format: 2-Page US Letter / A4 Technical Architecture Brief</span>
+  </div>
+  <button type="button" class="tb-btn primary" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<div class="sheet-wrap">
+  <!-- PAGE 1 -->
+  <section class="sheet">
+    <div class="doc-head">
+      <div>
+        <div class="doc-kicker">Candlelight AI · Technical Architecture Brief · Page 1 of 2</div>
+        <h1 class="doc-title">Continuous Fields vs. Standard Vector RAG</h1>
+        <div class="doc-sub">Why decoupling external field memory, 0-LLM execution, and language rendering beats monolithic context-stuffing.</div>
+      </div>
+      <div class="doc-meta">
+        <span class="doc-badge">Architect Brief</span><br>
+        Ref: CL-ARCH-2027-04<br>
+        IP-Safe Public Edition<br>
+        Verify Live in Browser
+      </div>
+    </div>
+
+    <div class="thesis">
+      <strong>Architectural Distinction:</strong> Standard Vector RAG asks <em>“which text chunks have similar embeddings?”</em> and stuffs them into a growing prompt. Candlelight's continuous field asks <em>“what verified knowledge, affective state, and causal history resonate with this turn?”</em> — collapsing the answer into a flat O(1) packet before an optional mouth ever speaks.
+    </div>
+
+    <h2 class="sh">1. Context Scaling: Linear RAG Bloat vs. Flat O(1) Adaptive BSP</h2>
+    <div class="svg-box">
+      <svg viewBox="0 0 760 220" role="img" aria-label="Scaling chart comparing standard RAG context growth to flat Adaptive BSP field packets">
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="70" y1="28" x2="730" y2="28"/>
+          <line x1="70" y1="68" x2="730" y2="68"/>
+          <line x1="70" y1="108" x2="730" y2="108"/>
+          <line x1="70" y1="148" x2="730" y2="148"/>
+          <line x1="70" y1="188" x2="730" y2="188"/>
+        </g>
+        <g fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="end">
+          <text x="62" y="31">16k tok</text>
+          <text x="62" y="71">12k tok</text>
+          <text x="62" y="111">8k tok</text>
+          <text x="62" y="151">4k tok</text>
+          <text x="62" y="191">0 tok</text>
+        </g>
+        <g fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">
+          <text x="96" y="206">Turn 1</text>
+          <text x="248" y="206">Turn 5 + Docs</text>
+          <text x="410" y="206">Turn 12 + Tools</text>
+          <text x="572" y="206">Turn 25</text>
+          <text x="710" y="206">Turn 50+</text>
+        </g>
+        <line x1="70" y1="108" x2="730" y2="108" stroke="#d97706" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="726" y="102" fill="#b45309" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700" text-anchor="end">TYPICAL 8K LOCAL WINDOW LIMIT</text>
+
+        <polyline points="96,172 248,128 410,76 572,44 710,27" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+        <g fill="#e11d48"><circle cx="96" cy="172" r="3.5"/><circle cx="248" cy="128" r="3.5"/><circle cx="410" cy="76" r="3.5"/><circle cx="572" cy="44" r="3.5"/><circle cx="710" cy="27" r="3.5"/></g>
+
+        <polyline points="96,180 248,178 410,176 572,177 710,176" fill="none" stroke="#059669" stroke-width="2.5"/>
+        <g fill="#059669"><circle cx="96" cy="180" r="3.5"/><circle cx="248" cy="178" r="3.5"/><circle cx="410" cy="176" r="3.5"/><circle cx="572" cy="177" r="3.5"/><circle cx="710" cy="176" r="3.5"/></g>
+
+        <rect x="86" y="12" width="210" height="18" rx="4" fill="#fff1f2" stroke="#fda4af"/>
+        <circle cx="98" cy="21" r="3.5" fill="#e11d48"/>
+        <text x="106" y="24" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#9f1239">Standard Linear RAG + MCP Bloat</text>
+
+        <rect x="308" y="12" width="242" height="18" rx="4" fill="#ecfdf5" stroke="#6ee7b7"/>
+        <circle cx="320" cy="21" r="3.5" fill="#059669"/>
+        <text x="328" y="24" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#065f46">Candlelight Adaptive BSP (~600–1,100 tok)</text>
+      </svg>
+    </div>
+
+    <h2 class="sh">2. Side-by-Side System Comparison</h2>
+    <table class="dt">
+      <thead><tr><th style="width:140px">Architectural Layer</th><th>Standard LLM / Vector RAG</th><th>Candlelight Sovereign Stack</th></tr></thead>
+      <tbody>
+        <tr><td>Memory Structure</td><td>Flat nearest-neighbor text chunks indexed solely by embedding distance.</td><td>Continuous affective-coordinate field with uncertainty spread and 5-tier Reaper graduation (Live → Session → Persistent → Codex).</td></tr>
+        <tr><td>Temporal Continuity</td><td>Linear chat array; replaying history increases cost &amp; eventually truncates early facts.</td><td>Cylindrical spiral memory: tracks history below to avoid loops and frontier trajectories ahead without linear replay bloat.</td></tr>
+        <tr><td>Fringe &amp; Synthesis</td><td>Stays near centroid of retrieved text; tends to hallucinate when bridging distant topics.</td><td>Explicitly inspects boundary gaps and requires multi-angle grounding before promoting tentative links out of fringe state.</td></tr>
+        <tr><td>Tool Invocation</td><td>LLM loops over bloated JSON tool schemas and decides permissions probabilistically.</td><td>0-LLM brain plans and executes tiered F0 tools natively before any model speaks; guest and desktop tiers strictly enforced.</td></tr>
+        <tr><td>Model Coupling</td><td>Workflows break when base model changes; memory &amp; behavior locked to provider API.</td><td>Brain owns state &amp; policy; GGUF or cloud LLM is a swappable last-mile language renderer receiving only a collapsed brief.</td></tr>
+        <tr><td>Adversarial Defense</td><td>Post-hoc safety filter emitting refusal prose explaining where the rail sits.</td><td>Pre-model, tool-return IPI, and post-LLM Force-Hold gates collapsing hostile vectors to zero-byte silence with decoy containment.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="sh">3. Why Field Memory Outperforms Chunk Stuffing on Tool-Heavy Workloads</h2>
+    <div class="g2">
+      <div class="box">
+        <h3 class="ch">Eliminating Tool-Schema Context Collapse</h3>
+        <p>Connecting a dozen MCP tools in a standard desktop client can consume an entire local model window in a single turn. Because Candlelight's F0 tool stage executes <strong>inside the 0-LLM brain</strong>, raw schemas and noisy hits never enter the language model — only concise, prompt-overlap-filtered evidence lines.</p>
+      </div>
+      <div class="box">
+        <h3 class="ch">Witnessed Memory vs. Hallucination Loops</h3>
+        <p>Retrieved answers are not automatically trusted forever. The <strong>5-tier Reaper</strong> promotes knowledge strictly when witnessed across interactions and evicts stale unproven rows — keeping long-running autonomous memory sharp rather than noisier over time.</p>
+      </div>
+    </div>
+
+    <div class="doc-foot">
+      <span>Candlelight AI · Field vs. Vector RAG Architecture Brief</span>
+      <span>IP-Safe Public Summary · candlelightai1@gmail.com</span>
+      <span>Page 1 of 2</span>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="sheet page-break">
+    <div class="doc-head">
+      <div>
+        <div class="doc-kicker">Candlelight AI · Technical Architecture Brief · Page 2 of 2</div>
+        <h1 class="doc-title">Catch-Up Welding &amp; Research Digests</h1>
+        <div class="doc-sub">Measured 0.5B held-out persistence results and IP-safe abstracts of Candlelight's whitepaper library.</div>
+      </div>
+      <div class="doc-meta">
+        <span class="doc-badge">Measured Results</span><br>
+        Test Date: 30 Dec 2026<br>
+        Hardware: AMD Strix Halo
+      </div>
+    </div>
+
+    <h2 class="sh">4. Measured Catch-Up Skill Welding vs. Blind Fine-Tuning</h2>
+    <p>Instead of running expensive, unverified LoRA merges that risk catastrophic forgetting, Candlelight's Catch-Up pipeline teaches compact local models using <strong>worked demonstrations → held-out judge grading on tape → compact blueprint weld → cold-restart verification</strong>.</p>
+    <table class="dt">
+      <thead><tr><th>Evaluation Arm (Flare 0.5B GGUF · 0.47 GB)</th><th>Three.js r165 Scene Synthesis</th><th>Synthetic ChamberDSL (0 Pretraining)</th></tr></thead>
+      <tbody>
+        <tr><td>Cold zero-shot baseline (0 demos)</td><td>Broken (0/8 structural anchors)</td><td>Broken (1/5 structural anchors)</td></tr>
+        <tr><td>In-context catch-up (3–4 worked demos)</td><td>Pass (8/8 anchors, valid AST, 0 repairs)</td><td>Pass (5/5 anchors, valid AST, 0 repairs)</td></tr>
+        <tr><td>Context wiped, unweighted base alone</td><td>Broken</td><td>Broken</td></tr>
+        <tr><td><strong>Context wiped + restart, welded blueprint</strong></td><td><strong>Pass (8/8 first shot · novel task 7/7)</strong></td><td><strong>Pass (5/5 first shot · novel task 5/5)</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="g3">
+      <div class="kpi"><div class="n">2–4 KB</div><div class="l">Footprint per verified skill blueprint</div></div>
+      <div class="kpi"><div class="n g">0.83–3.06 s</div><div class="l">End-to-end latency (Strix Halo)</div></div>
+      <div class="kpi"><div class="n v">640–1,520</div><div class="l">Prompt tokens per invocation</div></div>
+    </div>
+
+    <h2 class="sh">5. Whitepaper Digest Index (Full Briefings Available Under NDA)</h2>
+    <div class="g2">
+      <div class="box">
+        <h3 class="ch">WP-01 · Continuous Fields, Spiral Memory &amp; BSP</h3>
+        <p>Details uncertainty-aware affective addressing, cylindrical trajectory lookup (anti-looping + frontier projection), and witnessed graduation preventing long-horizon memory decay.</p>
+      </div>
+      <div class="box">
+        <h3 class="ch">WP-02 · The Interpretive Substrate (Tiers 3–5)</h3>
+        <p>Establishes why deterministic firewalls miss semantic reinterpretation attacks — mapping cloaked recursion, carrier abuse, sandbagging, and Zero-Oracle containment to runnable controls.</p>
+      </div>
+      <div class="box">
+        <h3 class="ch">WP-03 · Brain-First Systems &amp; Catch-Up Welding</h3>
+        <p>Documents the separation between cognitive control and language rendering, plus native turn-pair persistence across cold process restarts (0/5 cold → 5/5 valid JS AST).</p>
+      </div>
+      <div class="box">
+        <h3 class="ch">WP-04 · H.E.R.E. v4 Fail-Closed Sealing</h3>
+        <p>Describes eleven structural verification checks wrapped around modern memory-hard KDF &amp; AEAD primitives, hardened across nearly two years of adversarial agent sparring.</p>
+      </div>
+    </div>
+
+    <h2 class="sh">6. Validate Directly on Live Reference Hardware</h2>
+    <div class="box">
+      <ul class="bl">
+        <li><strong>Test Adaptive BSP Live:</strong> Open the <em>Live F.L.A.R.E. Browser Harness</em>, pin a multi-page specification into your isolated Session Field, and inspect live context-compression percentages per turn.</li>
+        <li><strong>Test Interpretive Security Live:</strong> Point your own automated agent or walk into the <em>3D Vault Benchmark</em> to probe Sentinel guards and six H.E.R.E. v4 cryptographic tiers with downloadable Ed25519 raid tapes.</li>
+        <li><strong>Request NDA Architecture Review:</strong> Email <strong>candlelightai1@gmail.com</strong> with the whitepaper code (<em>WP-01..WP-04</em>) and target deployment profile.</li>
+      </ul>
+    </div>
+
+    <div class="notice">
+      <strong>IP Protection &amp; Benchmark Scope Notice:</strong> This brief is an IP-safe public architectural digest; internal tensor mathematics, proprietary routing heuristics, and cipher layouts remain strictly confidential and are shared only under mutual NDA. Scaling curves on Page 1 illustrate structural prompt-growth behavior; measured numbers on Page 2 describe the specific 30 Dec 2026 test configuration on AMD Strix Halo hardware rather than an unconditional guarantee across all domains.
+    </div>
+
+    <div class="doc-foot">
+      <span>Candlelight AI · Technical Architecture Brief</span>
+      <span>candlelightai1@gmail.com · the-warl0ck.github.io/candlelight-v2/company/architecture.html</span>
+      <span>Page 2 of 2</span>
+    </div>
+  </section>
+</div>
+<script>if (/[?&]print=1\b/.test(location.search)) window.addEventListener('load', () => setTimeout(() => window.print(), 250));</script>
+</body>
+</html>

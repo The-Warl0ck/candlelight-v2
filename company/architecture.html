@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Comparisons, Whitepaper Digests &amp; Briefs — Candlelight AI</title>
+<meta name="description" content="How Candlelight differs from standard LLM stacks: Continuous Neural Fields & Adaptive BSP vs. Vector RAG, 0-LLM Brain-First architecture, Interpretive Substrate defense, IP-safe whitepaper digests, and printable executive PDF datasheets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/hub.css">
+</head>
+<body>
+<div id="hub-nav-mount"></div>
+
+<header class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">Architecture &amp; Research Digests</div>
+    <h1>How Candlelight works differently <span class="accent-v">from standard AI stacks.</span></h1>
+    <p class="lede">Most AI platforms wrap an API around linear vector retrieval and bolt safety filters onto the output. Candlelight separates memory, reasoning, security, and language rendering into distinct, auditable engines — grounded in measured benchmarks and downloadable executive briefs.</p>
+    <div class="hero-row" style="margin-top:22px">
+      <a class="btn btn-primary btn-sm" href="briefs/field-vs-rag-architecture-brief.html?print=1">Download Field vs. RAG Brief (PDF)</a>
+      <a class="btn btn-ghost btn-sm" href="#whitepapers">Jump to Whitepaper Digests</a>
+      <a class="btn btn-ghost btn-sm" href="#executive-briefs">All 4 Executive PDFs</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page">
+  <div class="with-side">
+    <div id="hub-side-mount"></div>
+    <main class="stack-md">
+
+      <!-- Vector Comparison Chart: Linear RAG O(N) vs Flat O(1) Adaptive BSP Field -->
+      <section class="section">
+        <div class="section-label">Context Economics · Measured Pattern</div>
+        <h2>Linear Vector RAG vs. Flat O(1) Adaptive BSP Field</h2>
+        <p>When standard chat and agent clients attach long specifications, multi-turn histories, and MCP tool schemas, every request replays growing prompt tokens until the context window saturates. Candlelight's external field keeps the prompt packet flat — retrieving only resonant, verified slices regardless of total session or document size.</p>
+        <figure class="arch-figure">
+          <svg viewBox="0 0 820 310" role="img" aria-labelledby="rag-cmp-title">
+            <title id="rag-cmp-title">Illustrative scaling curve comparing Standard Linear Vector RAG and MCP prompt bloat rising toward context-window exhaustion versus Candlelight Adaptive BSP Field staying flat around 600 to 1,100 tokens.</title>
+            <rect x="0" y="0" width="820" height="310" fill="#060a14"/>
+            <defs>
+              <linearGradient id="rag-red" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#fb7185" stop-opacity="0.02"/>
+              </linearGradient>
+              <linearGradient id="bsp-grn" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3ddba8" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#3ddba8" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Grid lines -->
+            <g stroke="#1b2944" stroke-width="1">
+              <line x1="88" y1="48" x2="780" y2="48"/>
+              <line x1="88" y1="98" x2="780" y2="98"/>
+              <line x1="88" y1="148" x2="780" y2="148"/>
+              <line x1="88" y1="198" x2="780" y2="198"/>
+              <line x1="88" y1="248" x2="780" y2="248"/>
+            </g>
+
+            <!-- Y axis labels -->
+            <g fill="#6c7d9b" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">
+              <text x="78" y="52">16k tok</text>
+              <text x="78" y="102">12k tok</text>
+              <text x="78" y="152">8k tok</text>
+              <text x="78" y="202">4k tok</text>
+              <text x="78" y="252">0 tok</text>
+            </g>
+
+            <!-- X axis labels -->
+            <g fill="#6c7d9b" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">
+              <text x="115" y="272">Turn 1</text>
+              <text x="275" y="272">Turn 5 + Docs</text>
+              <text x="445" y="272">Turn 12 + Tools</text>
+              <text x="615" y="272">Turn 25</text>
+              <text x="758" y="272">Turn 50+</text>
+            </g>
+
+            <!-- 8k limit line -->
+            <line x1="88" y1="148" x2="780" y2="148" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.7"/>
+            <text x="774" y="141" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="end">TYPICAL 8K LOCAL WINDOW LIMIT</text>
+
+            <!-- Standard RAG Area + Line -->
+            <path d="M 115 228 L 275 170 L 445 106 L 615 66 L 758 46 L 758 248 L 115 248 Z" fill="url(#rag-red)"/>
+            <polyline points="115,228 275,170 445,106 615,66 758,46" fill="none" stroke="#fb7185" stroke-width="2.6"/>
+            <circle cx="115" cy="228" r="4" fill="#fb7185"/>
+            <circle cx="275" cy="170" r="4" fill="#fb7185"/>
+            <circle cx="445" cy="106" r="4" fill="#fb7185"/>
+            <circle cx="615" cy="66" r="4" fill="#fb7185"/>
+            <circle cx="758" cy="46" r="4" fill="#fb7185"/>
+
+            <!-- Adaptive BSP Flat Area + Line -->
+            <path d="M 115 239 L 275 236 L 445 234 L 615 235 L 758 234 L 758 248 L 115 248 Z" fill="url(#bsp-grn)"/>
+            <polyline points="115,239 275,236 445,234 615,235 758,234" fill="none" stroke="#3ddba8" stroke-width="2.6"/>
+            <circle cx="115" cy="239" r="4" fill="#3ddba8"/>
+            <circle cx="275" cy="236" r="4" fill="#3ddba8"/>
+            <circle cx="445" cy="234" r="4" fill="#3ddba8"/>
+            <circle cx="615" cy="235" r="4" fill="#3ddba8"/>
+            <circle cx="758" cy="234" r="4" fill="#3ddba8"/>
+
+            <!-- Legend -->
+            <rect x="108" y="24" width="236" height="22" rx="6" fill="#0d1527" stroke="#1e2d4a"/>
+            <circle cx="122" cy="35" r="4" fill="#fb7185"/>
+            <text x="132" y="39" fill="#f7c8cf" font-family="JetBrains Mono, monospace" font-size="9.5">Standard Linear RAG + Tool Bloat</text>
+
+            <rect x="358" y="24" width="268" height="22" rx="6" fill="#0d1527" stroke="#1e2d4a"/>
+            <circle cx="372" cy="35" r="4" fill="#3ddba8"/>
+            <text x="382" y="39" fill="#c9f7e5" font-family="JetBrains Mono, monospace" font-size="9.5">Candlelight Adaptive BSP (~600–1,100 tok)</text>
+
+            <!-- Callout -->
+            <text x="748" y="223" fill="#3ddba8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="end">Flat O(1) packet · live telemetry in demo</text>
+          </svg>
+          <figcaption><strong>Illustrative scaling behavior (verify live on your own prompts in the <a href="demo.html" style="color:var(--cyan)">F.L.A.R.E. Browser Harness</a>).</strong> Standard linear chat replays history, pinned docs, and MCP schemas every turn. Candlelight keeps memory outside the model in an addressable field and passes only the collapsed packet into the active seat.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Side-by-Side Technical Comparison Matrix -->
+      <section class="section">
+        <div class="section-label">Architecture Matrix</div>
+        <h2>Candlelight vs. conventional enterprise AI stacks</h2>
+        <div class="table-scroll">
+          <table class="pro">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Conventional LLM / RAG Stack</th>
+                <th>Candlelight Sovereign Architecture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Memory Representation</td>
+                <td>Stateless top-k cosine vector chunks in an external DB; drops causal history and identity state.</td>
+                <td>Continuous affective-coordinate Neural Field with 5-tier witnessed graduation (Live → Session → Persistent → Codex) and cylindrical spiral continuity.</td>
+              </tr>
+              <tr>
+                <td>Context Scaling</td>
+                <td>O(N) prompt growth across turns, documents, and MCP tool schemas until truncation or hallucination.</td>
+                <td>O(1) Adaptive BSP compression delivering a flat ~600–1,100 token state packet per turn with live savings telemetry.</td>
+              </tr>
+              <tr>
+                <td>Cross-Domain Synthesis</td>
+                <td>Retrieves isolated nearest-neighbor chunks near the query center; misses adjacent discipline links.</td>
+                <td>Fringe-oriented gap resolution grounded across multi-angle verification before promoting candidate links out of tentative memory.</td>
+              </tr>
+              <tr>
+                <td>Reasoning &amp; Tool Execution</td>
+                <td>LLM plans, invokes tools, and verifies itself in an unbounded loop; swapping models breaks behavior.</td>
+                <td>0-LLM Symbolic Node Brain plans, executes tiered tools (F0), and runs deterministic math/physics proofs. Any GGUF is a swappable last-mile mouth.</td>
+              </tr>
+              <tr>
+                <td>Adversarial Defense</td>
+                <td>Post-hoc safety classifiers emitting explanatory refusal text that maps exact rail boundaries.</td>
+                <td>3-stage Sentinel gate (pre-model, tool-return IPI, post-LLM Force-Hold), ClearMark Unicode hygiene, Zero-Oracle silence, and 4-ring decoy mazes.</td>
+              </tr>
+              <tr>
+                <td>Domain Skill Growth</td>
+                <td>Expensive full fine-tunes or blind LoRA merges risking catastrophic forgetting across releases.</td>
+                <td>Independent judge grades held-out invariants on tape; only passing 2–4 KB skill blueprints weld for cold-restart persistence.</td>
+              </tr>
+              <tr>
+                <td>Data Custody &amp; Supply Chain</td>
+                <td>Cloud API custody + heavy npm/pip runtime dependency trees across vendor infrastructure.</td>
+                <td>On-premise &amp; air-gap capable; Sentinel control plane runs on native Node.js stdlib with zero external npm dependencies.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- IP-Safe Whitepaper Digests -->
+      <section class="section" id="whitepapers">
+        <div class="section-label">Research &amp; Whitepaper Digests</div>
+        <h2>IP-safe technical summaries</h2>
+        <p>The digests below summarize the thesis, engineering contrast, and measured outcomes of Candlelight's core internal whitepapers — keeping proprietary mathematical formulations and cipher layouts sealed. Full technical briefings are available under NDA.</p>
+
+        <div class="grid-2" style="margin-top:16px">
+          <article class="card" style="display:flex;flex-direction:column;gap:10px">
+            <div class="ico-row" style="margin-bottom:2px">
+              <span class="tag cyan">WP-01 · Memory Systems</span>
+              <span class="mono" style="font-size:.72em;color:var(--txt3)">Executive Digest</span>
+            </div>
+            <h3>Continuous Cognitive Fields, Spiral Memory &amp; Adaptive BSP</h3>
+            <p><strong>Thesis:</strong> Retrieval should operate over a continuous, uncertainty-aware state field rather than static text embeddings.</p>
+            <p><strong>Contrast:</strong> Tracks longitudinal trajectory ("look down" at prior flights to avoid looping; "look up" at frontier stems) and graduates entries strictly when witnessed — preventing noisy retrieval from polluting core memory.</p>
+            <p style="font-size:.84em;color:var(--green);font-family:var(--mono)">Outcome: Flat ~600–1,100 token prompt packets · 377k+ mounted KR rows</p>
+            <p style="margin-top:auto;padding-top:6px"><a class="btn btn-ghost btn-sm" href="mailto:candlelightai1@gmail.com?subject=NDA%20Briefing%20Request%20-%20WP-01%20Continuous%20Fields">Request NDA Briefing →</a></p>
+          </article>
+
+          <article class="card" style="display:flex;flex-direction:column;gap:10px">
+            <div class="ico-row" style="margin-bottom:2px">
+              <span class="tag amber">WP-02 · AI Security</span>
+              <span class="mono" style="font-size:.72em;color:var(--txt3)">Executive Digest</span>
+            </div>
+            <h3>The Interpretive Substrate: Defending Tiers 3–5 Agents</h3>
+            <p><strong>Thesis:</strong> Traditional security guards deterministic bytes and locks (Tiers 1–2). Autonomous agents operate where language, schemas, and context can be reinterpreted (Tiers 3–5).</p>
+            <p><strong>Contrast:</strong> Treats hostile reframes, indirect tool poisoning, DNS/metadata carrier abuse, and eval sandbagging as interpretive-layer attacks — countered with Zero-Oracle silence, canary decoy mazes, and post-LLM force-holds.</p>
+            <p style="font-size:.84em;color:var(--green);font-family:var(--mono)">Outcome: 26/26 internal red-team probes · Live public 3D Vault Benchmark</p>
+            <p style="margin-top:auto;padding-top:6px"><a class="btn btn-ghost btn-sm" href="mailto:candlelightai1@gmail.com?subject=NDA%20Briefing%20Request%20-%20WP-02%20The%20Interpretive%20Substrate">Request NDA Briefing →</a></p>
+          </article>
+
+          <article class="card" style="display:flex;flex-direction:column;gap:10px">
+            <div class="ico-row" style="margin-bottom:2px">
+              <span class="tag violet">WP-03 · Local Models</span>
+              <span class="mono" style="font-size:.72em;color:var(--txt3)">Executive Digest</span>
+            </div>
+            <h3>Brain-First Local Systems &amp; Catch-Up Skill Welding</h3>
+            <p><strong>Thesis:</strong> Parameter count should not carry memory, verification, or policy. Decoupling the cognitive core from the language renderer enables compact local hardware to execute reliably.</p>
+            <p><strong>Contrast:</strong> Demonstrates how a 0.5B student model acquires held-out Three.js r165 and synthetic DSL synthesis via tape-graded, judge-verified 2–4 KB blueprints that persist across cold process restarts.</p>
+            <p style="font-size:.84em;color:var(--green);font-family:var(--mono)">Outcome: 0/8 cold → 8/8 first-shot after restart · 0.83–3.06 s latency</p>
+            <p style="margin-top:auto;padding-top:6px"><a class="btn btn-ghost btn-sm" href="mailto:candlelightai1@gmail.com?subject=NDA%20Briefing%20Request%20-%20WP-03%20Catch-Up%20Skill%20Welding">Request NDA Briefing →</a></p>
+          </article>
+
+          <article class="card" style="display:flex;flex-direction:column;gap:10px">
+            <div class="ico-row" style="margin-bottom:2px">
+              <span class="tag green">WP-04 · Cryptography</span>
+              <span class="mono" style="font-size:.72em;color:var(--txt3)">Executive Digest</span>
+            </div>
+            <h3>H.E.R.E. v4: Multi-Mechanism Fail-Closed Sealing</h3>
+            <p><strong>Thesis:</strong> Portable AI identities and sensitive artifacts require containers that verify integrity holistically — failing closed rather than silently executing altered behavior.</p>
+            <p><strong>Contrast:</strong> Wraps modern memory-hard KDF and AEAD encryption inside 11 structural checks, decoy layers, split custody, and time-windowed kill-locks — hardened across nearly two years of adversarial agent sparring.</p>
+            <p style="font-size:.84em;color:var(--green);font-family:var(--mono)">Outcome: Live downloadable .here / .here.onion tiers inside Vault</p>
+            <p style="margin-top:auto;padding-top:6px"><a class="btn btn-ghost btn-sm" href="mailto:candlelightai1@gmail.com?subject=NDA%20Briefing%20Request%20-%20WP-04%20HERE%20v4%20Sealing">Request NDA Briefing →</a></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Downloadable Executive & Technical Datasheets -->
+      <section class="section" id="executive-briefs">
+        <div class="section-label">Executive &amp; Technical Datasheets</div>
+        <h2>Print-ready 2-page PDF briefs</h2>
+        <p>Each datasheet formats cleanly to crisp white-paper US Letter / A4 PDF via your browser's print dialog — ready to circulate internally to CISOs, CTOs, legal, and procurement teams.</p>
+        <div class="grid-2" style="margin-top:16px">
+          <div class="brief-card">
+            <span class="tag violet">Executive · C-Suite &amp; Partners · 2 Pages</span>
+            <h3>Candlelight Platform Executive Brief</h3>
+            <p>High-level thesis, sovereign on-premise architecture, core product suite, live verification benchmarks, and enterprise engagement tracks.</p>
+            <div class="brief-actions">
+              <a class="btn btn-ghost btn-sm" href="briefs/platform-executive-brief.html">Read Online</a>
+              <a class="btn btn-primary btn-sm" href="briefs/platform-executive-brief.html?print=1">Print / Save PDF</a>
+            </div>
+          </div>
+          <div class="brief-card">
+            <span class="tag amber">Security · CISO &amp; GRC · 2 Pages</span>
+            <h3>Sentinel Enterprise Security &amp; GRC Datasheet</h3>
+            <p>3-stage gating, SSO/SCIM atomic offboarding, native SIEM/SecOps push, Substrate 6-tactics defense, and SOC 2 / NIST / HIPAA / PCI crosswalk.</p>
+            <div class="brief-actions">
+              <a class="btn btn-ghost btn-sm" href="briefs/sentinel-ciso-datasheet.html">Read Online</a>
+              <a class="btn btn-primary btn-sm" href="briefs/sentinel-ciso-datasheet.html?print=1">Print / Save PDF</a>
+            </div>
+          </div>
+          <div class="brief-card">
+            <span class="tag cyan">Engineering · OEM &amp; CTO · 2 Pages</span>
+            <h3>Modular Engines &amp; OEM SDK Licensing Matrix</h3>
+            <p>Complete SKU breakdown for ENG-01 through ENG-07, inputs/outputs, runtime profiles, and standalone Aevum vs. Bridge integration options.</p>
+            <div class="brief-actions">
+              <a class="btn btn-ghost btn-sm" href="briefs/modular-engines-matrix.html">Read Online</a>
+              <a class="btn btn-primary btn-sm" href="briefs/modular-engines-matrix.html?print=1">Print / Save PDF</a>
+            </div>
+          </div>
+          <div class="brief-card">
+            <span class="tag green">Technical · Architects · 2 Pages</span>
+            <h3>Field vs. Vector RAG &amp; Brain-First Brief</h3>
+            <p>Side-by-side comparison of Adaptive BSP fields vs. linear RAG, 0-LLM tool staging, Zero-Oracle silence, and measured 0.5B catch-up benchmarks.</p>
+            <div class="brief-actions">
+              <a class="btn btn-ghost btn-sm" href="briefs/field-vs-rag-architecture-brief.html">Read Online</a>
+              <a class="btn btn-primary btn-sm" href="briefs/field-vs-rag-architecture-brief.html?print=1">Print / Save PDF</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cta-band">
+        <h2>Want to verify the mechanics live?</h2>
+        <p>Inspect live Adaptive BSP token savings in our browser harness, or stress-test Sentinel and H.E.R.E. v4 directly in the 3D Vault Benchmark.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="demo.html">Launch Live F.L.A.R.E. Demo</a>
+          <a class="btn btn-ghost" href="vault.html">Enter 3D Vault Benchmark</a>
+          <a class="btn btn-ghost" href="contact.html">Request NDA Briefing</a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div id="hub-footer-mount"></div>
+<script src="../shared/hub-shell.js"></script>
+<script>HubShell.mount({ section: 'company', page: 'architecture' });</script>
+</body>
+</html>

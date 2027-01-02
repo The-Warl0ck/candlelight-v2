@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Engines — Candlelight AI</title>
-<meta name="description" content="The Candlelight stack is modular: take the whole stack, or just the engines you need, and bolt them into your own build.">
+<title>Modular Engines &amp; OEM SDK Catalog — Candlelight AI</title>
+<meta name="description" content="License individual Candlelight cognitive, memory, security, cryptographic, congruence, and learning engines as standalone SDK modules or unified on Bridge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/hub.css">
@@ -14,9 +14,14 @@
 
 <header class="page-hero">
   <div class="wrap">
-    <div class="eyebrow">Engines</div>
-    <h1>Take the whole stack — <span class="accent-v">or just the stones you need.</span></h1>
-    <p class="lede">Most of the Candlelight stack is modular. Engines are standalone units: a customer who needs two of them for an NPC build takes those two, bolts them into their own stack, and leaves the rest on the shelf.</p>
+    <div class="eyebrow">Modular OEM &amp; Enterprise SDK</div>
+    <h1>Take the whole stack — <span class="accent-v">or just the modules you need.</span></h1>
+    <p class="lede">Every core capability of the Candlelight platform is engineered as a decoupled, licensable engine. Integrate a single module into your existing product pipeline, or unify all seven behind Bridge with zero glue code.</p>
+    <div class="hero-row" style="margin-top:22px">
+      <a class="btn btn-primary btn-sm" href="briefs/modular-engines-matrix.html?print=1">Download OEM Engine Matrix (PDF)</a>
+      <a class="btn btn-ghost btn-sm" href="briefs/modular-engines-matrix.html">View Matrix Online</a>
+      <a class="btn btn-ghost btn-sm" href="architecture.html">Compare Field vs. RAG →</a>
+    </div>
   </div>
 </header>
 
@@ -26,50 +31,285 @@
     <main class="stack-md">
 
       <section class="section">
-        <div class="section-label">Modularity</div>
-        <h2>Mix and match, honestly</h2>
-        <p>Modularity is an architectural reality of our runtime rather than a packaging claim: engines execute independently inside external pipelines or together as a unified suite. Engine families span semantic interpretation, domain catch-up learning, external field memory, C.A.R.E. congruence, and Sentinel boundary enforcement.</p>
-        <ul class="list-check">
-          <li><strong>Standalone integration</strong> — deploy individual engines inside your existing stack without adopting our entire desktop or workspace surface.</li>
-          <li><strong>Differentiated capabilities</strong> — cold-persistent skill welds, real-time cross-channel congruence, and self-hardening zero-oracle security licensed as embeddable modules.</li>
-          <li><strong>Component-level licensing</strong> — license only the specific engines your architecture requires.</li>
-        </ul>
+        <div class="section-label">Licensable Module Catalog</div>
+        <h2>Seven standalone engines, one consistent contract</h2>
+        <p>Filter by architectural domain below to inspect capabilities, integration shape, runtime profile, and standalone vs. Bridge deployment options.</p>
+
+        <div class="filter-bar" role="group" aria-label="Filter engines by category">
+          <button type="button" class="filter-pill active" data-filter="all">All Modules (7)</button>
+          <button type="button" class="filter-pill" data-filter="cognition">Cognition &amp; Memory</button>
+          <button type="button" class="filter-pill" data-filter="security">Security &amp; Cryptography</button>
+          <button type="button" class="filter-pill" data-filter="learning">Learning &amp; Multimodal</button>
+        </div>
+
+        <div class="stack-md" id="engine-catalog">
+
+          <!-- ENG-01 -->
+          <article class="sku-card" data-cat="cognition">
+            <div class="sku-head">
+              <div class="sku-title-wrap">
+                <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+                <div>
+                  <span class="sku-code">ENG-01 · COGNITION &amp; MEMORY</span>
+                  <h3 style="margin:0">Neural Field &amp; Adaptive BSP Memory Engine</h3>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="tag cyan">Standalone SDK</span>
+                <span class="tag green">O(1) Context</span>
+              </div>
+            </div>
+            <div class="sku-meta-grid">
+              <div class="sku-cell"><span class="sku-cell-k">Problem Solved</span><span class="sku-cell-v">Eliminates linear RAG context blowout and session amnesia by storing knowledge in a continuous affective-coordinate field with 5-tier Reaper graduation.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Inputs / Outputs</span><span class="sku-cell-v">In: documents, notes, telemetry, queries. Out: compact collapsed ~600–1,100 token field packets with source provenance and confidence tier.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Runtime Profile</span><span class="sku-cell-v">In-process local store; zero external vector-DB cluster required; supports zero-copy mounted knowledge repositories (377k+ rows verified).</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Standalone vs. Bridge</span><span class="sku-cell-v">Standalone via thin Aevum domain adapter; native multi-stream shared field and cross-product continuity inside Bridge.</span></div>
+            </div>
+            <div class="sku-foot">
+              <span class="mono" style="font-size:.74em;color:var(--txt3)">Target buyers: AI SaaS, enterprise copilots, game studios</span>
+              <a class="btn btn-ghost btn-sm" href="mailto:candlelightai1@gmail.com?subject=OEM%20License%20Inquiry%20-%20ENG-01%20Neural%20Field%20%26%20BSP">Request ENG-01 License →</a>
+            </div>
+          </article>
+
+          <!-- ENG-02 -->
+          <article class="sku-card" data-cat="cognition">
+            <div class="sku-head">
+              <div class="sku-title-wrap">
+                <span class="ico-box violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
+                <div>
+                  <span class="sku-code">ENG-02 · COGNITION &amp; MEMORY</span>
+                  <h3 style="margin:0">0-LLM Symbolic Node Brain &amp; Tool Stage</h3>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="tag violet">0-LLM Core</span>
+                <span class="tag cyan">Bridge / SDK</span>
+              </div>
+            </div>
+            <div class="sku-meta-grid">
+              <div class="sku-cell"><span class="sku-cell-k">Problem Solved</span><span class="sku-cell-v">Decouples planning, tool calling, deterministic math/physics proofs, and memory governance from expensive, non-deterministic cloud LLMs.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Inputs / Outputs</span><span class="sku-cell-v">In: structured or natural-language requests + policy tier. Out: verified answers, code/scene blueprints, tool telemetry, or LLM-ready briefs.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Runtime Profile</span><span class="sku-cell-v">Sub-15 ms symbolic reasoning path; ~1.3 ms p95 brain turns in-process; any local GGUF or cloud LLM remains strictly optional as the mouth.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Standalone vs. Bridge</span><span class="sku-cell-v">Standalone single-agent runtime or embedded NPC brain; full concurrent multi-seed orchestration and Hands tiering in Bridge.</span></div>
+            </div>
+            <div class="sku-foot">
+              <span class="mono" style="font-size:.74em;color:var(--txt3)">Target buyers: robotics teams, edge OEMs, NPC engines</span>
+              <a class="btn btn-ghost btn-sm" href="mailto:candlelightai1@gmail.com?subject=OEM%20License%20Inquiry%20-%20ENG-02%200-LLM%20Node%20Brain">Request ENG-02 License →</a>
+            </div>
+          </article>
+
+          <!-- ENG-03 -->
+          <article class="sku-card" data-cat="security">
+            <div class="sku-head">
+              <div class="sku-title-wrap">
+                <span class="ico-box amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                <div>
+                  <span class="sku-code">ENG-03 · SECURITY &amp; CRYPTOGRAPHY</span>
+                  <h3 style="margin:0">Sentinel Zero-Oracle Gate &amp; Labyrinthos Containment</h3>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="tag amber">Enterprise Core</span>
+                <span class="tag green">0 npm Deps</span>
+              </div>
+            </div>
+            <div class="sku-meta-grid">
+              <div class="sku-cell"><span class="sku-cell-k">Problem Solved</span><span class="sku-cell-v">Neutralizes prompt injection, indirect tool poisoning (IPI), Unicode steganography, and refusal-oracle mapping before or after model execution.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Inputs / Outputs</span><span class="sku-cell-v">In: chat prompts, MCP/tool return payloads, LLM outputs. Out: pass/hold/collapse-to-silence verdicts, decoy containment, and Ed25519 audit records.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Runtime Profile</span><span class="sku-cell-v">Native Node.js stdlib with zero external npm supply-chain bloat; deployable as an inline library, TLS gateway, or full Sentinel control plane.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Standalone vs. Bridge</span><span class="sku-cell-v">Protects any third-party cloud/local LLM via API proxy; natively enforces per-agent and per-stream clearances inside Bridge &amp; Lucid Dream.</span></div>
+            </div>
+            <div class="sku-foot">
+              <span class="mono" style="font-size:.74em;color:var(--txt3)">Target buyers: regulated enterprises, MSSPs, CISOs</span>
+              <a class="btn btn-ghost btn-sm" href="mailto:candlelightai1@gmail.com?subject=OEM%20License%20Inquiry%20-%20ENG-03%20Sentinel%20Zero-Oracle%20Gate">Request ENG-03 License →</a>
+            </div>
+          </article>
+
+          <!-- ENG-04 -->
+          <article class="sku-card" data-cat="security">
+            <div class="sku-head">
+              <div class="sku-title-wrap">
+                <span class="ico-box amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                <div>
+                  <span class="sku-code">ENG-04 · SECURITY &amp; CRYPTOGRAPHY</span>
+                  <h3 style="margin:0">H.E.R.E. v4 Structural Sealing SDK</h3>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="tag amber">Fail-Closed</span>
+                <span class="tag cyan">Offline / Air-Gap</span>
+              </div>
+            </div>
+            <div class="sku-meta-grid">
+              <div class="sku-cell"><span class="sku-cell-k">Problem Solved</span><span class="sku-cell-v">Protects portable AI seeds, IP payloads, and time-sensitive artifacts so tampering, drift, or unauthorized agent probing fails closed instead of running altered state.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Inputs / Outputs</span><span class="sku-cell-v">In: files, agent seeds, policies, unlock windows. Out: sealed .here / onion containers with split custody, decoys, and verified integrity checks.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Runtime Profile</span><span class="sku-cell-v">Offline-first cryptographic engine built on modern memory-hard KDF &amp; AEAD primitives wrapped in 11 structural verification layers.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Standalone vs. Bridge</span><span class="sku-cell-v">Standalone CLI/SDK for document &amp; artifact protection; baked into every owner-bonded seed loaded inside Bridge, Lucid Dream, and Vault.</span></div>
+            </div>
+            <div class="sku-foot">
+              <span class="mono" style="font-size:.74em;color:var(--txt3)">Target buyers: defense contractors, IP owners, security teams</span>
+              <a class="btn btn-ghost btn-sm" href="mailto:candlelightai1@gmail.com?subject=OEM%20License%20Inquiry%20-%20ENG-04%20H.E.R.E.%20v4%20SDK">Request ENG-04 License →</a>
+            </div>
+          </article>
+
+          <!-- ENG-05 -->
+          <article class="sku-card" data-cat="cognition">
+            <div class="sku-head">
+              <div class="sku-title-wrap">
+                <span class="ico-box green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+                <div>
+                  <span class="sku-code">ENG-05 · COGNITION &amp; MEMORY</span>
+                  <h3 style="margin:0">C.A.R.E. Multi-Channel Congruence Engine</h3>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="tag green">Signal Fusion</span>
+                <span class="tag cyan">Graceful Degradation</span>
+              </div>
+            </div>
+            <div class="sku-meta-grid">
+              <div class="sku-cell"><span class="sku-cell-k">Problem Solved</span><span class="sku-cell-v">Detects divergence between what an operator, visitor, or agent says, how it behaves, and its underlying pacing or affective baseline in real time.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Inputs / Outputs</span><span class="sku-cell-v">In: text, typing cadence, acoustic tone, optional vision/telemetry streams. Out: continuous consistency scores and divergence alert events.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Runtime Profile</span><span class="sku-cell-v">Streaming lightweight scorer; computes over whatever channels are active without failing when optional sensors are offline (privacy-off by default).</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Standalone vs. Bridge</span><span class="sku-cell-v">Embeddable scoring service for safety, readiness, or wellness apps; feeds Sentinel trust gates and Bridge resident mood natively.</span></div>
+            </div>
+            <div class="sku-foot">
+              <span class="mono" style="font-size:.74em;color:var(--txt3)">Target buyers: safety ops, operator-state monitoring, wellness apps</span>
+              <a class="btn btn-ghost btn-sm" href="mailto:candlelightai1@gmail.com?subject=OEM%20License%20Inquiry%20-%20ENG-05%20C.A.R.E.%20Congruence">Request ENG-05 License →</a>
+            </div>
+          </article>
+
+          <!-- ENG-06 -->
+          <article class="sku-card" data-cat="learning">
+            <div class="sku-head">
+              <div class="sku-title-wrap">
+                <span class="ico-box violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                <div>
+                  <span class="sku-code">ENG-06 · LEARNING &amp; MULTIMODAL</span>
+                  <h3 style="margin:0">Catch-Up Skill Weld Engine</h3>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="tag violet">Tape-Graded</span>
+                <span class="tag green">2–4 KB Blueprints</span>
+              </div>
+            </div>
+            <div class="sku-meta-grid">
+              <div class="sku-cell"><span class="sku-cell-k">Problem Solved</span><span class="sku-cell-v">Teaches compact local models persistent new domain capabilities from a handful of worked demonstrations — eliminating blind GPU retraining cycles.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Inputs / Outputs</span><span class="sku-cell-v">In: teacher demonstrations + held-out invariant tests. Out: judge-verified skill blueprints with SHA-256 witness hashes ready for cold reload.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Runtime Profile</span><span class="sku-cell-v">Verified on 0.5B Flare GGUF (0.47 GB): 0/8 cold baseline → 8/8 first-shot after restart on held-out Three.js r165 tasks (~0.8–3.1 s latency).</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Standalone vs. Bridge</span><span class="sku-cell-v">Standalone studio pipeline for model builders; auto-queues gap-fill welds inside Bridge and Flare Train Studio with human release gates.</span></div>
+            </div>
+            <div class="sku-foot">
+              <span class="mono" style="font-size:.74em;color:var(--txt3)">Target buyers: vertical AI teams, internal R&amp;D, model vendors</span>
+              <a class="btn btn-ghost btn-sm" href="mailto:candlelightai1@gmail.com?subject=OEM%20License%20Inquiry%20-%20ENG-06%20Catch-Up%20Skill%20Weld">Request ENG-06 License →</a>
+            </div>
+          </article>
+
+          <!-- ENG-07 -->
+          <article class="sku-card" data-cat="learning">
+            <div class="sku-head">
+              <div class="sku-title-wrap">
+                <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></span>
+                <div>
+                  <span class="sku-code">ENG-07 · LEARNING &amp; MULTIMODAL</span>
+                  <h3 style="margin:0">Conductor Voice &amp; Multimodal PAD Media Organ</h3>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="tag cyan">Concurrent Streams</span>
+                <span class="tag violet">Seed-Lensed</span>
+              </div>
+            </div>
+            <div class="sku-meta-grid">
+              <div class="sku-cell"><span class="sku-cell-k">Problem Solved</span><span class="sku-cell-v">Coordinates natural, multi-response concurrent TTS conduction (even on stock voices) and indexes images, audio, video, and PDFs directly by affective field address.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Inputs / Outputs</span><span class="sku-cell-v">In: concurrent LLM/seed responses, documents, frames, audio. Out: paced multi-speaker audio flow + PAD &amp; 7-domain resonance index tags.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Runtime Profile</span><span class="sku-cell-v">Local-first orchestration over stock OS/cloud voices or local TTS; built-in indirect injection screening on ingested media text.</span></div>
+              <div class="sku-cell"><span class="sku-cell-k">Standalone vs. Bridge</span><span class="sku-cell-v">Drop-in voice/media pipeline for game engines or contact centers; pairs automatically with resident seeds in Bridge and Lucid Dream.</span></div>
+            </div>
+            <div class="sku-foot">
+              <span class="mono" style="font-size:.74em;color:var(--txt3)">Target buyers: game audio, conversational agents, cloud voice platforms</span>
+              <a class="btn btn-ghost btn-sm" href="mailto:candlelightai1@gmail.com?subject=OEM%20License%20Inquiry%20-%20ENG-07%20Conductor%20Voice%20%26%20PAD%20Media">Request ENG-07 License →</a>
+            </div>
+          </article>
+
+        </div>
       </section>
 
+      <!-- Crisp Vector Integration Pattern Diagram -->
       <section class="section">
-        <div class="section-label">The keystone</div>
-        <h2>One piece has to flow</h2>
-        <p>Stated plainly, because it is the honest limit of the modularity: only a couple of things truly have to flow together. The keystone is the Aevum interpretation layer — or an equivalent of it, translated into your format — because the engines speak through it. Everything else is negotiable. And if you run Bridge, there is no keystone problem at all: with Bridge, every engine is a bolt-on.</p>
-      </section>
-
-      <section class="section">
-        <div class="section-label">Licensing &amp; Integration</div>
-        <p><span class="tag cyan">OEM &amp; Enterprise SDK</span>&nbsp; Engine bundles are scoped and licensed per deployment architecture. Share your target workload and runtime environment with our engineering team for a direct technical fit assessment.</p>
-      </section>
-
-      <section class="section">
-        <div class="section-label">How it all works together</div>
-        <h2>One stack, four jobs</h2>
-        <ul class="list-check">
-          <li><strong>Seeds</strong> carry identity — who the agent is, portable between machines.</li>
-          <li><strong>The node brain</strong> carries thought — perception, memory, and decision at reflex speed, with a large model attached only as a voice when one is wanted.</li>
-          <li><strong>The Ring</strong> carries action — reflexes for the frame, the seed deciding at gates, everything taped.</li>
-          <li><strong>Sentinel</strong> carries the boundaries — layered permissions, gates, and audit for corporate deployments.</li>
-        </ul>
+        <div class="section-label">Integration Architecture</div>
+        <h2>Standalone Aevum adapter vs. unified Bridge hub</h2>
         <figure class="arch-figure">
-          <img src="../assets/charts/chart-bridge-engines.jpg" alt="Bridge engines: security and intent, knowledge and memory field, emotional field, orchestration and missions, and multimodal presence, hosted in Flare Bridge" loading="lazy">
-          <figcaption><strong>The engine families, hosted in Flare Bridge.</strong> Security and intent, knowledge and memory, emotional field, orchestration, and presence — shared fuel for every client surface.</figcaption>
+          <svg viewBox="0 0 820 260" role="img" aria-labelledby="oem-int-title">
+            <title id="oem-int-title">Side-by-side integration diagram showing standalone OEM modules connecting via a thin Aevum interpretation adapter versus all 7 engines running unified inside Bridge.</title>
+            <rect x="0" y="0" width="820" height="260" fill="#060a14"/>
+
+            <!-- Left Panel: Standalone -->
+            <rect x="20" y="20" width="370" height="220" rx="12" fill="#0a1120" stroke="#1e2d4a"/>
+            <text x="38" y="45" fill="#4ecbff" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" letter-spacing="1">MODE A · STANDALONE OEM INTEGRATION</text>
+            <rect x="38" y="64" width="128" height="148" rx="9" fill="#0f182c" stroke="#2a3f6a"/>
+            <text x="102" y="128" text-anchor="middle" fill="#eef2fa" font-family="Inter, sans-serif" font-size="12" font-weight="700">Your Existing</text>
+            <text x="102" y="145" text-anchor="middle" fill="#eef2fa" font-family="Inter, sans-serif" font-size="12" font-weight="700">Application</text>
+            <text x="102" y="164" text-anchor="middle" fill="#6c7d9b" font-family="JetBrains Mono, monospace" font-size="9">SaaS · Game · Robot</text>
+
+            <rect x="184" y="64" width="54" height="148" rx="8" fill="#18122b" stroke="#b89dff" stroke-opacity="0.7"/>
+            <text x="211" y="142" text-anchor="middle" fill="#d9ccff" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" transform="rotate(-90 211 142)">AEVUM KEYSTONE</text>
+
+            <rect x="256" y="64" width="116" height="42" rx="7" fill="#0b1f1c" stroke="#3ddba8" stroke-opacity="0.6"/>
+            <text x="314" y="89" text-anchor="middle" fill="#d4f7ea" font-family="JetBrains Mono, monospace" font-size="9.5">ENG-01 Field</text>
+            <rect x="256" y="117" width="116" height="42" rx="7" fill="#1e170b" stroke="#fbbf24" stroke-opacity="0.6"/>
+            <text x="314" y="142" text-anchor="middle" fill="#fbe4a7" font-family="JetBrains Mono, monospace" font-size="9.5">ENG-03 Sentinel</text>
+            <rect x="256" y="170" width="116" height="42" rx="7" fill="#0e1629" stroke="#2a3f6a" stroke-dasharray="3 3"/>
+            <text x="314" y="195" text-anchor="middle" fill="#6c7d9b" font-family="JetBrains Mono, monospace" font-size="9">+ Any ENG-02..07</text>
+
+            <line x1="166" y1="138" x2="184" y2="138" stroke="#4ecbff" stroke-width="1.6"/>
+            <line x1="238" y1="85" x2="256" y2="85" stroke="#b89dff" stroke-width="1.5"/>
+            <line x1="238" y1="138" x2="256" y2="138" stroke="#b89dff" stroke-width="1.5"/>
+            <line x1="238" y1="191" x2="256" y2="191" stroke="#2a3f6a" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+            <!-- Right Panel: Unified Bridge -->
+            <rect x="430" y="20" width="370" height="220" rx="12" fill="#0a1120" stroke="#2a3f6a"/>
+            <text x="448" y="45" fill="#b89dff" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" letter-spacing="1">MODE B · UNIFIED BRIDGE SPINE (ALL 7)</text>
+
+            <rect x="448" y="64" width="334" height="50" rx="9" fill="#17132c" stroke="#b89dff" stroke-opacity="0.75"/>
+            <text x="615" y="86" text-anchor="middle" fill="#eef2fa" font-family="Inter, sans-serif" font-size="12.5" font-weight="700">Bridge Shared Orchestration Hub</text>
+            <text x="615" y="102" text-anchor="middle" fill="#c7b8f5" font-family="JetBrains Mono, monospace" font-size="9">No external keystone adapter needed · every engine is a socket</text>
+
+            <rect x="448" y="130" width="76" height="36" rx="6" fill="#0e1a2e" stroke="#4ecbff" stroke-opacity="0.5"/>
+            <text x="486" y="152" text-anchor="middle" fill="#cdefff" font-family="JetBrains Mono, monospace" font-size="9">ENG-01</text>
+            <rect x="534" y="130" width="76" height="36" rx="6" fill="#0e1a2e" stroke="#4ecbff" stroke-opacity="0.5"/>
+            <text x="572" y="152" text-anchor="middle" fill="#cdefff" font-family="JetBrains Mono, monospace" font-size="9">ENG-02</text>
+            <rect x="620" y="130" width="76" height="36" rx="6" fill="#1c150c" stroke="#fbbf24" stroke-opacity="0.55"/>
+            <text x="658" y="152" text-anchor="middle" fill="#fce4a6" font-family="JetBrains Mono, monospace" font-size="9">ENG-03</text>
+            <rect x="706" y="130" width="76" height="36" rx="6" fill="#1c150c" stroke="#fbbf24" stroke-opacity="0.55"/>
+            <text x="744" y="152" text-anchor="middle" fill="#fce4a6" font-family="JetBrains Mono, monospace" font-size="9">ENG-04</text>
+
+            <rect x="448" y="176" width="104" height="36" rx="6" fill="#0b1f1c" stroke="#3ddba8" stroke-opacity="0.55"/>
+            <text x="500" y="198" text-anchor="middle" fill="#d0f6e8" font-family="JetBrains Mono, monospace" font-size="9">ENG-05 C.A.R.E.</text>
+            <rect x="562" y="176" width="106" height="36" rx="6" fill="#17132c" stroke="#b89dff" stroke-opacity="0.55"/>
+            <text x="615" y="198" text-anchor="middle" fill="#e5d9ff" font-family="JetBrains Mono, monospace" font-size="9">ENG-06 Catch-Up</text>
+            <rect x="678" y="176" width="104" height="36" rx="6" fill="#0e1a2e" stroke="#4ecbff" stroke-opacity="0.5"/>
+            <text x="730" y="198" text-anchor="middle" fill="#cdefff" font-family="JetBrains Mono, monospace" font-size="9">ENG-07 Voice</text>
+
+            <line x1="615" y1="114" x2="615" y2="130" stroke="#b89dff" stroke-width="1.6"/>
+          </svg>
+          <figcaption><strong>Clean modular boundaries.</strong> Deploy individual engines behind the lightweight Aevum interpretation adapter inside an existing codebase, or adopt Bridge when multi-agent orchestration, shared memory, and unified gating are needed across products.</figcaption>
         </figure>
-        <p>Lucid Dream is where they meet on one screen; Bridge is the hub when the room gets bigger; Flare models are the voice; Sentinel is the boundary when the deployment gets corporate. Every piece is proven working in a running Candlelight system today — the product line is those pieces assembled, gated, and packaged. Take the whole stack, or the stones your job needs.</p>
-        <p><span class="tag green">Active Platform</span>&nbsp; All four layers run across our live hardware benchmarks and desktop builds today; enterprise SDK and OEM packages are scoped through direct engagement.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Licensing Status</div>
+        <p><span class="tag cyan">OEM &amp; Enterprise SDK</span>&nbsp; Engine bundles are scoped and licensed per deployment architecture (on-premise, embedded, or air-gapped). Share your target workload and runtime environment with our engineering team for a direct technical fit assessment.</p>
       </section>
 
       <div class="cta-band">
-        <h2>Building something?</h2>
-        <p>Tell us the job and the stack you already have. We will point at the stones that fit it.</p>
+        <h2>Building a product or internal platform?</h2>
+        <p>Tell us the workload and your current stack. We will map the smallest set of Candlelight modules that solves the problem cleanly.</p>
         <div class="row">
-          <a class="btn btn-primary" href="contact.html">Contact</a>
-          <a class="btn btn-ghost" href="bridge.html">Bridge</a>
+          <a class="btn btn-primary" href="mailto:candlelightai1@gmail.com?subject=Candlelight%20OEM%20Engine%20Licensing%20Inquiry">Scope Engine Licensing</a>
+          <a class="btn btn-ghost" href="briefs/modular-engines-matrix.html?print=1">Download PDF Matrix</a>
+          <a class="btn btn-ghost" href="bridge.html">Inspect Bridge Hub</a>
         </div>
       </div>
     </main>
@@ -78,6 +318,23 @@
 
 <div id="hub-footer-mount"></div>
 <script src="../shared/hub-shell.js"></script>
-<script>HubShell.mount({ section: 'company', page: 'engines' });</script>
+<script>
+  HubShell.mount({ section: 'company', page: 'engines' });
+  (function () {
+    const pills = Array.from(document.querySelectorAll('.filter-pill'));
+    const cards = Array.from(document.querySelectorAll('#engine-catalog .sku-card'));
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const f = pill.getAttribute('data-filter');
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        cards.forEach((c) => {
+          const show = f === 'all' || c.getAttribute('data-cat') === f;
+          if (show) c.removeAttribute('hidden');
+          else c.setAttribute('hidden', '');
+        });
+      });
+    });
+  })();
+</script>
 </body>
 </html>

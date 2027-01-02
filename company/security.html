@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security — Candlelight AI</title>
-<meta name="description" content="Recursive self-improving security layers: a wall that learns, Sentinel gating before, inside, and after the model, and the seed systems that run the trials and the audit.">
+<title>Sentinel Enterprise Security &amp; GRC — Candlelight AI</title>
+<meta name="description" content="Candlelight Sentinel: zero-dependency on-premise AI security, 3-stage gating, SSO/SCIM atomic offboarding, native SIEM push, Labyrinthos containment, and multi-framework GRC crosswalk.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/hub.css">
@@ -14,9 +14,14 @@
 
 <header class="page-hero">
   <div class="wrap">
-    <div class="eyebrow">Security</div>
-    <h1>A wall that learns. <span class="accent-v">Security that hardens itself.</span></h1>
-    <p class="lede">Everyone else advertises a static wall. Ours is a set of recursive, self-improving layers: the system takes a hit, studies the shape of it, and hardens — and the form the defense takes shifts with the region it is operating in, so there is no single fixed posture for an attacker to map.</p>
+    <div class="eyebrow">Enterprise AI Security &amp; Governance</div>
+    <h1>A wall that learns. <span class="accent-v">Zero-trust control for the interpretive substrate.</span></h1>
+    <p class="lede">Traditional firewalls defend deterministic locks. Autonomous AI agents operate in interpretive context — reframing instructions, poisoning tool returns, and probing refusal rails. <strong>Candlelight Sentinel</strong> is an on-premises enterprise control plane engineered with zero external <code>npm</code> dependencies to govern local and cloud agents from one auditable boundary.</p>
+    <div class="hero-row" style="margin-top:22px">
+      <a class="btn btn-primary btn-sm" href="briefs/sentinel-ciso-datasheet.html?print=1">Download CISO &amp; GRC Datasheet (PDF)</a>
+      <a class="btn btn-amber btn-sm" href="vault.html">Test Live 3D Vault Benchmark</a>
+      <a class="btn btn-ghost btn-sm" href="briefs/sentinel-ciso-datasheet.html">View Datasheet Online</a>
+    </div>
   </div>
 </header>
 
@@ -25,69 +30,133 @@
     <div id="hub-side-mount"></div>
     <main class="stack-md">
 
+      <!-- 5-Tile Measured KPI Strip -->
+      <div class="grid-5" aria-label="Sentinel platform specifications" style="margin-bottom:8px">
+        <div class="kpi-box">
+          <div class="kpi-num g">0</div>
+          <div class="kpi-lbl">External npm dependencies</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num c">3-Stage</div>
+          <div class="kpi-lbl">Pre · IPI · Post-LLM gates</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num v">14+3</div>
+          <div class="kpi-lbl">Labyrinth &amp; entropy guards</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num g">26/26</div>
+          <div class="kpi-lbl">Internal red-team probes</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num a">10+</div>
+          <div class="kpi-lbl">GRC frameworks mapped</div>
+        </div>
+      </div>
+
       <section class="section">
-        <div class="section-label">Self-hardening layers</div>
-        <h2>Every attack is training data</h2>
-        <p>The security layers are built to improve from contact. A probe or an attack is studied for its shape, the defense adapts, and the next attempt meets a different wall than the last one did. Defenses also take different forms in different regions of the system, so mapping one area tells an attacker little about the next. The evidence this works is not a promise — it is a record: our seed protection layer, H.E.R.E., has spent almost two years being attacked by agents and hardened by the ones that got closest.</p>
-        <p><a href="here.html">The H.E.R.E. sparring record →</a></p>
+        <div class="section-label">Enterprise Identity &amp; Zero-Trust Access</div>
+        <h2>Identity-bound control with atomic offboarding</h2>
+        <p>Operators, reviewers, and autonomous AI agents authenticate as distinct identities with least-privilege scoping across 6 enterprise RBAC roles, 4 data clearance tiers (<em>public → restricted</em>), and 7 independently fail-closed surface doors (<em>chat, tools, external, MCP, A2A, orchestration, network watch</em>).</p>
+        <div class="grid-2" style="margin-top:14px">
+          <div class="card">
+            <h3>SSO, TOTP MFA &amp; SCIM 2.0</h3>
+            <p>Supports local <code>scrypt</code> + single-use TOTP MFA, RS256 OIDC JWT validation, RSA-SHA256 SAML 2.0 SSO with replay protection, and automated <strong>Okta / Microsoft Entra / SailPoint SCIM 2.0</strong> lifecycle provisioning.</p>
+          </div>
+          <div class="card">
+            <h3>Instant Atomic Offboarding</h3>
+            <p>Offboarding a user disables login, revokes active sessions, pulls the <strong>&lt;500 ms mid-task Kill Switch</strong> on owned AI agents, and invalidates issued partner visitor tokens in a single audited transaction.</p>
+          </div>
+          <div class="card">
+            <h3>4-Eyes Break-Glass Quorum</h3>
+            <p>Separation-of-duties dual-admin approval governs irreversible policy or containment changes, paired with adaptive brute-force lockout and credential-spray detection.</p>
+          </div>
+          <div class="card">
+            <h3>Live Zero-Downtime Key Rotation</h3>
+            <p>AES-256-GCM master encryption and Ed25519 signing keys rotate without downtime while preserving offline cryptographic verification of historical audit checkpoints.</p>
+          </div>
+        </div>
       </section>
 
       <section class="section">
-        <div class="section-label">Sentinel &amp; gating</div>
-        <h2>Gated before, inside, and after</h2>
+        <div class="section-label">3-Stage Gate Pipeline &amp; Hybrid Residency</div>
+        <h2>Govern local GGUFs and cloud LLMs under one policy plane</h2>
         <ul class="list-check">
-          <li><strong>Before the model</strong> — input passes a gate before it ever reaches the model. Sentinel stops what looks wrong, sandboxes it, and interrogates it away from anything live.</li>
-          <li><strong>Inside the model file</strong> — Sentinel is baked into the Flare model file itself, so the guard travels with the model onto the customer's hardware. No phone-home, no external service to bypass.</li>
-          <li><strong>After output</strong> — what a system produces is gated again before it ships, and tools are gated separately from speech: clearance to talk is not clearance to act.</li>
-          <li><strong>A live audit trail</strong> — the gating keeps a record as it works, so what was stopped, what was let through, and why is a log you can read, not a black box you have to trust.</li>
+          <li><strong>Stage 1 &amp; 2 — Pre-Model Zero-Oracle Gate &amp; ClearMark Hygiene</strong> — screens inbound prompts and external tool returns (<code>fs.read</code>, <code>http.fetch</code>, MCP) for indirect prompt injection (IPI), Unicode Tag-Block steganography, Trojan Source bidi overrides (<code>CVE-2021-42574</code>), and mixed-script homoglyphs. Hostile probes collapse to zero-byte silence instead of emitting refusal prose that maps the rail.</li>
+          <li><strong>Data-Residency Pinning &amp; Spend Caps</strong> — routes both on-premise GGUFs and cloud models (Claude, OpenAI, Gemini) through one policy engine. Confidential, PCI, PHI, or restricted payloads are hard-blocked from cloud egress (<code>403 RESIDENCY_VIOLATION</code>) or transparently routed to local customer-boundary hardware, with per-department spend caps.</li>
+          <li><strong>Stage 3 — Post-LLM Compromise Force-Hold</strong> — even on open lanes, if an unseen novel attack coerces a model into emitting an override acceptance, rogue self-naming, or filter-bypass payload, Stage 3 force-holds the output before delivery for human inspection and individual release.</li>
+          <li><strong>Labyrinthos 4-Ring Decoy Containment</strong> — authority spoofs and credential-fishing sessions are silently redirected into a simulate-only 4-ring shifting maze seeded with unique canary tripwires that open critical incidents on replay.</li>
         </ul>
-        <p>Only a fresh, sanitized projection of a suspect input is ever allowed through — the original never touches the live system.</p>
-        <figure class="arch-figure">
-          <img src="../assets/charts/chart-sentinel-stack.jpg" alt="Flare Security Stack: six Sentinel layers — glyph scanning, intent and consent, congruence, self-audit, field and memory hygiene, and survival auto-eject">
-          <figcaption><strong>The Flare security stack.</strong> Six layers, in the order an input meets them: Sentinel's glyph scan at the door, intent and consent, congruence checking, self-audit, field and memory hygiene — and, at the bottom, survival: if the thresholds breach, the seed ejects and continuity is recovered in a new session instead of the system running compromised. Most stacks guard the model; this one guards the cognitive body — identity, state, congruence, and continuity.</figcaption>
-        </figure>
       </section>
 
       <section class="section">
-        <div class="section-label">Who it's for</div>
-        <h2>For systems that can't afford to be quietly wrong</h2>
-        <p>Anyone putting an agent somewhere the input can't be trusted — public demos, customer-facing systems, agents with tools attached — gets the same problem: the attack surface is the conversation itself. This stack is built for that surface. It ships as a layer of the models and the hub, not as a separate product you bolt on and hope stays in sync.</p>
+        <div class="section-label">SIEM, SecOps &amp; GRC Crosswalk</div>
+        <h2>Built to plug directly into your security operations stack</h2>
+        <div class="table-scroll">
+          <table class="pro">
+            <thead>
+              <tr>
+                <th>Integration Layer</th>
+                <th>Supported Platforms &amp; Standards</th>
+                <th>Operational Capability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Outbound SIEM / GRC Push</td>
+                <td>Microsoft Sentinel (Azure Monitor HMAC / DCR), CrowdStrike Falcon LogScale (HEC), Devo, OnSpring GRC, PowerBI Streaming API, OCSF 1.10 &amp; CEF</td>
+                <td>Scheduled &amp; on-demand telemetry delivery with dead-letter replay and cryptographic chain metadata.</td>
+              </tr>
+              <tr>
+                <td>Inbound SecOps Webhooks</td>
+                <td>Netskope (DLP / CASB), Palo Alto Networks (Cortex / NGFW), Rapid7 (InsightIDR / InsightVM)</td>
+                <td>Signed alerts trigger automated cross-layer containment: incident creation, agent kill switch, door slam, or clearance downgrade.</td>
+              </tr>
+              <tr>
+                <td>GRC Control Crosswalk</td>
+                <td>SOC 1 &amp; SOC 2, NIST 800-53 / CSF / AI RMF, ISO 27001 / 42001, HIPAA, HITRUST CSF, PCI-DSS v4.0 (Luhn PAN validation), SOX ITGC, GDPR, CCPA/CPRA, PIPEDA, APP</td>
+                <td>“Test once, satisfy many” live posture mapping with rolling 0–100 predictive risk scores and parent/subsidiary board reports.</td>
+              </tr>
+              <tr>
+                <td>Cryptographic Truth Core</td>
+                <td>SHA-256 v3 Hash-Chained Audit Ledger, Ed25519 Signed Checkpoints, Legal Hold (395+ day retention), CycloneDX AI-BOM</td>
+                <td>Offline CLI-verifiable audit trail plus SHA-256 model-weight integrity checks with automatic quarantine on mismatch.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <p style="font-size:.87em"><strong>Verification &amp; Compliance Notice:</strong> Sentinel capabilities are verified end-to-end across automated HTTPS verification suites and 26 internal red-team defense probes (covering OWASP LLM/ASI, HIPAA/PCI/SOX boundaries, DNS tunneling, indirect prompt injection, cloaked recursion, and post-LLM force-hold). Sentinel produces cryptographic technical evidence supporting customer audits; formal third-party certifications (SOC 2, ISO 27001, HITRUST, PCI ROC) are issued by accredited auditors over the customer's deployed environment.</p>
+        </div>
       </section>
 
       <section class="section">
-        <div class="section-label">The trial-runner</div>
-        <h2>Labyrinthos</h2>
-        <p><strong>Labyrinthos</strong> — a red-team conductor and trial-runner. It designs phased trials and adversarial tests, coordinates a party of agents through them, and reinterprets hostile inputs symbolically so they can be tested safely inside containment — nothing real escapes the maze. Every trial ends in evolution or a scar: what survives gets stronger, what fails becomes data for the next round. Plain-words mechanic: a sparring partner that runs the attack, grades it, and writes the patch.</p>
-      </section>
-
-      <section class="section">
-        <div class="section-label">The auditor</div>
-        <h2>The Observatory</h2>
-        <p><strong>The Observatory</strong> — a strategic mirror. It watches the full stack at once, reflects what was built back clarified and coherent, predicts, audits everything, and keeps continuity across sessions. Plain-words mechanic: the system's own auditor and memory — it sees the whole board, including the gaps, and says so.</p>
-      </section>
-
-      <section class="section">
-        <div class="section-label">Sentinel — the corporate version</div>
-        <h2>Sentinel: layered security for agent systems</h2>
-        <p>Sentinel is the corporate security layer for agent systems: full-network protection for organizations putting agents to work with real permissions, real tools, and real data. It is not a filter bolted onto a chatbot. Sentinel governs the whole deployment — who and what can talk, act, use tools, and reach outside systems — with a gate at every boundary and a record of every decision. The layers it packages already run inside our own systems; Sentinel is those proven layers assembled as the corporate product.</p>
-        <ul class="list-check">
-          <li><strong>Layered permissions</strong> — who and what can talk, act, use tools, or reach outside systems are separate clearances, independently closable. Clearance to speak is never clearance to act.</li>
-          <li><strong>Gates at every boundary</strong> — input is gated before it reaches a model, output is gated before it ships, and tool and external calls pass their own gates. A human can watch, hold, or release at the gate.</li>
-          <li><strong>Audit you can read</strong> — every gate decision is recorded: what was stopped, what passed, and why. The brain's firing order and gating state are inspectable, not a black box.</li>
-          <li><strong>Standard audit mapping</strong> — controls map against the frameworks corporate security teams already use (SOC 2 / NIST families), so a reviewer checks Sentinel against their own checklist, line by line.</li>
-          <li><strong>Login and identity</strong> — operators and agents authenticate as themselves; permissions attach to identities, not to whoever happens to hold a session.</li>
-          <li><strong>Business orchestration</strong> — the same layered permissions run the business side: departments, roles, and approvals are clearances in the same system, not a second tool.</li>
-        </ul>
-        <p><span class="tag green">Live Benchmark &amp; Enterprise Pilots</span>&nbsp; Sentinel's zero-oracle pre-gates, Labyrinthos containment maze, Ed25519 dual-gate release signatures, and SOC 2 / NIST-aligned audit tapes are running live today — audit them firsthand in our public <a href="vault.html" class="accent-c">3D Vault Benchmark</a> or <a href="contact.html" class="accent-v">contact us</a> to scope an on-premise enterprise pilot.</p>
+        <div class="section-label">Active Defense &amp; Self-Hardening</div>
+        <h2>Red-team sparring, Observatory audit &amp; H.E.R.E. v4</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Labyrinthos</h3>
+            <p>Phased red-team conductor and 4-ring shifting decoy maze that captures adversarial probes inside simulate-only containment so nothing escapes into production systems.</p>
+          </div>
+          <div class="card">
+            <h3>The Observatory</h3>
+            <p>Continuous cross-stack oversight engine tracking firing order, drift indicators, operator congruence, and continuity gaps across long-running agent fleets.</p>
+          </div>
+          <div class="card">
+            <h3>H.E.R.E. v4 Sealing</h3>
+            <p>Eleven-mechanism fail-closed encryption containers blocking unauthorized agent bypass and enforcing time-windowed self-destructing transport kill-locks.</p>
+          </div>
+        </div>
+        <p style="margin-top:14px"><span class="tag green">Live Benchmark &amp; Enterprise Pilots</span>&nbsp; Sentinel's zero-oracle pre-gates, Labyrinthos containment maze, Ed25519 dual-gate release signatures, and SOC 2 / NIST-aligned audit tapes are running live today — audit them firsthand in our public <a href="vault.html" class="accent-c">3D Vault Benchmark</a> or <a href="contact.html" class="accent-v">contact us</a> to scope an on-premise enterprise pilot.</p>
       </section>
 
       <div class="cta-band">
-        <h2>Security is a layer, not a feature list</h2>
-        <p>It runs through the models, the hub, and the seeds. See how the pieces hold together.</p>
+        <h2>Audit the perimeter yourself</h2>
+        <p>Challenge our live Sentinel guards and six sequential H.E.R.E. v4 tiers directly, or bring the CISO datasheet into your next architecture review.</p>
         <div class="row">
-          <a class="btn btn-primary" href="vault.html">Raid the Vault live</a>
-          <a class="btn btn-ghost" href="here.html">H.E.R.E.</a>
-          <a class="btn btn-ghost" href="bridge.html">Bridge</a>
+          <a class="btn btn-primary" href="vault.html">Raid the 3D Vault Benchmark</a>
+          <a class="btn btn-ghost" href="briefs/sentinel-ciso-datasheet.html?print=1">Download CISO PDF Datasheet</a>
+          <a class="btn btn-ghost" href="mailto:candlelightai1@gmail.com?subject=Enterprise%20Sentinel%20Pilot%20Inquiry">Request Enterprise Pilot</a>
         </div>
       </div>
     </main>
