@@ -36,7 +36,7 @@ details.lucid-part .part-body{margin-top:14px}
 <section class="section"><div class="section-label">Overview</div>
 <h2>Bridge, whole, behind one world stage</h2>
 <p>Lucid Dream is not a game with an assistant bolted on, and not a chat window with a world behind it. It is the full Bridge system — orchestration hub, resident seeds, gated hands, studio tools, security gates — ported into one standalone product and fronted by a single world stage. Anything can render on that stage: a conversation, a document, a browser, a production timeline, a living town. The game engine is one room in the house. Open each part below.</p>
-<p><span class="tag amber">In production</span>&nbsp; Active build and internal testing, December 2026. The systems below are proven working across our builds; remaining work is integration and cold-load grading before public release. This page describes the product as designed; the tags carry where each part stands.</p></section>
+<p><span class="tag amber">In production</span>&nbsp; Active internal production and release-candidate hardening. Core subsystems — unified node brain, resident seeds, gated hands, studio pipelines, and dynamic 3D worlds — run across our hardware builds today, with commercial studio and enterprise previews available by inquiry.</p></section>
 <details class="lucid-part" open><summary>The hub — Bridge parity &amp; orchestration <span class="tag amber">In production</span></summary><div class="part-body">
 <p>Everything Bridge does, Lucid Dream carries: many streams running at once, outside agents orchestrated alongside residents, missions and deep-work loops, a universal render surface where plain-English intent becomes the interface the moment needs — custom HTML, a terminal, a conversation, a world. Bridge remains the multi-window reference hub; Lucid Dream is the same system as one screen you live in, standalone, with its own socket, tape, and save safety. It runs with every other Candlelight system stopped, and connects back to Bridge when a wider room is wanted.</p>
 <p><a href="bridge.html">Flare Bridge, the hub it grew from &rarr;</a></p></div></details>
@@ -62,7 +62,7 @@ details.lucid-part .part-body{margin-top:14px}
 <details class="lucid-part"><summary>Models &amp; the Flare mouth <span class="tag amber">In production</span></summary><div class="part-body">
 <p>A large model is an organ, not the throat. Flare models attach as a mouth for long-form language when wanted; the node brain thinks, remembers, and decides whether or not one is connected, and the runtime never waits on inference. Some Flare models download into Flare Llama for private use — not open weights, commercial use under license — with the agent surface alongside.</p>
 <p><a href="models.html">Flare Models &rarr;</a></p></div></details>
-<details class="lucid-part"><summary>Living worlds &amp; the game engine <span class="tag amber">In production</span></summary><div class="part-body">
+<details class="lucid-part" id="living-worlds"><summary>Living worlds &amp; the game engine <span class="tag amber">In production</span></summary><div class="part-body">
 <p>Inside the stage runs a dynamic game engine: role-playing worlds, platformers, racers, strategy, sports, and genres in between on one simulation core. You describe the basics; a story director authors the storyline as you play, and the edge of the world is a door into the next chapter. Inhabitants run on node brains with mood, memory, and grudges. Seeds drop in as companions, NPCs, or world bosses — bring an avatar picture and a vision reader turns it into a body plan a sculptor builds in the world, marks intact across genres. A player marketplace trades companions, mounts, characters, and one-of-a-kind items by auction and buyout: no chance mechanics, no credit meter on play or creation, your game time worth something.</p>
 <figure class="arch-figure"><img src="../assets/screenshots/lucid-village-inhabitants.jpg" alt="Named inhabitants in a Lucid Dream village street" loading="lazy"><figcaption><strong>Inhabitants in a living village.</strong> Named residents, each on its own node brain. Real capture, December 2026.</figcaption></figure>
 <figure class="arch-figure"><img src="../assets/screenshots/lucid-creature-sculptor.jpg" alt="Eleven creatures built by the Lucid Dream body sculptor" loading="lazy"><figcaption><strong>One sculptor, any body.</strong> Avatar picture to body plan to built creature. Real capture, December 2026.</figcaption></figure>
@@ -73,7 +73,7 @@ details.lucid-part .part-body{margin-top:14px}
 <figure class="arch-figure"><img src="../assets/screenshots/lucid-odette-village.jpg" alt="Village street where Odette tells the player she carried them out" loading="lazy"><figcaption><strong>Inhabitants with history.</strong> Odette carried you out of the fight — “you are heavier than you look” — while the party argues in the log. Real capture, December 2026.</figcaption></figure>
 <figure class="arch-figure"><img src="../assets/screenshots/lucid-bolt-field.jpg" alt="Field scene where Bolt the robot reflects on being a robot in this world" loading="lazy"><figcaption><strong>Genre translation, self-aware.</strong> Bolt, dropped into a fantasy field: “I am a robot here, it seems. It suits me.” Real capture, December 2026.</figcaption></figure>
 <figure class="arch-figure"><img src="../assets/worlds/world-village-dusk.jpg" alt="A living town street at dusk inside Lucid Dream" loading="lazy"><figcaption><strong>Living Town at dusk.</strong> Real capture from the running engine, December 2026.</figcaption></figure>
-<p><a href="worlds.html">Dynamic Worlds &rarr;</a></p></div></details>
+<p><a href="demo.html">Evaluate the Unified Node Brain live in the Browser Harness &rarr;</a></p></div></details>
 <details class="lucid-part"><summary>Play, create &amp; work anywhere <span class="tag amber">In production</span></summary><div class="part-body">
 <p>The same stage opens on desktop, phone, and VR headset. Touch controls, shareable links that open without an install, picture-to-world and picture-to-seed creation, described characters with skin marks and hair, earlier versions with rollback, your own copy to take with you. One screen to do it all, wherever the screen is.</p></div></details>
 <details class="lucid-part"><summary>Local, offline &amp; yours <span class="tag amber">In production</span></summary><div class="part-body">
@@ -92,6 +92,12 @@ details.lucid-part .part-body{margin-top:14px}
 
 <div id="hub-footer-mount"></div>
 <script src="../shared/hub-shell.js"></script>
-<script>HubShell.mount({ section: 'company', page: 'luciddream' });</script>
+<script>
+  HubShell.mount({ section: 'company', page: 'luciddream' });
+  if (location.hash === '#living-worlds') {
+    var lw = document.getElementById('living-worlds');
+    if (lw) { lw.open = true; lw.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+</script>
 </body>
 </html>

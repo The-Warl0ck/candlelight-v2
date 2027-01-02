@@ -90,17 +90,17 @@
       isLive = false;
       mountedEndpoint = null;
       if (pillEl) {
-        pillEl.textContent = 'Not live right now';
+        pillEl.textContent = 'Node Standby';
         pillEl.className = 'demo-pill dark';
       }
       if (detailEl) {
-        detailEl.textContent = msg || 'Nothing is switched on at the house right now. The Vault Challenge lights up when our Strix Halo security node is on — check back soon.';
+        detailEl.textContent = msg || 'Our on-premise Strix Halo security node is currently in a scheduled maintenance or standby window. Live 3D Vault sessions connect automatically when the node is online.';
       }
       if (stageEl) {
         stageEl.innerHTML = `<div class="card" style="text-align:center;padding:32px 22px">
-          <span class="tag amber" style="margin-bottom:10px">Hardware Node Offline</span>
-          <h3>The Vault is dark right now</h3>
-          <p style="max-width:560px;margin:6px auto 0">Like our Flare Llama &amp; Lucid Dream live demo, the Vault Challenge runs directly on our own Strix Halo hardware through Cloudflare Tunnel — never a mock-up or cloud stand-in. When the rig is switched on, the 3D chamber opens right here.</p>
+          <span class="tag amber" style="margin-bottom:10px">Hardware Node Standby</span>
+          <h3>Live Vault node is in standby</h3>
+          <p style="max-width:560px;margin:6px auto 0">Like our Flare Llama &amp; Unified Node Brain browser harness, the 3D Vault Benchmark runs directly on dedicated on-premise Strix Halo hardware via Cloudflare Tunnel — never a mock-up or synthetic cloud stand-in. When the security node is online, the interactive 3D chamber mounts automatically here.</p>
         </div>`;
       }
     }

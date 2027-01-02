@@ -146,7 +146,7 @@
 
         <div class="section-label">Choose an active seat on our hardware</div>
         <div id="demo-toggle" class="demo-toggle" role="group" aria-label="Choose which live Candlelight system to drive"></div>
-        <p id="demo-detail" class="demo-detail">Checking what's switched on right now…</p>
+        <p id="demo-detail" class="demo-detail">Connecting to live Strix Halo hardware node…</p>
 
         <!-- Live F.L.A.R.E. Cognitive & Context-Savings HUD -->
         <div class="flare-hud" aria-label="Live F.L.A.R.E. Symbolic VM Telemetry">
@@ -268,7 +268,7 @@
             <button type="button" class="mini-btn" id="btn-export-thread" title="Download full chat transcript as Markdown">⬇ Export Chat .md</button>
           </div>
         </form>
-        <p style="color:var(--txt3);font-size:.83em;margin-top:10px">Your thread lives in your browser + an isolated ephemeral session capsule on our Strix Halo box — strangers never share capsules and nothing writes to our permanent host brain. Export your <strong>Session Seed</strong> anytime to carry your field state with you.</p>
+        <p style="color:var(--txt3);font-size:.83em;margin-top:10px">Your thread runs inside your browser + an isolated ephemeral session capsule on our dedicated Strix Halo hardware node — visitors never share capsules and zero public traffic writes to our permanent host brain. Export your <strong>Session Seed</strong> anytime to carry your field state with you.</p>
       </section>
 
       <section class="section">
@@ -478,10 +478,10 @@
 
   function setDark(msg) {
     live = false; occupants = []; selected = null;
-    pill.textContent = "Not live right now"; pill.className = "demo-pill dark";
-    detail.textContent = msg || "Nothing is switched on at the house right now. The harness lights up automatically whenever our Strix Halo bench is online.";
+    pill.textContent = "Node Standby"; pill.className = "demo-pill dark";
+    detail.textContent = msg || "Our on-premise Strix Halo hardware node is currently in a scheduled maintenance or standby window. Live seats connect automatically when the tunnel is active.";
     toggleBox.innerHTML = "";
-    input.disabled = true; input.placeholder = "The live tunnel isn't switched on right now.";
+    input.disabled = true; input.placeholder = "Hardware node is currently in standby — check back shortly.";
     form.querySelector('button[type="submit"]').disabled = true;
   }
 
@@ -1017,7 +1017,7 @@
     } catch (e) {}
   }
 
-  setDark("Checking what's on right now…");
+  setDark("Connecting to live Strix Halo hardware node…");
 
   function buildShapeHint() {
     const mode = replyFormatEl ? replyFormatEl.value : "normal";

@@ -71,14 +71,14 @@
     return [
       { href: p + 'index.html', label: 'Home', id: 'home' },
       { href: base + 'models.html', label: 'Flare Models', id: 'models' },
+      { href: base + 'bridge.html', label: 'Bridge', id: 'bridge' },
       { href: base + 'luciddream.html', label: 'Lucid Dream', id: 'luciddream' },
+      { href: base + 'security.html', label: 'Security & Sentinel', id: 'security' },
       { href: base + 'here.html', label: 'H.E.R.E.', id: 'here' },
       { href: base + 'care.html', label: 'Congruence', id: 'care' },
-      { href: base + 'applications.html', label: 'Applications', id: 'applications' },
-      { href: base + 'security.html', label: 'Security', id: 'security' },
       { href: base + 'seeds.html', label: 'Seeds', id: 'seeds' },
       { href: base + 'engines.html', label: 'Engines', id: 'engines' },
-      { href: base + 'vault.html', label: 'Vault Challenge', id: 'vault' },
+      { href: base + 'vault.html', label: 'Vault Benchmark', id: 'vault' },
       { href: base + 'demo.html', label: 'Live Demo', id: 'demo' },
     ];
   }
@@ -178,15 +178,15 @@
           <form id="cl-auth-form">
             <div class="cl-auth-field" id="cl-field-login">
               <label for="cl-inp-login">Handle or Email</label>
-              <input id="cl-inp-login" type="text" autocomplete="username" placeholder="warlock or you@domain.com">
+              <input id="cl-inp-login" type="text" autocomplete="username" placeholder="alex_chen or you@company.com">
             </div>
             <div class="cl-auth-field" id="cl-field-handle" style="display:none">
               <label for="cl-inp-handle">Choose a Handle</label>
-              <input id="cl-inp-handle" type="text" autocomplete="username" placeholder="e.g. nova_builder">
+              <input id="cl-inp-handle" type="text" autocomplete="username" placeholder="e.g. alex_chen">
             </div>
             <div class="cl-auth-field" id="cl-field-email" style="display:none">
-              <label for="cl-inp-email">Email Address</label>
-              <input id="cl-inp-email" type="email" autocomplete="email" placeholder="you@example.com">
+              <label for="cl-inp-email">Work or Personal Email</label>
+              <input id="cl-inp-email" type="email" autocomplete="email" placeholder="you@company.com">
             </div>
             <div class="cl-auth-field">
               <label for="cl-inp-pass">Password (8+ characters)</label>
@@ -195,7 +195,7 @@
             <div class="cl-auth-err" id="cl-auth-err"></div>
             <button type="submit" class="btn btn-primary" style="width:100%" id="cl-auth-submit">Sign In</button>
           </form>
-          <div class="cl-auth-note">Sovereign storage: accounts are hashed with <code>scrypt</code> directly on Candlelight's Strix Halo node — zero third-party trackers or ad networks.</div>
+          <div class="cl-auth-note">On-premise sovereignty: credentials are hashed with <code>scrypt</code> directly on Candlelight's dedicated Strix Halo hardware node — zero third-party auth brokers or ad trackers.</div>
         </div>
 
         <div id="cl-auth-signedin-view" style="display:none">
@@ -346,36 +346,38 @@
         <div class="inner">
           <div>
             <h4>Candlelight AI</h4>
-            <p class="note">Local, owner-held AI — models, orchestration, and security that live on your hardware and answer to you.</p>
-            <p class="note">Public pages explain what we build. The mechanisms stay ours.</p>
-            <p class="note">Contact: <a href="mailto:candlelightai1@gmail.com" style="display:inline;padding:0">candlelightai1@gmail.com</a></p>
+            <p class="note">Sovereign, local-first AI infrastructure — models, multi-stream orchestration, and self-hardening security engineered to run on your hardware and answer to your organization.</p>
+            <p class="note">Public documentation outlines capabilities and measured benchmarks; core cryptographic and cognitive mechanisms remain proprietary.</p>
+            <p class="note">Inquiries: <a href="mailto:candlelightai1@gmail.com" style="display:inline;padding:0;color:var(--txt)">candlelightai1@gmail.com</a></p>
           </div>
           <div>
-            <h4>The stack</h4>
+            <h4>Platform</h4>
             <a href="${p}company/models.html">Flare Models</a>
+            <a href="${p}company/custom-training.html">Custom Training</a>
+            <a href="${p}company/bridge.html">Bridge Orchestration</a>
             <a href="${p}company/luciddream.html">Lucid Dream</a>
-            <a href="${p}company/here.html">H.E.R.E.</a>
-            <a href="${p}company/security.html">Security</a>
+            <a href="${p}company/security.html">Sentinel &amp; Security</a>
           </div>
           <div>
-            <h4>Build with it</h4>
-            <a href="${p}company/engines.html">Engines</a>
-            <a href="${p}company/seeds.html">Seeds</a>
-            <a href="${p}company/care.html">Congruence / CARE</a>
-            <a href="${p}company/applications.html">Applications</a>
+            <h4>Architecture</h4>
+            <a href="${p}company/here.html">H.E.R.E. Encryption</a>
+            <a href="${p}company/care.html">Congruence / C.A.R.E.</a>
+            <a href="${p}company/seeds.html">Cognitive Seeds</a>
+            <a href="${p}company/engines.html">Modular Engines</a>
+            <a href="${p}company/applications.html">Enterprise Applications</a>
           </div>
           <div>
-            <h4>Company</h4>
-            <a href="${p}company/vault.html">Vault challenge</a>
-            <a href="${p}company/demo.html">Live demo</a>
-            <a href="${p}company/about.html">About</a>
-            <a href="${p}company/contact.html">Contact</a>
-            <a href="/resonance/index.html">Resonance marketplace</a>
+            <h4>Evaluate &amp; Connect</h4>
+            <a href="${p}company/demo.html">Live F.L.A.R.E. Demo</a>
+            <a href="${p}company/vault.html">3D Vault Benchmark</a>
+            <a href="${p}company/seeds.html#catalog">Seed &amp; Realm Catalog</a>
+            <a href="${p}company/about.html">About Candlelight</a>
+            <a href="${p}company/contact.html">Contact &amp; Licensing</a>
           </div>
         </div>
         <div class="hub-footer-bottom">
           <span>© ${new Date().getFullYear()} Candlelight AI. All rights reserved.</span>
-          <span>Informational only. Capabilities described are design goals and live status, not guarantees.</span>
+          <span>Informational product overview. Capabilities reflect live engineering benchmarks and active enterprise release tracks, not medical, legal, or unconditional warranty claims.</span>
         </div>
       </footer>`;
   }
@@ -383,17 +385,19 @@
   function sideNavHTML(active) {
     const p = depthPrefix();
     const items = [
-      ['home', 'Home', '../index.html'],
+      ['home', 'Overview', '../index.html'],
       ['models', 'Flare Models', 'models.html'],
+      ['custom-training', 'Custom Training', 'custom-training.html'],
+      ['bridge', 'Bridge Hub', 'bridge.html'],
       ['luciddream', 'Lucid Dream', 'luciddream.html'],
-      ['here', 'H.E.R.E.', 'here.html'],
-      ['care', 'Congruence / CARE', 'care.html'],
+      ['security', 'Security & Sentinel', 'security.html'],
+      ['here', 'H.E.R.E. Encryption', 'here.html'],
+      ['care', 'Congruence / C.A.R.E.', 'care.html'],
+      ['seeds', 'Seeds & Seed Me', 'seeds.html'],
+      ['engines', 'Modular Engines', 'engines.html'],
       ['applications', 'Applications', 'applications.html'],
-      ['security', 'Security', 'security.html'],
-      ['seeds', 'Seeds', 'seeds.html'],
-      ['engines', 'Engines', 'engines.html'],
-      ['vault', 'Vault Challenge', 'vault.html'],
-      ['demo', 'Live Demo', 'demo.html'],
+      ['vault', '3D Vault Benchmark', 'vault.html'],
+      ['demo', 'Live F.L.A.R.E. Demo', 'demo.html'],
       ['about', 'About', 'about.html'],
       ['contact', 'Contact', 'contact.html'],
     ];
@@ -406,13 +410,18 @@
           return `<a class="${cls}" href="${href}">${label}</a>`;
         })
         .join('')}
-      <div class="sn-label" style="margin-top:14px">Also</div>
-      <a href="/resonance/index.html">Resonance marketplace</a>
     </aside>`;
   }
 
   function mount(opts) {
     opts = opts || {};
+    const p = depthPrefix();
+    if (document.head && !document.head.querySelector('link[rel="icon"]')) {
+      const fav = document.createElement('link');
+      fav.rel = 'icon';
+      fav.href = p + 'assets/logo-shield.jpg';
+      document.head.appendChild(fav);
+    }
     const navMount = document.getElementById('hub-nav-mount');
     const footMount = document.getElementById('hub-footer-mount');
     const sideMount = document.getElementById('hub-side-mount');

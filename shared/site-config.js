@@ -47,7 +47,7 @@
     isLocal,
     hosted: HOSTED,
     candlelightUrl: isLocal ? '../company/index.html' : (publicSiteBase('candlelight') || '/company/'),
-    resonanceUrl: isLocal ? '../resonance/index.html' : (publicSiteBase('resonance') || '/resonance/'),
+    resonanceUrl: isLocal ? '../company/seeds.html#catalog' : (publicSiteBase('resonance') || '/company/seeds.html#catalog'),
     bridgeUrl: pick(
       global.localStorage?.getItem('flare_bridge_url'),
       'http://127.0.0.1:8766',

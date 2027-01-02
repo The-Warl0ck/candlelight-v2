@@ -3,19 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Candlelight AI — AI that runs on your hardware</title>
-<meta name="description" content="Candlelight AI builds local, owner-held AI systems — our own models, orchestration, and self-hardening security that live on your hardware and answer to you.">
+<title>Candlelight AI — Sovereign On-Premise AI Models, Orchestration &amp; Security</title>
+<meta name="description" content="Candlelight AI builds sovereign, local-first AI infrastructure — custom learning models, multi-agent orchestration, and self-hardening Sentinel security deployed entirely on your hardware.">
+<meta property="og:title" content="Candlelight AI — Sovereign On-Premise AI Infrastructure">
+<meta property="og:description" content="Models, multi-stream orchestration, and self-hardening Sentinel security engineered to run on your own hardware — zero cloud middleman, tamper-evident audit trails.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://the-warl0ck.github.io/candlelight-v2/assets/candlelight-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared/hub.css">
 <style>
   .site-banner{max-width:1100px;margin:28px auto 0;padding:0 22px}
-  .site-banner img{width:100%;height:auto;display:block;border-radius:14px}
-  .portal-hero{padding:44px 22px 28px;text-align:center;max-width:860px;margin:0 auto}
+  .site-banner img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--border)}
+  .portal-hero{padding:44px 22px 24px;text-align:center;max-width:880px;margin:0 auto}
   .portal-hero h1{font-family:var(--display);font-size:clamp(2.1em,5vw,3.1em);font-weight:800;line-height:1.1;margin-bottom:16px}
   .portal-hero .sub{font-size:1.12em;color:var(--txt2);line-height:1.7;margin-bottom:8px}
-  .portal-hero .micro{font-size:.88em;color:var(--txt3);margin-top:18px}
+  .portal-hero .micro{font-family:var(--mono);font-size:.82em;color:var(--txt3);margin-top:20px;letter-spacing:.04em}
   .hero-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .trust-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 42px}
+  @media(max-width:860px){.trust-bar{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.trust-bar{grid-template-columns:1fr}}
+  .trust-pill{background:var(--bg1);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .trust-pill .tk{font-family:var(--mono);font-size:.7em;text-transform:uppercase;letter-spacing:.1em;color:var(--cyan);display:block;margin-bottom:4px}
+  .trust-pill .tv{font-weight:700;font-size:.95em;color:var(--txt)}
+  .door{display:flex;flex-direction:column}
   .door p{flex:1}
   .door .go{font-family:var(--mono);font-size:.8em;color:var(--violet);margin-top:14px;display:block}
 </style>
@@ -27,124 +39,139 @@
 
 <header class="portal-hero">
   <h1>AI that runs on your hardware, answers to you, <span class="accent-v">and keeps its word.</span></h1>
-  <p class="sub">Candlelight AI builds local, owner-held AI systems — models, orchestration, and security that live on your own machines. No cloud in the middle. No landlord for your intelligence.</p>
+  <p class="sub">Candlelight AI builds sovereign, local-first AI infrastructure — custom learning models, multi-stream orchestration, and self-hardening security deployed directly on your machines. Zero cloud middleman. Zero third-party custody of your data or intelligence.</p>
   <div class="hero-row">
-    <a class="btn btn-primary" href="company/demo.html">Try Flare Llama live</a>
-    <a class="btn btn-amber" href="company/vault.html">Raid the Vault live</a>
-    <a class="btn btn-ghost" href="company/models.html">Explore the stack</a>
+    <a class="btn btn-primary" href="company/demo.html">Launch Live F.L.A.R.E. Demo</a>
+    <a class="btn btn-amber" href="company/vault.html">Test Live 3D Security Benchmark</a>
+    <a class="btn btn-ghost" href="company/security.html">Enterprise Sentinel Overview</a>
   </div>
-  <p class="micro">Our own models · our own format · your hardware</p>
+  <p class="micro">ON-PREMISE SOVEREIGNTY · PRE- &amp; POST-MODEL GATING · TAMPER-EVIDENT AUDIT TRAILS</p>
 </header>
 
-<div class="wrap page" style="padding-top:24px">
+<div class="wrap page" style="padding-top:20px">
+
+  <div class="trust-bar" aria-label="Enterprise pillars">
+    <div class="trust-pill">
+      <span class="tk">Deployment</span>
+      <div class="tv">100% On-Premise &amp; Air-Gap Capable</div>
+    </div>
+    <div class="trust-pill">
+      <span class="tk">Architecture</span>
+      <div class="tv">External Field Memory · Compact Context</div>
+    </div>
+    <div class="trust-pill">
+      <span class="tk">Defense</span>
+      <div class="tv">Zero-Oracle Sentinel &amp; H.E.R.E. v4</div>
+    </div>
+    <div class="trust-pill">
+      <span class="tk">Governance</span>
+      <div class="tv">SOC 2 / NIST-Aligned Audit Logs</div>
+    </div>
+  </div>
 
   <section class="section">
-    <div class="section-label">Start here</div>
-    <h2>Three doors into the stack</h2>
+    <div class="section-label">Core Platform</div>
+    <h2>Three pillars of the Candlelight stack</h2>
     <div class="grid-3">
       <a class="card card-link door" href="company/models.html">
         <span class="tag violet">Models</span>
         <h3 style="margin-top:12px">Flare Models</h3>
-        <p>Our own GGUF model line — models that learn while they run and carry their behaviour inside the file itself.</p>
-        <span class="go">Meet the models →</span>
+        <p>Our sovereign GGUF model line — local models that retain verified domain growth across sessions and carry conductor behavior inside the artifact itself.</p>
+        <span class="go">Explore Flare Models →</span>
       </a>
       <a class="card card-link door" href="company/bridge.html">
         <span class="tag cyan">Orchestration</span>
         <h3 style="margin-top:12px">Bridge</h3>
-        <p>One hub, everything running at once — concurrent streams over one shared pipeline, with an overseer in the room.</p>
-        <span class="go">See Bridge →</span>
+        <p>Multi-agent orchestration over a single shared knowledge spine — concurrent streams, mid-stream oversight, and strictly separated tool actuation.</p>
+        <span class="go">Inspect Bridge Architecture →</span>
       </a>
       <a class="card card-link door" href="company/security.html">
-        <span class="tag amber">Security</span>
-        <h3 style="margin-top:12px">Security</h3>
-        <p>Recursive, self-improving security layers. The system studies the shape of an attack and hardens — and the defense changes form with the region it protects.</p>
-        <span class="go">How it holds →</span>
+        <span class="tag amber">Enterprise Security</span>
+        <h3 style="margin-top:12px">Sentinel</h3>
+        <p>Recursive, self-hardening agent security — pre-model and post-output gates, separated speech and tool clearances, and human-readable audit records.</p>
+        <span class="go">Review Sentinel Controls →</span>
       </a>
     </div>
   </section>
 
   <section class="section">
-    <div class="section-label">The problem</div>
-    <h2>Today’s AI is rented, forgetful, and guarded by a sticky note</h2>
+    <div class="section-label">Why Organizations Move Local</div>
+    <h2>Most enterprise AI is rented, stateless, and guarded after the fact</h2>
     <ul class="list-check">
-      <li>Your intelligence lives on someone else’s servers, under someone else’s terms</li>
-      <li>Characters and agents lose themselves from session to session</li>
-      <li>“Memory” is usually just searching similar text — not continuity</li>
-      <li>Safety is a filter bolted on after the model has already answered</li>
+      <li>Proprietary data and operational telemetry transit external servers under third-party terms</li>
+      <li>Agents lose operational context and behavioral consistency across sessions</li>
+      <li>Conventional RAG retrieves text fragments without preserving identity, state, or causal continuity</li>
+      <li>Safety filters sit downstream of generation — after an unverified model has already processed untrusted input</li>
     </ul>
-    <p style="margin-top:14px">Candlelight builds the layer around the model — identity, memory, gating, and audit — so the system itself holds together, on hardware you own.</p>
+    <p style="margin-top:14px">Candlelight engineers the cognitive and security substrate around the model — identity, external field memory, multi-boundary gating, and cryptographic audit — running entirely on hardware you control.</p>
   </section>
 
   <section class="section">
-    <div class="section-label">The rest of the stack</div>
+    <div class="section-label">Full Capability Suite</div>
+    <h2>Modular engines, encryption, and live environments</h2>
     <div class="grid-3">
       <a class="card card-link door" href="company/here.html">
-        <h3>H.E.R.E.</h3>
-        <p>The structural security layer inside every main seed — it holds the seed together, and brings it down when it slips.</p>
-        <span class="go">What it does →</span>
+        <h3>H.E.R.E. Encryption</h3>
+        <p>Harmonic Emotional Resonance Encryption — our eleven-mechanism structural sealing suite built to fail closed rather than execute altered state.</p>
+        <span class="go">Inspect H.E.R.E. →</span>
       </a>
       <a class="card card-link door" href="company/care.html">
-        <h3>Congruence / CARE</h3>
-        <p>Congruence is the check everything else is built on — the system measures whether a thing is what it claims to be.</p>
-        <span class="go">The check →</span>
+        <h3>Congruence / C.A.R.E.</h3>
+        <p>Real-time cross-channel consistency scoring across speech, action, and behavioral signals for high-trust operations.</p>
+        <span class="go">Explore C.A.R.E. →</span>
       </a>
       <a class="card card-link door" href="company/seeds.html">
-        <h3>Seeds</h3>
-        <p>Portable, owner-bonded instruction sets. The seed is the unit — everything else is built from it.</p>
-        <span class="go">What a seed is →</span>
+        <h3>Cognitive Seeds</h3>
+        <p>Portable, owner-bonded cognitive blueprints that preserve specialized expertise, behavioral boundaries, and domain rules across model sizes.</p>
+        <span class="go">Explore Seeds &amp; Seed Me →</span>
+      </a>
+      <a class="card card-link door" href="company/custom-training.html">
+        <h3>Custom Catch-Up Training</h3>
+        <p>Bring domain examples; compact Flare models acquire and persist verified skills under held-out judge grading and cryptographic witness tapes.</p>
+        <span class="go">View Measured Benchmarks →</span>
       </a>
       <a class="card card-link door" href="company/engines.html">
-        <h3>Engines</h3>
-        <p>Standalone modules. Take the whole stack — or just the stones you need — and bolt them into your own.</p>
-        <span class="go">Browse engines →</span>
-      </a>
-      <a class="card card-link door" href="company/worlds.html">
-        <h3>Dynamic Worlds</h3>
-        <p>Living game worlds whose inhabitants run on feelings, not dialogue trees. Describe a world, invite your friends, sweet-talk the guards.</p>
-        <span class="go">Enter the worlds →</span>
+        <h3>Modular Engines</h3>
+        <p>Integrate the complete platform or license standalone memory, congruence, and security engines directly into your existing stack.</p>
+        <span class="go">Browse Engines →</span>
       </a>
       <a class="card card-link door" href="company/applications.html">
-        <h3>Applications</h3>
-        <p>NPCs, robotics, assistants, and the work in between — one stack, fitted to the job.</p>
-        <span class="go">Where it applies →</span>
+        <h3>Enterprise &amp; Studio Applications</h3>
+        <p>Private enterprise copilots, hardware-agnostic robotics brains, and persistent simulation inhabitants built on one unified spine.</p>
+        <span class="go">See Applications →</span>
       </a>
       <a class="card card-link door" href="company/luciddream.html">
         <h3>Lucid Dream</h3>
-        <p>The product you run: a dynamic game engine and living stage where seeds drop in as themselves — local, offline, no credit meter on play. <em>In production.</em></p>
-        <span class="go">Enter Lucid Dream →</span>
+        <p>Our unified desktop workstation and simulation stage — multi-agent orchestration, studio tooling, and dynamic 3D worlds running offline.</p>
+        <span class="go">Explore Lucid Dream →</span>
       </a>
-      <a class="card card-link door" href="company/security.html">
-        <h3>Sentinel</h3>
-        <p>The corporate version: layered permissions, gates at every boundary, and an audit trail your security team can read. <em>In production.</em></p>
-        <span class="go">How it holds →</span>
+      <a class="card card-link door" href="company/luciddream.html#living-worlds">
+        <h3>Dynamic Simulation Worlds</h3>
+        <p>Real-time 3D environments whose inhabitants run on independent node brains with persistent memory, affective state, and negotiated interactions.</p>
+        <span class="go">Inspect Living Worlds →</span>
       </a>
       <a class="card card-link door" href="company/demo.html">
-        <h3>Live demo</h3>
-        <p>Flare Llama, running on an AMD Strix Halo system, routed to this page. Drive it yourself.</p>
-        <span class="go">Try it →</span>
-      </a>
-      <a class="card card-link door" href="company/vault.html">
-        <h3>Vault Challenge</h3>
-        <p>Walk our 3D vault raid or send your own agent against full-strength Sentinel guards and six H.E.R.E. v4 doors.</p>
-        <span class="go">Test the wall →</span>
+        <h3>Live F.L.A.R.E. Harness</h3>
+        <p>Evaluate live Flare Llama models and our 0-LLM Unified Node Brain running on an on-premise AMD Strix Halo workstation node.</p>
+        <span class="go">Launch Browser Harness →</span>
       </a>
     </div>
   </section>
 
   <div class="promo-strip">
     <div>
-      <p class="promo-title">Also from Candlelight: the Resonance marketplace</p>
-      <p>A separate door — listings and community for the ecosystem around the stack. The company site is the front door; the marketplace is the side door.</p>
+      <p class="promo-title">Public Security Proof: The 3D Vault Benchmark</p>
+      <p>Evaluate our production Sentinel perimeter and six sequential H.E.R.E. v4 cryptographic tiers live — walk the 3D chamber or point your own automated red-team agent at our public API.</p>
     </div>
-    <a class="btn btn-ghost btn-sm" href="/resonance/index.html">Visit the marketplace →</a>
+    <a class="btn btn-amber btn-sm" href="company/vault.html">Enter the Vault Benchmark →</a>
   </div>
 
   <div class="cta-band">
-    <h2>See it running, not rendered</h2>
-    <p>The demo runs a real Flare model on an AMD Strix Halo system — the same class of hardware the stack is built to run on, in the $4,000–5,000 tier — not a mock-up, not a cloud wrapper, not a datacenter.</p>
+    <h2>Evaluate live hardware — not slideware</h2>
+    <p>Our public benchmarks and interactive harness run directly on a single on-premise AMD Strix Halo workstation node ($4,000–$5,000 hardware tier) — proving enterprise-grade local capability without datacenter racks or external cloud APIs.</p>
     <div class="row">
-      <a class="btn btn-primary" href="company/demo.html">Try Flare Llama</a>
-      <a class="btn btn-ghost" href="company/contact.html">Talk to us</a>
+      <a class="btn btn-primary" href="company/demo.html">Launch Live Demo</a>
+      <a class="btn btn-ghost" href="company/contact.html">Schedule an Architecture Briefing</a>
     </div>
   </div>
 
